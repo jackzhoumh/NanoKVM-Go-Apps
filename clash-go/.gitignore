@@ -1,0 +1,26 @@
+# 新建应用时复制到应用根目录，并补充该应用实际产生的文件。
+# 公共规则由工程根目录继承，不在这里放行任何发布包。
+/build/
+/dist/
+/staging/
+/output/
+/runtime/
+/cache/
+/data/
+/admin/
+/config.local.json
+/log.txt
+/tests/output/
+/tests/artifacts/
+/debug/
+/captures/
+/preview/
+/cores/
+/resources/
+/metadata/
+/subscriptions/
+/backups/
+/recovery/
+/*.enc
+/*.yaml
+/*.yml

@@ -1,0 +1,314 @@
+{
+  "schema": 2,
+  "device": "Go+",
+  "published": false,
+  "scope": "candidate",
+  "apps": {
+    "clash-go": {
+      "archive": "45a17624df2044e1f407137fe9c0c4bc2a350ad9f71aaf43a8f92687eec73bc0",
+      "entries": 82,
+      "compressedBytes": 569462,
+      "expandedBytes": 1556036,
+      "checks": {
+        "webAndPanel": {
+          "archive": "45a17624df2044e1f407137fe9c0c4bc2a350ad9f71aaf43a8f92687eec73bc0",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "45a17624df2044e1f407137fe9c0c4bc2a350ad9f71aaf43a8f92687eec73bc0",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 203,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "realSubscription",
+        "realExits",
+        "gatewayAndDns",
+        "wifiFailover",
+        "productionRecovery",
+        "webdavMigration",
+        "singleProbe",
+        "doubleProbe"
+      ],
+      "releaseReady": false
+    },
+    "voice-record": {
+      "archive": "8789fdde68f42ce9c516ad52fa44fc0a2cef2c55c596395f180527b766be61df",
+      "entries": 57,
+      "compressedBytes": 222725,
+      "expandedBytes": 724022,
+      "checks": {
+        "webAndPanel": {
+          "archive": "8789fdde68f42ce9c516ad52fa44fc0a2cef2c55c596395f180527b766be61df",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "8789fdde68f42ce9c516ad52fa44fc0a2cef2c55c596395f180527b766be61df",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 126,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "hardwareCapture",
+        "liveCall",
+        "micHotplug",
+        "sustainedDualOutput"
+      ],
+      "releaseReady": false
+    },
+    "dice-go": {
+      "archive": "f2ced2481f9ea7868196487d7eb67ec56c4d3c87f82464369e455ed23603c37a",
+      "entries": 123,
+      "compressedBytes": 1039860,
+      "expandedBytes": 4340717,
+      "checks": {
+        "webAndPanel": {
+          "archive": "f2ced2481f9ea7868196487d7eb67ec56c4d3c87f82464369e455ed23603c37a",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "f2ced2481f9ea7868196487d7eb67ec56c4d3c87f82464369e455ed23603c37a",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 56,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "sustainedRolling",
+        "fairTable",
+        "naturalTable",
+        "retainedHistory"
+      ],
+      "releaseReady": false
+    },
+    "monitor-go": {
+      "archive": "6d8210c152d116f8ba6b10cdef8f402301d8eaf8e697f2b45d42349a19d79d61",
+      "entries": 65,
+      "compressedBytes": 1960610,
+      "expandedBytes": 4002948,
+      "checks": {
+        "webAndPanel": {
+          "archive": "6d8210c152d116f8ba6b10cdef8f402301d8eaf8e697f2b45d42349a19d79d61",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "6d8210c152d116f8ba6b10cdef8f402301d8eaf8e697f2b45d42349a19d79d61",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 57,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "ssh",
+        "prometheus",
+        "android",
+        "ios",
+        "browserReport",
+        "hotplug",
+        "sustainedCapture",
+        "concurrentCapture"
+      ],
+      "releaseReady": false
+    },
+    "pet-go": {
+      "archive": "ae24543b697675b47271f5c3627e610bf7315263853bd43b0af2aa383fab6672",
+      "entries": 90,
+      "compressedBytes": 6816766,
+      "expandedBytes": 15781422,
+      "checks": {
+        "webAndPanel": {
+          "archive": "ae24543b697675b47271f5c3627e610bf7315263853bd43b0af2aa383fab6672",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "ae24543b697675b47271f5c3627e610bf7315263853bd43b0af2aa383fab6672",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 63,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "offlineRecovery",
+        "migration",
+        "motionReview",
+        "stageAndOutfit",
+        "independentSoundCard",
+        "realCompanion",
+        "sustainedCare"
+      ],
+      "releaseReady": false
+    },
+    "ai-dashboard": {
+      "archive": "78d45dc2640f7598939911f13480842e73146ae675c0294c7690c61ff540e5b7",
+      "entries": 74,
+      "compressedBytes": 5004739,
+      "expandedBytes": 13367827,
+      "runtime": "30dcb853e117815713b623ea27ae0b257ddb312f26c0681e654e0a55f61f77e6",
+      "checks": {
+        "webAndPanel": {
+          "archive": "78d45dc2640f7598939911f13480842e73146ae675c0294c7690c61ff540e5b7",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "correspondingSource": {
+          "archive": "78d45dc2640f7598939911f13480842e73146ae675c0294c7690c61ff540e5b7",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed"
+        },
+        "fullRegression": {
+          "archive": "78d45dc2640f7598939911f13480842e73146ae675c0294c7690c61ff540e5b7",
+          "report": "release-local.json",
+          "reportSha256": "55a607c94def0109e03882097ee2b7bc0e0f09d06d0ef5d054e1427f497044a7",
+          "environment": "local",
+          "result": "passed",
+          "tests": 151,
+          "failures": 0,
+          "skipped": 0,
+          "extracted": true
+        }
+      },
+      "openRequirements": [
+        "allFeatures",
+        "privacyAndLicenses",
+        "oemReadback",
+        "physicalTouch",
+        "authenticatedWeb",
+        "lifecycle",
+        "upgradeAndReinstall",
+        "recovery",
+        "videoCoexistence",
+        "cleanupTwice",
+        "chatgpt",
+        "claude",
+        "antigravity",
+        "grok",
+        "developerAccounts",
+        "officialBilling",
+        "priceRecovery",
+        "protocol",
+        "baseline",
+        "disabled",
+        "idle",
+        "load1",
+        "load2",
+        "load4",
+        "overlap4",
+        "soak"
+      ],
+      "releaseReady": false
+    }
+  },
+  "field": {
+    "hostKeyMatched": true,
+    "sdkMatched": true,
+    "input": "absent",
+    "encoder": "stopped",
+    "installed": false,
+    "existingDashboardRoot": true,
+    "syntheticOnly": true,
+    "deviceWorkloadStarted": false,
+    "readOnlyCloseout": {
+      "comparisons": 2,
+      "applicationStateUnchanged": true,
+      "policyUnchanged": true,
+      "firewallCounterChangesOnly": true,
+      "sshClosed": true
+    }
+  }
+}

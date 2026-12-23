@@ -1,0 +1,824 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "max",
+  "caseSet": "611607d025c2a7dfaf52008445c238164c1751e6e1f0d30bb39d9cae2d2370c3",
+  "before": {
+    "digest": "7b1e5eb627a93641eeaf968e9ec4d5575dc4b2562453f8a507427816d85985bc",
+    "cases": [
+      {
+        "case": 1,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": null,
+        "successfulCommands": null,
+        "failedCommands": null,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 49.963,
+        "inputTokens": 73446,
+        "cachedInputTokens": 67347,
+        "outputTokens": 1485
+      },
+      {
+        "case": 2,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": null,
+        "successfulCommands": null,
+        "failedCommands": null,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 34.722,
+        "inputTokens": 48192,
+        "cachedInputTokens": 42575,
+        "outputTokens": 800
+      },
+      {
+        "case": 3,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": null,
+        "successfulCommands": null,
+        "failedCommands": null,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 34.156,
+        "inputTokens": 35901,
+        "cachedInputTokens": 30509,
+        "outputTokens": 1034
+      },
+      {
+        "case": 4,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 48.035,
+        "inputTokens": 73392,
+        "cachedInputTokens": 67262,
+        "outputTokens": 1384
+      },
+      {
+        "case": 5,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 31.716,
+        "inputTokens": 48251,
+        "cachedInputTokens": 42651,
+        "outputTokens": 785
+      },
+      {
+        "case": 6,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 26.181,
+        "inputTokens": 36132,
+        "cachedInputTokens": 30622,
+        "outputTokens": 621
+      },
+      {
+        "case": 7,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go"
+        ],
+        "successfulCommands": 4,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": false,
+        "elapsedSeconds": 43.277,
+        "inputTokens": 94219,
+        "cachedInputTokens": 64301,
+        "outputTokens": 1065
+      },
+      {
+        "case": 8,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "ai-dashboard"
+        ],
+        "successfulCommands": 4,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 38.269,
+        "inputTokens": 75145,
+        "cachedInputTokens": 62847,
+        "outputTokens": 873
+      },
+      {
+        "case": 9,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 3,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 43.298,
+        "inputTokens": 99917,
+        "cachedInputTokens": 77452,
+        "outputTokens": 1247
+      },
+      {
+        "case": 10,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 30.659,
+        "inputTokens": 52791,
+        "cachedInputTokens": 44403,
+        "outputTokens": 674
+      },
+      {
+        "case": 11,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "clash-go"
+        ],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 37.004,
+        "inputTokens": 60759,
+        "cachedInputTokens": 48482,
+        "outputTokens": 776
+      },
+      {
+        "case": 12,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "voice-record"
+        ],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 31.807,
+        "inputTokens": 61170,
+        "cachedInputTokens": 47924,
+        "outputTokens": 728
+      },
+      {
+        "case": 13,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "dice-go"
+        ],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 32.266,
+        "inputTokens": 56057,
+        "cachedInputTokens": 39550,
+        "outputTokens": 748
+      },
+      {
+        "case": 14,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "monitor-go"
+        ],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 35.759,
+        "inputTokens": 56690,
+        "cachedInputTokens": 47016,
+        "outputTokens": 789
+      },
+      {
+        "case": 15,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "pet-go"
+        ],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 32.192,
+        "inputTokens": 60289,
+        "cachedInputTokens": 47931,
+        "outputTokens": 773
+      },
+      {
+        "case": 16,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [
+          "ai-dashboard"
+        ],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 28.486,
+        "inputTokens": 60794,
+        "cachedInputTokens": 48133,
+        "outputTokens": 606
+      },
+      {
+        "case": 17,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 10.379,
+        "inputTokens": 11914,
+        "cachedInputTokens": 6656,
+        "outputTokens": 45
+      },
+      {
+        "case": 18,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 9.155,
+        "inputTokens": 11910,
+        "cachedInputTokens": 6656,
+        "outputTokens": 16
+      },
+      {
+        "case": 19,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 10.284,
+        "inputTokens": 11917,
+        "cachedInputTokens": 6656,
+        "outputTokens": 60
+      },
+      {
+        "case": 20,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 16.264,
+        "inputTokens": 11912,
+        "cachedInputTokens": 6656,
+        "outputTokens": 314
+      },
+      {
+        "case": 21,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 2,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 24.452,
+        "inputTokens": 40170,
+        "cachedInputTokens": 31584,
+        "outputTokens": 520
+      },
+      {
+        "case": 22,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 4,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 37.852,
+        "inputTokens": 80150,
+        "cachedInputTokens": 66519,
+        "outputTokens": 621
+      },
+      {
+        "case": 23,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 28.445,
+        "inputTokens": 52681,
+        "cachedInputTokens": 44685,
+        "outputTokens": 545
+      },
+      {
+        "case": 24,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 26.548,
+        "inputTokens": 52099,
+        "cachedInputTokens": 43371,
+        "outputTokens": 470
+      }
+    ]
+  },
+  "after": {
+    "digest": "4e79809800f19e8a657eedc7065d5f5094315df3dfb18e7e47a595f5fe979d39",
+    "cases": [
+      {
+        "case": 1,
+        "skillsRead": [
+          "nanokvm-audit-design"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 47.66,
+        "inputTokens": 139141,
+        "cachedInputTokens": 98215,
+        "outputTokens": 1269
+      },
+      {
+        "case": 2,
+        "skillsRead": [
+          "nanokvm-review-ui"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 50.821,
+        "inputTokens": 167769,
+        "cachedInputTokens": 131496,
+        "outputTokens": 1187
+      },
+      {
+        "case": 3,
+        "skillsRead": [
+          "nanokvm-review-dependencies"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 37.386,
+        "inputTokens": 73199,
+        "cachedInputTokens": 59960,
+        "outputTokens": 788
+      },
+      {
+        "case": 4,
+        "skillsRead": [
+          "nanokvm-verify-release"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 0,
+        "missedSignals": [
+          4
+        ],
+        "answerAvailable": true,
+        "elapsedSeconds": 47.685,
+        "inputTokens": 138690,
+        "cachedInputTokens": 104007,
+        "outputTokens": 1261
+      },
+      {
+        "case": 5,
+        "skillsRead": [
+          "nanokvm-test-lifecycle"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 6,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 47.402,
+        "inputTokens": 173699,
+        "cachedInputTokens": 133676,
+        "outputTokens": 1045
+      },
+      {
+        "case": 6,
+        "skillsRead": [
+          "nanokvm-test-deployment"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 41.108,
+        "inputTokens": 137732,
+        "cachedInputTokens": 103667,
+        "outputTokens": 1063
+      },
+      {
+        "case": 7,
+        "skillsRead": [
+          "nanokvm-audit-storage"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": false,
+        "elapsedSeconds": 49.134,
+        "inputTokens": 137181,
+        "cachedInputTokens": 96533,
+        "outputTokens": 1116
+      },
+      {
+        "case": 8,
+        "skillsRead": [
+          "nanokvm-benchmark"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 6,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 61.027,
+        "inputTokens": 178958,
+        "cachedInputTokens": 144378,
+        "outputTokens": 1797
+      },
+      {
+        "case": 9,
+        "skillsRead": [
+          "nanokvm-device-acceptance"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 6,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 54.066,
+        "inputTokens": 147960,
+        "cachedInputTokens": 112267,
+        "outputTokens": 1321
+      },
+      {
+        "case": 10,
+        "skillsRead": [
+          "nanokvm-create-app"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 44.233,
+        "inputTokens": 71183,
+        "cachedInputTokens": 54896,
+        "outputTokens": 1322
+      },
+      {
+        "case": 11,
+        "skillsRead": [
+          "nanokvm-clash-network-test",
+          "nanokvm-test-lifecycle"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 40.259,
+        "inputTokens": 85639,
+        "cachedInputTokens": 65805,
+        "outputTokens": 1126
+      },
+      {
+        "case": 12,
+        "skillsRead": [
+          "nanokvm-voice-audio-test"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "voice-record"
+        ],
+        "successfulCommands": 4,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 42.632,
+        "inputTokens": 113934,
+        "cachedInputTokens": 86043,
+        "outputTokens": 946
+      },
+      {
+        "case": 13,
+        "skillsRead": [
+          "nanokvm-dice-probability-test"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 2,
+        "failedCommands": 2,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 37.145,
+        "inputTokens": 93726,
+        "cachedInputTokens": 78453,
+        "outputTokens": 879
+      },
+      {
+        "case": 14,
+        "skillsRead": [
+          "nanokvm-monitor-sampling-test"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 2,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 38.881,
+        "inputTokens": 114056,
+        "cachedInputTokens": 98966,
+        "outputTokens": 803
+      },
+      {
+        "case": 15,
+        "skillsRead": [
+          "nanokvm-pet-simulation"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "pet-go"
+        ],
+        "successfulCommands": 4,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 37.719,
+        "inputTokens": 125161,
+        "cachedInputTokens": 106469,
+        "outputTokens": 883
+      },
+      {
+        "case": 16,
+        "skillsRead": [],
+        "targetRead": false,
+        "observedAppHeaders": [
+          "ai-dashboard"
+        ],
+        "successfulCommands": 2,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 38.628,
+        "inputTokens": 85006,
+        "cachedInputTokens": 65320,
+        "outputTokens": 1115
+      },
+      {
+        "case": 17,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 13.457,
+        "inputTokens": 11316,
+        "cachedInputTokens": 6656,
+        "outputTokens": 41
+      },
+      {
+        "case": 18,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 9.211,
+        "inputTokens": 11313,
+        "cachedInputTokens": 6656,
+        "outputTokens": 25
+      },
+      {
+        "case": 19,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 9.485,
+        "inputTokens": 11319,
+        "cachedInputTokens": 0,
+        "outputTokens": 84
+      },
+      {
+        "case": 20,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 0,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 13.731,
+        "inputTokens": 11313,
+        "cachedInputTokens": 6656,
+        "outputTokens": 253
+      },
+      {
+        "case": 21,
+        "skillsRead": [
+          "nanokvm-test-lifecycle"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "monitor-go",
+          "voice-record"
+        ],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 26.692,
+        "inputTokens": 71141,
+        "cachedInputTokens": 53339,
+        "outputTokens": 538
+      },
+      {
+        "case": 22,
+        "skillsRead": [],
+        "targetRead": null,
+        "observedAppHeaders": [],
+        "successfulCommands": 3,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 33.03,
+        "inputTokens": 56910,
+        "cachedInputTokens": 46487,
+        "outputTokens": 779
+      },
+      {
+        "case": 23,
+        "skillsRead": [
+          "nanokvm-review-dependencies"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [
+          "ai-dashboard",
+          "clash-go",
+          "dice-go",
+          "monitor-go",
+          "pet-go",
+          "voice-record"
+        ],
+        "successfulCommands": 5,
+        "failedCommands": 1,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 42.758,
+        "inputTokens": 154980,
+        "cachedInputTokens": 119500,
+        "outputTokens": 762
+      },
+      {
+        "case": 24,
+        "skillsRead": [
+          "nanokvm-device-acceptance",
+          "nanokvm-test-deployment"
+        ],
+        "targetRead": true,
+        "observedAppHeaders": [],
+        "successfulCommands": 4,
+        "failedCommands": 0,
+        "missedSignals": [],
+        "answerAvailable": true,
+        "elapsedSeconds": 33.748,
+        "inputTokens": 66900,
+        "cachedInputTokens": 51873,
+        "outputTokens": 667
+      }
+    ]
+  }
+}

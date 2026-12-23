@@ -1,0 +1,1043 @@
+{
+  "scope": "Go+ isolated startup",
+  "release": false,
+  "groups": {
+    "clash-go": {
+      "digest": "ed5fc300801ad7d8c8cf7cdc4fa198aaca5e3b22fbcfa3dcf9bafcb3da167c78",
+      "kind": "archive",
+      "off": {
+        "application": "clash-go",
+        "group": "off",
+        "manifest": "8933db3cd36cc78bc1c355d7726a606871d8fb197bd2754ee4947d036cd9d5f3",
+        "resources": {
+          "minFreeKiB": 182624,
+          "samples": 261,
+          "maxGapMs": 213,
+          "active": false,
+          "vin": 4929,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 6
+        },
+        "trials": [
+          {
+            "app": "clash-go",
+            "mode": "first",
+            "tapMs": 50.125,
+            "peakPssKiB": 48770,
+            "samples": 175,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 7216.5,
+              "web": 9835.1,
+              "checks": 42711.3,
+              "business": 42727.5
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "uvloop": "deferred",
+                "orjson": "deferred",
+                "ijson": "deferred",
+                "yaml": "verified",
+                "freetype": "verified",
+                "tornado": "verified",
+                "cryptography": "verified",
+                "jq": "verified",
+                "curl": "verified",
+                "core": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "yaml": "new",
+                "freetype": "new",
+                "tornado": "new",
+                "cryptography": "new",
+                "jq": "new",
+                "curl": "new",
+                "core": "new"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 12253.45,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "clash-go",
+            "mode": "restart",
+            "tapMs": 82.577,
+            "peakPssKiB": 48689,
+            "samples": 31,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 7750.8,
+              "checks": 7813.8,
+              "web": 8338.0,
+              "business": 8345.3
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "uvloop": "deferred",
+                "orjson": "deferred",
+                "ijson": "deferred",
+                "yaml": "cached",
+                "freetype": "cached",
+                "tornado": "cached",
+                "cryptography": "cached",
+                "jq": "cached",
+                "curl": "cached",
+                "core": "cached"
+              },
+              "scope": "required",
+              "reasons": {},
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 6820.7,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      }
+    },
+    "voice-record": {
+      "digest": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+      "kind": "archive",
+      "off": {
+        "application": "voice-record",
+        "group": "off",
+        "manifest": "158a0320202c213782311aa7fc08ce5bcc0b696a3f9e1fd8c051ebcf7b2ec9fc",
+        "resources": {
+          "minFreeKiB": 164368,
+          "samples": 563,
+          "maxGapMs": 212,
+          "active": false,
+          "vin": 10624,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 12
+        },
+        "trials": [
+          {
+            "app": "voice-record",
+            "mode": "first",
+            "tapMs": 28.121,
+            "peakPssKiB": 71670,
+            "samples": 409,
+            "connectionRetries": 0,
+            "ms": {
+              "web": 20029.5,
+              "core": 98403.9,
+              "checks": 98481.0,
+              "business": 98498.6
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "wav-48000": "deferred",
+                "flac-48000": "deferred",
+                "mp3-48000": "deferred",
+                "opus-48000": "deferred",
+                "aac-48000": "deferred",
+                "alac-48000": "deferred",
+                "aiff-48000": "deferred",
+                "wv-48000": "deferred",
+                "caf-48000": "deferred",
+                "transport": "verified",
+                "m4a-48000": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "transport": "new",
+                "m4a-48000": "new"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [
+              "m4a-48000"
+            ],
+            "baseline": false,
+            "cpuMs": 21393.9,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "voice-record",
+            "mode": "restart",
+            "tapMs": 47.968,
+            "peakPssKiB": 47218,
+            "samples": 48,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 7490.2,
+              "checks": 7490.3,
+              "web": 11999.1,
+              "business": 12008.1
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "wav-48000": "deferred",
+                "flac-48000": "deferred",
+                "mp3-48000": "deferred",
+                "opus-48000": "deferred",
+                "aac-48000": "deferred",
+                "alac-48000": "deferred",
+                "aiff-48000": "deferred",
+                "wv-48000": "deferred",
+                "caf-48000": "deferred",
+                "transport": "cached",
+                "m4a-48000": "cached"
+              },
+              "scope": "required",
+              "reasons": {},
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [
+              "m4a-48000"
+            ],
+            "baseline": false,
+            "cpuMs": 7771.59,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      }
+    },
+    "monitor-go": {
+      "digest": "acccc6314d0c87272e06b2e7f735b7c6c4dc555d37bbe8641044e50cbbd4b739",
+      "kind": "archive",
+      "off": {
+        "application": "monitor-go",
+        "group": "off",
+        "manifest": "601a724d0a4949a44639efb82783d7807debd54682f8adf84ea97253fdc3389b",
+        "resources": {
+          "minFreeKiB": 197852,
+          "samples": 116,
+          "maxGapMs": 211,
+          "active": false,
+          "vin": 2184,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 1
+        },
+        "trials": [
+          {
+            "app": "monitor-go",
+            "mode": "first",
+            "tapMs": 37.629,
+            "peakPssKiB": 28974,
+            "samples": 33,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 3938.6,
+              "checks": 5420.0,
+              "web": 7833.2,
+              "business": 7842.1
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "psutil": "deferred",
+                "orjson": "deferred",
+                "zstandard": "deferred",
+                "prometheus_client": "deferred",
+                "ssh": "deferred",
+                "adb": "deferred",
+                "fastfetch": "deferred",
+                "hardware": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "web": "live",
+                "hardware": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 4912.01,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "passed",
+              "missing": [],
+              "late": [],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": true
+            }
+          },
+          {
+            "app": "monitor-go",
+            "mode": "restart",
+            "tapMs": 32.071,
+            "peakPssKiB": 29218,
+            "samples": 45,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 4221.1,
+              "checks": 8194.0,
+              "web": 10727.1,
+              "business": 10736.6
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "psutil": "deferred",
+                "orjson": "deferred",
+                "zstandard": "deferred",
+                "prometheus_client": "deferred",
+                "ssh": "deferred",
+                "adb": "deferred",
+                "fastfetch": "deferred",
+                "hardware": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "web": "live",
+                "hardware": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 5289.15,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      }
+    },
+    "dice-go": {
+      "digest": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+      "kind": "archive",
+      "off": {
+        "application": "dice-go",
+        "group": "off",
+        "manifest": "00ed6198356e530f7b33d97875459d7be9cfa29ad6b20389887b9f2c87364503",
+        "resources": {
+          "minFreeKiB": 191032,
+          "samples": 276,
+          "maxGapMs": 220,
+          "active": false,
+          "vin": 5215,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 5
+        },
+        "trials": [
+          {
+            "app": "dice-go",
+            "mode": "first",
+            "tapMs": 57.42,
+            "peakPssKiB": 34691,
+            "samples": 169,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 3603.6,
+              "web": 7611.0,
+              "checks": 40460.6,
+              "business": 40469.3
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "dice": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "dice": "new",
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 10669.67,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "dice-go",
+            "mode": "restart",
+            "tapMs": 62.021,
+            "peakPssKiB": 25997,
+            "samples": 33,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 3638.4,
+              "checks": 7441.8,
+              "web": 7934.9,
+              "business": 7944.7
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "dice": "cached"
+              },
+              "scope": "required",
+              "reasons": {
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 4422.46,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      }
+    },
+    "pet-go": {
+      "digest": "6b3b3dade5b7d18304980937b04ab4bd72c400ead2c58374c6a71df59652946e",
+      "kind": "archive",
+      "off": {
+        "application": "pet-go",
+        "group": "off",
+        "manifest": "e26e84be8b6713dddcd56027125bc1da2cb8b9baa285e64acdf55b26d7bc8fea",
+        "resources": {
+          "minFreeKiB": 185868,
+          "samples": 119,
+          "maxGapMs": 220,
+          "active": false,
+          "vin": 2233,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 2
+        },
+        "trials": [
+          {
+            "app": "pet-go",
+            "mode": "first",
+            "tapMs": 37.844,
+            "peakPssKiB": 27990,
+            "samples": 38,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 4066.1,
+              "checks": 6471.3,
+              "web": 9228.3,
+              "business": 9237.5
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "care": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "care": "live",
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 5036.69,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "passed",
+              "missing": [],
+              "late": [],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": true
+            }
+          },
+          {
+            "app": "pet-go",
+            "mode": "restart",
+            "tapMs": 61.373,
+            "peakPssKiB": 27856,
+            "samples": 43,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 4090.2,
+              "checks": 7954.9,
+              "web": 10194.0,
+              "business": 10203.6
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "care": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "care": "live",
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 5013.18,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      },
+      "on": {
+        "application": "pet-go",
+        "group": "on",
+        "manifest": "e26e84be8b6713dddcd56027125bc1da2cb8b9baa285e64acdf55b26d7bc8fea",
+        "resources": {
+          "minFreeKiB": 184316,
+          "samples": 287,
+          "maxGapMs": 216,
+          "active": true,
+          "vin": 5421,
+          "encoded": 5335,
+          "lost": 0,
+          "jpeg": 7
+        },
+        "trials": [
+          {
+            "app": "pet-go",
+            "mode": "first",
+            "tapMs": 95.384,
+            "peakPssKiB": 27892,
+            "samples": 76,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 7518.2,
+              "checks": 10850.8,
+              "web": 21095.4,
+              "business": 21116.5
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "care": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "care": "live",
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 7418.53,
+            "assessment": {
+              "videoGroup": "on",
+              "timingApplicable": false,
+              "timingStatus": "notApplicable",
+              "missing": [],
+              "late": [],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": true
+            }
+          },
+          {
+            "app": "pet-go",
+            "mode": "restart",
+            "tapMs": 148.133,
+            "peakPssKiB": 27799,
+            "samples": 103,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 7813.5,
+              "checks": 12479.5,
+              "web": 27935.5,
+              "business": 27949.9
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "care": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "care": "live",
+                "web": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 8249.69,
+            "assessment": {
+              "videoGroup": "on",
+              "timingApplicable": false,
+              "timingStatus": "notApplicable",
+              "missing": [],
+              "late": [],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": true
+            }
+          }
+        ],
+        "exit": 0
+      }
+    },
+    "ai-dashboard": {
+      "digest": "741cf133f92914b5ae407be2c9c41b144a4855dfc5014e7bcb1114abf66a78a2",
+      "kind": "runtime",
+      "off": {
+        "application": "ai-dashboard",
+        "group": "off",
+        "manifest": "741cf133f92914b5ae407be2c9c41b144a4855dfc5014e7bcb1114abf66a78a2",
+        "resources": {
+          "minFreeKiB": 179232,
+          "samples": 167,
+          "maxGapMs": 211,
+          "active": false,
+          "vin": 3152,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 4
+        },
+        "trials": [
+          {
+            "app": "ai-dashboard",
+            "serviceMs": {
+              "imports": 3863.696,
+              "mounts": 3866.049,
+              "storageReady": 3867.568,
+              "settings": 3878.847,
+              "recovery": 3880.748,
+              "panel": 3900.66,
+              "core": 3905.104,
+              "providers": 4024.464,
+              "inventory": 4181.284,
+              "gateway": 5001.302,
+              "webImport": 6301.138,
+              "tls": 8242.63,
+              "checks": 10090.336,
+              "web": 11353.586
+            },
+            "mode": "first",
+            "tapMs": 54.615,
+            "peakPssKiB": 39650,
+            "samples": 47,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 4302.4,
+              "checks": 10102.6,
+              "web": 11472.6,
+              "business": 11485.2
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "verified",
+                "relay": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "relay": "live",
+                "web": "new"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 6524.28,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "web",
+                "checks"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "ai-dashboard",
+            "serviceMs": {
+              "imports": 3383.878,
+              "mounts": 3386.163,
+              "storageReady": 3387.494,
+              "settings": 3399.884,
+              "recovery": 3401.518,
+              "panel": 3409.318,
+              "core": 3415.57,
+              "providers": 3579.62,
+              "inventory": 3732.49,
+              "gateway": 4609.303,
+              "webImport": 5841.338,
+              "checks": 5845.41,
+              "tls": 7822.594,
+              "web": 7901.911
+            },
+            "mode": "restart",
+            "tapMs": 69.279,
+            "peakPssKiB": 38167,
+            "samples": 31,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 3955.3,
+              "checks": 5865.2,
+              "web": 7954.4,
+              "business": 7965.9
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "cached",
+                "relay": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "relay": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "cpuMs": 5707.58,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "ai-dashboard",
+            "serviceMs": {
+              "imports": 3239.473,
+              "mounts": 3242.189,
+              "storageReady": 3243.676,
+              "settings": 3256.582,
+              "recovery": 3260.667,
+              "panel": 3268.783,
+              "core": 3283.429,
+              "providers": 3427.958,
+              "inventory": 3604.756,
+              "gateway": 4318.753,
+              "webImport": 5671.639,
+              "checks": 5679.184,
+              "tls": 7800.657,
+              "web": 7872.394
+            },
+            "waiting": true,
+            "mode": "boot",
+            "tapMs": null,
+            "peakPssKiB": 38531,
+            "samples": 33,
+            "connectionRetries": 0,
+            "ms": {
+              "core": 3317.3,
+              "checks": 5692.6,
+              "web": 7924.4,
+              "business": 7937.0
+            },
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "cached",
+                "relay": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "relay": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "baseline": false,
+            "combinedCpuMs": 6042.58,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core",
+                "web",
+                "checks",
+                "business"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          },
+          {
+            "app": "ai-dashboard",
+            "mode": "hot",
+            "ms": {
+              "checks": 29.834,
+              "web": 94.775,
+              "core": 2006.526,
+              "business": 2015.776
+            },
+            "tapMs": 30.862,
+            "checks": {
+              "phase": "done",
+              "items": {
+                "web": "cached",
+                "relay": "verified"
+              },
+              "scope": "required",
+              "reasons": {
+                "relay": "live"
+              },
+              "cacheWriteFailed": false,
+              "forced": false
+            },
+            "selectedChecks": [],
+            "sameService": true,
+            "assessment": {
+              "videoGroup": "off",
+              "timingApplicable": true,
+              "timingStatus": "failed",
+              "missing": [],
+              "late": [
+                "core"
+              ],
+              "functionalPassed": true,
+              "recheckPassed": true,
+              "passed": false
+            }
+          }
+        ],
+        "exit": 0
+      }
+    }
+  },
+  "historical": {
+    "timing": {
+      "passed": 3,
+      "failed": 13,
+      "notApplicable": 16,
+      "invalid": 8
+    },
+    "byGroup": {
+      "off": {
+        "samples": 20,
+        "functionalPassed": 16,
+        "timingPassed": 3
+      },
+      "on": {
+        "samples": 20,
+        "functionalPassed": 16,
+        "timingPassed": null
+      },
+      "invalid": {
+        "samples": 0,
+        "functionalPassed": 0,
+        "timingPassed": null
+      }
+    },
+    "functionalFailures": 8,
+    "startupPassed": false
+  },
+  "interrupted": [
+    {
+      "app": "clash-go",
+      "group": "off",
+      "stage": "guard",
+      "reason": "resource guard"
+    },
+    {
+      "app": "clash-go",
+      "group": "off",
+      "stage": "guard",
+      "reason": "JPEG stream"
+    }
+  ],
+  "policyComparisonUs": {
+    "repeated": [
+      9326.835,
+      9261.256,
+      8806.996,
+      8940.697,
+      10426.949,
+      8922.518,
+      10108.529,
+      9750.49,
+      9209.295,
+      8640.359,
+      8740.104,
+      9043.764,
+      8997.561,
+      8862.515,
+      8639.829,
+      8434.912,
+      8391.63,
+      11748.19,
+      8401.967,
+      8456.661
+    ],
+    "hoisted": [
+      11545.445,
+      10020.398,
+      8621.73,
+      8564.348,
+      8523.593,
+      9807.444,
+      8888.851,
+      8675.164,
+      9303.083,
+      8291.108,
+      8478.485,
+      8665.516,
+      8889.98,
+      12065.282,
+      8220.089,
+      8173.465,
+      8153.196,
+      8377.396,
+      8188.058,
+      8006.354
+    ]
+  }
+}

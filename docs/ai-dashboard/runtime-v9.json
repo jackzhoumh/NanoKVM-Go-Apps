@@ -1,0 +1,454 @@
+{
+  "kind": "runtimeInventory",
+  "device": "Go+",
+  "archiveName": "ai-dashboard-1.0.0.zip",
+  "manifest": "30dcb853e117815713b623ea27ae0b257ddb312f26c0681e654e0a55f61f77e6",
+  "fileCount": 74,
+  "expandedBytes": 13367827,
+  "members": [
+    {
+      "path": "app.json",
+      "mode": "0644",
+      "size": 291,
+      "sha256": "644302ff2a8e9c08a9299992ef67df91a635ba7fb0572c191daa23b368937b13"
+    },
+    {
+      "path": "assets/LICENSE",
+      "mode": "0644",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "assets/OFL",
+      "mode": "0644",
+      "size": 4216,
+      "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+    },
+    {
+      "path": "assets/THIRD_PARTY_NOTICES",
+      "mode": "0644",
+      "size": 4958,
+      "sha256": "6cf96d8768915d6d264eb776ed260aee63665c93ec0c8633045bfa7eef565305"
+    },
+    {
+      "path": "assets/bin/relay-armv7",
+      "mode": "0755",
+      "size": 11010208,
+      "sha256": "45dff6b4fa05c053b787a2c6e88a6668810a47db78f69c5e14bf9b290c235b6c"
+    },
+    {
+      "path": "assets/glyphs.hex",
+      "mode": "0644",
+      "size": 1367568,
+      "sha256": "261bc6056e8520d6b88ca0e3693bc06f3c6b9a8b6b20b127facf3a6cd97a5226"
+    },
+    {
+      "path": "assets/licenses/genai-prices",
+      "mode": "0644",
+      "size": 1100,
+      "sha256": "ab47bf0bbd619cd73e16fd7873c7e0798e7aa62bcc9ae2fc79cbcb9799e609f6"
+    },
+    {
+      "path": "assets/licenses/go",
+      "mode": "0644",
+      "size": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "assets/licenses/lo",
+      "mode": "0644",
+      "size": 1075,
+      "sha256": "adb3ac2e3e382989de6befdd489f4714785af8aca47c01193a9892e8b26b3860"
+    },
+    {
+      "path": "assets/licenses/moego",
+      "mode": "0644",
+      "size": 1068,
+      "sha256": "86f028deb5895d8994571a0393face710851c29bb938e9b23fe7a9828efd99a8"
+    },
+    {
+      "path": "assets/licenses/regexp2",
+      "mode": "0644",
+      "size": 1072,
+      "sha256": "9be5d04bb4d706914d5bf943710da4afeb42048f7c529902fb57c82762a991a9"
+    },
+    {
+      "path": "assets/licenses/relaykit",
+      "mode": "0644",
+      "size": 34523,
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "path": "assets/licenses/relaykit-notice",
+      "mode": "0644",
+      "size": 2026,
+      "sha256": "528067fcdf4f9d7e3fdb489d02cbdd36a0efa63fc2eb1686340612c26beb9f33"
+    },
+    {
+      "path": "assets/licenses/text",
+      "mode": "0644",
+      "size": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "assets/licenses/uuid",
+      "mode": "0644",
+      "size": 1480,
+      "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+    },
+    {
+      "path": "assets/limits.json",
+      "mode": "0644",
+      "size": 12425,
+      "sha256": "4d9bfdfbeae122d782a9a2720b9df0532ebf1be479bfbff6806c9cae57a393d7"
+    },
+    {
+      "path": "assets/web/LICENSE",
+      "mode": "0644",
+      "size": 1078,
+      "sha256": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+    },
+    {
+      "path": "assets/web/app.js",
+      "mode": "0644",
+      "size": 101068,
+      "sha256": "4d3f88ccca221444a40c89d6a376c7d39210585924d3d4151aa8bd5b70e7001f"
+    },
+    {
+      "path": "assets/web/index.html",
+      "mode": "0644",
+      "size": 3223,
+      "sha256": "e32561eaa1d12504e11a9d0e5bf3e893627e2bc76bfd2395fe16f86463a9d5b1"
+    },
+    {
+      "path": "assets/web/settings-ui.css",
+      "mode": "0644",
+      "size": 8125,
+      "sha256": "406bbfcafa69c7d0f746cd5db2322287ebecc2e8741c0f211c0a8f0cb58c2fad"
+    },
+    {
+      "path": "assets/web/settings-ui.js",
+      "mode": "0644",
+      "size": 12130,
+      "sha256": "bff40cc47cba33fe0b88ddf3359dbd133ddfe5b69ca4ccc5e3af86498921dd2a"
+    },
+    {
+      "path": "assets/web/storage.css",
+      "mode": "0644",
+      "size": 3204,
+      "sha256": "dda6a22937eb87a5005e3f14c042e246e998ec4f6e59183099e8e6ebec5d7442"
+    },
+    {
+      "path": "assets/web/storage.js",
+      "mode": "0644",
+      "size": 12788,
+      "sha256": "676254db590fd3440389bcfc396de8840a615abfb66171d4fb46d3a6536798a2"
+    },
+    {
+      "path": "assets/web/style.css",
+      "mode": "0644",
+      "size": 13268,
+      "sha256": "cdebc5d2011d4f05ea056fbaf1a7439986ea53018ddbf45bb43344847de863f6"
+    },
+    {
+      "path": "assets/web/uplot.css",
+      "mode": "0644",
+      "size": 1857,
+      "sha256": "df630c6a8d6f8eeaff264b50f73ce5b114f646ffd9a0bb74f049b0a00135fa04"
+    },
+    {
+      "path": "assets/web/uplot.js",
+      "mode": "0644",
+      "size": 51081,
+      "sha256": "19c8d4c6ad88929a79f4ae49d6f7161566dfd0ba3d15cc495e974f787eb78f1f"
+    },
+    {
+      "path": "assets/web/web-port.css",
+      "mode": "0644",
+      "size": 2172,
+      "sha256": "c22248b6165abafd2fd28571f1f118ed80e3d708facd2188d8f4e63c8dbddba3"
+    },
+    {
+      "path": "assets/web/web-port.js",
+      "mode": "0644",
+      "size": 5193,
+      "sha256": "943a339347f1028ff2d0d8ec28769fd8cebc20b2152526ae45d8efadb10e100f"
+    },
+    {
+      "path": "dashboard/__init__.py",
+      "mode": "0644",
+      "size": 45,
+      "sha256": "3d2f39e9c5f7103c4c923d463879058881e512f08707f4bf930744f61fde58e9"
+    },
+    {
+      "path": "dashboard/account_ui.py",
+      "mode": "0644",
+      "size": 14824,
+      "sha256": "48771973aac566a215450cdcb483d615d1555abec31d74527b94e338754be25f"
+    },
+    {
+      "path": "dashboard/accounts.py",
+      "mode": "0644",
+      "size": 10195,
+      "sha256": "7d4932b01ce5a7286080a4192202750141294f195ffacfec2dcf090c049f4f41"
+    },
+    {
+      "path": "dashboard/components.py",
+      "mode": "0644",
+      "size": 14799,
+      "sha256": "ba26af84ceb453d85df5e0e84fea9346a89922b65ffb51a6fb1671a32392bb71"
+    },
+    {
+      "path": "dashboard/desktop.py",
+      "mode": "0644",
+      "size": 13018,
+      "sha256": "e9ef7281d03dc67ccfd28aa8c13fcefad03f8c0248568ed1ff0db07e17d2a954"
+    },
+    {
+      "path": "dashboard/fees.py",
+      "mode": "0644",
+      "size": 8805,
+      "sha256": "1a45c5ec08e07f9cf55351cfab68c48f5c3cfb20202e01fe05922fee4c345559"
+    },
+    {
+      "path": "dashboard/history.py",
+      "mode": "0644",
+      "size": 11821,
+      "sha256": "d2cef32a6994e5972ff5bd622b27a4cf4eb726753e2268a16bfa6efe758a0fdb"
+    },
+    {
+      "path": "dashboard/history_export.py",
+      "mode": "0644",
+      "size": 6586,
+      "sha256": "584faa42dd2e2e158e5a11ce9de7652a9812dc8a9acd3c8df749c9b19fb087eb"
+    },
+    {
+      "path": "dashboard/identity.py",
+      "mode": "0644",
+      "size": 23588,
+      "sha256": "77b3efc6460d335d6a7811632ea1b2b9b1e0c1a072b529ddd3574b42dfc8e5a2"
+    },
+    {
+      "path": "dashboard/info.py",
+      "mode": "0644",
+      "size": 4347,
+      "sha256": "110d9de4632aa69ccb88d10a26ecc7d6bd652163fe69c775c78575cecf49973c"
+    },
+    {
+      "path": "dashboard/install.py",
+      "mode": "0644",
+      "size": 29221,
+      "sha256": "9bf5ec0294971a6fc163a3bda645bcb4e7782b23314d356ae23f6f5d5786251a"
+    },
+    {
+      "path": "dashboard/ledger.py",
+      "mode": "0644",
+      "size": 6387,
+      "sha256": "8530c0bd9ab0de12c94fd58c94e0db0d536ef9db8566d3a974e5b02f79b626cf"
+    },
+    {
+      "path": "dashboard/monitoring.py",
+      "mode": "0644",
+      "size": 17539,
+      "sha256": "05144e31cf17b3a511a16aa854c50e5d8fc82a46caf0a49ef6a2ef0c003fb01e"
+    },
+    {
+      "path": "dashboard/network.py",
+      "mode": "0644",
+      "size": 3348,
+      "sha256": "fdfac138d2a147bf8bea813ba734c7134638b6a09015a666e421b23d26cbf57b"
+    },
+    {
+      "path": "dashboard/probe.py",
+      "mode": "0644",
+      "size": 11637,
+      "sha256": "16c1e5b483441ac5a3f6a20a237ce089e84fb2e823d06bfd3f1de997865d6d7f"
+    },
+    {
+      "path": "dashboard/quota_scope.py",
+      "mode": "0644",
+      "size": 7808,
+      "sha256": "4144fff4f4eb20ee37f3f74fe6ee3f1335e7470a38beb07e88cf7fdede5df427"
+    },
+    {
+      "path": "dashboard/relay.py",
+      "mode": "0644",
+      "size": 16977,
+      "sha256": "06d7d934d5edfaae97874c4169b59d8ac1b97f2ab97a51501fda0bf45f3567d9"
+    },
+    {
+      "path": "dashboard/rules.py",
+      "mode": "0644",
+      "size": 14529,
+      "sha256": "f14d5b7ca7ec704efe58bb292008a28bab91ede572dfe7ce0dfb0299cef2d9fe"
+    },
+    {
+      "path": "dashboard/screen.py",
+      "mode": "0644",
+      "size": 118555,
+      "sha256": "bb87d5437da2269438d2dc7ba6efe44600ec0d8b1223d68647cf0cf417901538"
+    },
+    {
+      "path": "dashboard/server.py",
+      "mode": "0644",
+      "size": 35942,
+      "sha256": "ca1306f213eeafb581cf6a2b062a68ecb1d98b4fc4716a445c2285c200726650"
+    },
+    {
+      "path": "dashboard/setup.py",
+      "mode": "0644",
+      "size": 6347,
+      "sha256": "6512603362b74ae5cf1dd13deb0a950f2d34cfe9d2ce4157bbc18746ce8d3ee0"
+    },
+    {
+      "path": "dashboard/store.py",
+      "mode": "0644",
+      "size": 71748,
+      "sha256": "7a6de88bab0d19c4dcb78fda5049602b36729d400e493de9c92bfd0cb5d1323b"
+    },
+    {
+      "path": "dashboard/web.py",
+      "mode": "0644",
+      "size": 27917,
+      "sha256": "774c1d83aec5dc9e53fca8c3f2aaa2f062947b6c70ad74adbbc513ad2cb367d0"
+    },
+    {
+      "path": "main.py",
+      "mode": "0644",
+      "size": 524,
+      "sha256": "55709f622d7ea5f60ff2152b4351a4db039af1917ed67192bca6ff927be37b0f"
+    },
+    {
+      "path": "scripts/install.sh",
+      "mode": "0755",
+      "size": 453,
+      "sha256": "fb67d37a94cc053d0a708187caedc637b579d0a01f558678fdd6ceabc407f186"
+    },
+    {
+      "path": "shared/__init__.py",
+      "mode": "0644",
+      "size": 73,
+      "sha256": "06b148726c001af2ff18507b2cd38a6f29f10260b59f73f58aba54674b7396ee"
+    },
+    {
+      "path": "shared/apt.py",
+      "mode": "0644",
+      "size": 8611,
+      "sha256": "215609fbf9fc0982b71a391fffa70bca30fe43d8ff846ebdc22d0e8b3806d4cc"
+    },
+    {
+      "path": "shared/cleanup.py",
+      "mode": "0644",
+      "size": 17292,
+      "sha256": "4e102a29dc640d9939c6ae81a1189fda57ebbb4e6ea7c489f61d36b91955ae3b"
+    },
+    {
+      "path": "shared/dependencies.py",
+      "mode": "0644",
+      "size": 1757,
+      "sha256": "70244ccd65fb077022c49cae989b939014d9d2257dac5f2956340261f60be605"
+    },
+    {
+      "path": "shared/deployment.py",
+      "mode": "0644",
+      "size": 23179,
+      "sha256": "0b9b4f3b3159951cb5d82c80b565a74935563074cc3ad634b7760ef1279c2af7"
+    },
+    {
+      "path": "shared/early.py",
+      "mode": "0644",
+      "size": 1834,
+      "sha256": "33825ff1d07c111ae7b850d87d1c7e394364327ea940e0c56e0fca1c397406a4"
+    },
+    {
+      "path": "shared/home.py",
+      "mode": "0644",
+      "size": 8350,
+      "sha256": "3c5bd13c1ebc8f89a8fbd189cb2672de6a87696edda4f4f3a5ed2f05e892c1c0"
+    },
+    {
+      "path": "shared/lifecycle.py",
+      "mode": "0644",
+      "size": 18964,
+      "sha256": "28948a966d62d5667e6214dc9f08232d4c633b0b6cf76bb48847a19bf73c033f"
+    },
+    {
+      "path": "shared/ownership.py",
+      "mode": "0644",
+      "size": 4070,
+      "sha256": "f5e91a29cecdf77c81d621f8ac3e129320341013333f416aadb62ee2d876943e"
+    },
+    {
+      "path": "shared/port_editor.py",
+      "mode": "0644",
+      "size": 6308,
+      "sha256": "61bfd2d635fd6e8b422f88e602248a0f210107e16cc9fe2262bdae52a344eace"
+    },
+    {
+      "path": "shared/port_policy.py",
+      "mode": "0644",
+      "size": 6439,
+      "sha256": "44fc0116a41e7365eaaf50f4a452041facad88922376f0bec42beac4ce00c294"
+    },
+    {
+      "path": "shared/quota.py",
+      "mode": "0644",
+      "size": 18294,
+      "sha256": "0353ca7dd4605ed11901dbe97f318dd9534f0e50cfa13d291c89dcd857e3affb"
+    },
+    {
+      "path": "shared/relocate.py",
+      "mode": "0644",
+      "size": 12113,
+      "sha256": "6848de38ed18e98ce517e223ee80a045a8675effce9c0cf6b8945be0bb9287b4"
+    },
+    {
+      "path": "shared/selftest.py",
+      "mode": "0644",
+      "size": 18748,
+      "sha256": "6ce6a553d26106e8c6de8643b7ce99b5f99bd245a73b032bb4b88b52c5c1da7b"
+    },
+    {
+      "path": "shared/setup.py",
+      "mode": "0644",
+      "size": 7559,
+      "sha256": "9b67f9e89a006486c10784cd2db65d510646e2179cfc6da9d76419ccb2e1efa1"
+    },
+    {
+      "path": "shared/shortcut.py",
+      "mode": "0644",
+      "size": 7808,
+      "sha256": "94464521fb2c43edf8aaa1c8fef10f8036003cff453319ba45866f6ee9330422"
+    },
+    {
+      "path": "shared/startup.py",
+      "mode": "0644",
+      "size": 14880,
+      "sha256": "149132ae3bc5742e2e6e4f662b7406b385089eba667bfb1f87bbe314d173c33a"
+    },
+    {
+      "path": "shared/storage.py",
+      "mode": "0644",
+      "size": 1758,
+      "sha256": "f7d7fceaab6c2ac55d9ec7d0d641e01a241fedf8ff30c6ff381ca10fb4187897"
+    },
+    {
+      "path": "shared/touch_ui.py",
+      "mode": "0644",
+      "size": 19333,
+      "sha256": "0f7a9c897ccfe36a5cb5033d59f184f8eaaa7764857cacf7db86dbbd74ed7ffc"
+    },
+    {
+      "path": "shared/web_access.py",
+      "mode": "0644",
+      "size": 7094,
+      "sha256": "81500b71b8e102f23f7c9b688649012852db85bcc7a31e53f472389ca37e765b"
+    },
+    {
+      "path": "shared/webport.py",
+      "mode": "0644",
+      "size": 14942,
+      "sha256": "dff09e6ec053d708107990e7c5662e6a4e5f893923087111c215e981fe072777"
+    }
+  ]
+}

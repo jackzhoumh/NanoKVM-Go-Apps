@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Pet · 双端共养设计预览</title>
+  <style>
+    :root {
+      --ink: #183d43;
+      --muted: #536d73;
+      --sea: #087367;
+      --mint: #e1f4e9;
+      --line: #d5e6e3;
+      --paper: #f3f8f6;
+      --honey: #ffce66;
+      --fox: #eb743e;
+      --blue: #397dc6;
+      font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p { margin: 0; }
+    body { font-size: 14px; }
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 10px;
+      touch-action: manipulation;
+    }
+    button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #07857074; }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid #bb551e; outline-offset: 2px; }
+    button:disabled { color: #607174; background: #e3eae8; cursor: default; }
+    .icon { width: 19px; height: 19px; flex: none; vertical-align: middle; }
+    .shell { width: min(1272px, 94%); margin: auto; }
+    .identity, .top, .inline, .btn, .paneHeading, .brand, .options,
+    .screenBar, .nav, .info, .nav button, .webTitle, .foot, .lead {
+      display: flex; align-items: center; gap: 9px;
+    }
+    .top, .paneHeading, .webTitle, .foot, .screenBar { justify-content: space-between; }
+    .top { min-height: 92px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .brand { font: 900 36px/1 "Trebuchet MS", sans-serif; letter-spacing: -2px; color: var(--sea); }
+    .brand svg { width: 38px; height: 38px; }
+    h1 { font-size: 19px; margin-left: 15px; letter-spacing: .02em; }
+    h2 { font-size: 17px; }
+    h3 { font-size: 16px; }
+    .quiet, small { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .tag { color: #246355; background: #dcefe8; padding: 4px 10px; border-radius: 30px; font-size: 12px; }
+    .btn { padding: 10px 16px; border: 1px solid var(--line); background: white; justify-content: center; font-weight: 600; }
+    .btn.primary { background: var(--sea); color: white; border-color: var(--sea); }
+    .btn.warm { background: var(--honey); border-color: #edbf5e; color: #63411b; }
+    .btn.small { padding: 7px 11px; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 328px minmax(0,1fr); gap: 34px; padding: 20px 0 26px; }
+    .paneHeading { min-height: 52px; margin-bottom: 9px; }
+    .panel, .webApp { background: white; border: 1px solid var(--line); border-radius: 22px; }
+    .webApp { box-shadow: 0 10px 22px #113b3b06; overflow: hidden; min-height: 520px; }
+    .hardware {
+      display: grid; place-content: center; width: 100%; min-height: 324px;
+      border-radius: 42px; padding: 18px 10px 12px; color: white;
+      background: linear-gradient(145deg,#385761,#1d3840 60%,#122f34);
+      box-shadow: inset 0 3px 2px #ffffff3d, inset 0 -5px #0d2429, 0 12px 18px #1b43431e;
+    }
+    .caseMark { color: #bdd3d6; text-align: center; margin-top: 15px; font: 600 11px/1.3 sans-serif; letter-spacing: 2px; }
+    #touch { width: 270px; height: 240px; color: var(--ink); background: #fcfdfa; position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 7px #102328; }
+    #touch.vertical { width: 240px; height: 270px; }
+    .screenBar { height: 35px; padding: 0 9px; font-weight: 700; font-size: 13px; }
+    .screenBar button { height: 31px; min-width: 40px; color: var(--sea); }
+    .screenBar output { font: 700 12px monospace; color: var(--sea); }
+    .screenBar .icon { width: 15px; height: 15px; }
+    .screenBody { padding: 1px 8px 5px; height: calc(100% - 35px); display: flex; flex-direction: column; gap: 5px; }
+    .screenBody .scene { flex: 1; border-radius: 9px; }
+    .touchActions { display: flex; gap: 5px; }
+    .touchActions button, .touchGrid button {
+      flex: 1; min-height: 35px; padding: 2px; font-size: 13px;
+      font-weight: 600; background: #e5f2ed; border-radius: 7px;
+    }
+    .touchActions button:first-child:not(:disabled) { color: #61360f; background: var(--honey); }
+    .touchActions button:last-child { color: white; background: var(--sea); }
+    .touchGrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; flex: 1; grid-auto-rows: 1fr; }
+    .touchGrid button { display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .touchGrid .icon { width: 16px; color: var(--sea); }
+    .touchGrid button[aria-pressed=true], .choice.active { background: var(--sea); color: white; }
+    .touchGrid button[aria-pressed=true] .icon { color: white; }
+    .touchGrid .avatar { width: 28px; height: 28px; }
+    .screenMsg { font-size: 12px; color: #245556; text-align: center; min-height: 18px; }
+    .screenNote { margin: auto; padding: 10px; font-size: 14px; line-height: 1.65; }
+    .log { padding: 18px; margin-top: 22px; }
+    .log .inline { justify-content: space-between; }
+    .log ol { padding: 0; margin: 9px 0 0; list-style: none; }
+    .log li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; line-height: 1.6; font-size: 13px; }
+    .log li + li { border-top: 1px dashed var(--line); color: var(--muted); }
+    .log b { font: 700 13px/1 monospace; color: var(--sea); }
+    .nav { gap: 5px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+    .nav button { justify-content: center; flex: 1; gap: 6px; min-height: 40px; font-weight: 600; }
+    .nav button[aria-current] { color: var(--sea); background: var(--mint); }
+    .nav .icon { width: 18px; }
+    .webBody { padding: 23px; }
+    .webTitle { margin-bottom: 16px; gap: 8px; }
+    .webTitle h2 { font-size: 22px; }
+    .avatar { width: 45px; height: 45px; }
+    .lead { gap: 12px; }
+    .scene {
+      background: #b3e6e6; height: 265px; width: 100%;
+      position: relative; overflow: hidden; border-radius: 15px; isolation: isolate;
+    }
+    .land { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .actor { position: absolute; transform: translateX(-50%); aspect-ratio: 1; height: 42%; bottom: 14%; }
+    .actor svg { width: 100%; height: 100%; display: block; }
+    .actor.main { height: 68%; bottom: 6%; left: 50%; z-index: 1; }
+    .actor.left { left: 20%; }
+    .actor.right { left: 80%; }
+    .actor:hover:not(:disabled) { filter: drop-shadow(0 3px 0 #fffc); box-shadow: none; }
+    .actor:active:not(:disabled) { transform: translate(-50%,2px); }
+    .speech { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); font-size: 14px; color: #355355; font-weight: 600; background: white; box-shadow: 0 3px #13584a13; padding: 8px 15px; border-radius: 16px; z-index: 2; white-space: nowrap; }
+    .speech:after { content: ""; position: absolute; bottom: -7px; left: 50%; border: 8px solid transparent; border-top: 10px solid white; border-bottom: 0; }
+    .tiny .actor { height: 31%; }
+    .tiny .actor.left { left: 17%; }
+    .tiny .actor.right { left: 83%; }
+    .tiny .actor.main { height: 70%; }
+    .tiny .speech { padding: 3px 8px; font-size: 12px; top: 5%; }
+    .meters { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin: 19px 2px; }
+    .meter { font-size: 13px; font-weight: 600; }
+    .meter span { float: right; font: 600 14px/1.5 monospace; }
+    .bar { height: 7px; background: #eaf0ed; border-radius: 12px; margin-top: 8px; overflow: hidden; }
+    .bar i { display: block; border-radius: inherit; height: 100%; }
+    .options { flex-wrap: wrap; }
+    .quick .btn { flex: 1; min-height: 46px; gap: 6px; padding: 8px; }
+    .webNote { display: flex; align-items: flex-start; gap: 9px; padding: 14px 20px; color: #306358; background: #edf7f2; font-size: 13px; line-height: 1.6; }
+    .webNote .icon { margin-top: 1px; }
+    .tiles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .tile { padding: 16px; border: 1px solid var(--line); text-align: left; min-height: 86px; }
+    .tile span, .tile strong { display: block; }
+    .tile span { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .tile.selected { box-shadow: inset 0 0 0 2px var(--sea); background: var(--mint); }
+    .tile .avatar { width: 76px; height: 76px; }
+    .tile.pet { text-align: center; }
+    .setting { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .setting small, .setting strong { display: block; }
+    .switch { flex: none; width: 48px; height: 28px; background: #96a9ae; padding: 3px; border-radius: 20px; }
+    .switch:before { display: block; content: ""; height: 22px; width: 22px; border-radius: 50%; background: white; }
+    .switch[aria-checked=true] { background: var(--sea); }
+    .switch[aria-checked=true]:before { margin-left: auto; }
+    .detail { margin: 15px 0; padding: 18px; background: #f2f7f4; border-radius: 14px; line-height: 1.85; }
+    .foot { border-top: 1px solid var(--line); padding: 17px 0 28px; gap: 12px; flex-wrap: wrap; }
+    .foot span { max-width: 760px; }
+    .help { padding: 18px 22px; margin-top: 16px; line-height: 1.9; }
+    .help strong { color: var(--sea); }
+    .catalog { margin-bottom: 24px; padding: 20px; }
+    .catalog summary { font-size: 16px; font-weight: 700; cursor: pointer; }
+    .catalog .options { margin: 18px 0 12px; }
+    .catalog .options button[aria-pressed=true] { background: var(--sea); color: white; }
+    .catalog ul { padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(234px,1fr)); gap: 12px; list-style: none; }
+    .catalog li { border-top: 1px solid var(--line); padding: 10px 0; line-height: 1.8; }
+    .catalog li strong { display: block; color: var(--sea); }
+    [hidden] { display: none !important; }
+    @media (max-width: 1080px) {
+      .layout { gap: 18px; grid-template-columns: 310px minmax(0,1fr); }
+      .nav { padding: 10px 8px; }
+      .nav button { flex-direction: column; gap: 3px; padding: 6px 0; font-size: 13px; }
+      .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .webBody { padding: 16px; }
+      .quick .btn { font-size: 13px; padding: 6px; }
+      .quick .icon { display: none; }
+      .meters { gap: 12px; }
+      .scene { height: 223px; }
+    }
+    @media (max-width: 840px) {
+      .shell { max-width: 660px; }
+      .layout { grid-template-columns: minmax(0,1fr); }
+      .hardware { width: min(328px,100%); margin: auto; }
+      .log { margin-top: 16px; }
+      .log li:not(:first-child) { display: none; }
+      .webPane { grid-row: 1; }
+      .top { min-height: 70px; }
+      .brand { font-size: 26px; }
+      .brand svg { width: 29px; height: 29px; }
+      h1 { font-size: 15px; margin: 0; }
+      .identity .tag { display: none; }
+      .webApp { min-height: 0; }
+    }
+    @media (max-width: 540px) {
+      .layout { padding-top: 5px; }
+      .shell { width: calc(100% - 20px); }
+      .top .btn { padding: 7px; }
+      .top .icon { display: none; }
+      .nav { gap: 1px; padding: 7px 4px; }
+      .nav button { font-size: 12px; }
+      .webBody { padding: 12px; }
+      .webTitle h2 { font-size: 18px; }
+      .webTitle .btn { padding: 8px 10px; font-size: 12px; }
+      .lead { gap: 6px; }
+      .webTitle .quiet { font-size: 12px; }
+      .scene { height: clamp(156px,51vw,217px); }
+      .actor { height: 33%; }
+      .actor.left { left: 15%; }
+      .actor.right { left: 85%; }
+      .speech { font-size: 12px; padding: 5px 10px; }
+      .meters { grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 14px 2px; }
+      .options .btn { flex: auto; font-size: 13px; padding: 9px; }
+      .quick { display: grid; grid-template-columns: repeat(2,1fr); }
+      .quick .btn { min-height: 38px; }
+      .quick .icon { display: block; }
+      .tile { padding: 10px; min-height: 76px; }
+      .webNote { padding: 11px; }
+      .webTitle .avatar { display: none; }
+      .foot { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="paw" viewBox="0 0 48 48">
+        <g fill="currentColor" transform="rotate(-12 24 24)">
+          <ellipse cx="8" cy="20" rx="5" ry="7"/>
+          <ellipse cx="18" cy="10" rx="5" ry="7"/>
+          <ellipse cx="31" cy="10" rx="5" ry="7"/>
+          <ellipse cx="40" cy="21" rx="5" ry="7"/>
+          <path d="M24 18C17 18 8 31 8 36Q9 45 18 42Q24 39 30 42Q40 45 40 36C40 31 31 18 24 18"/>
+        </g>
+      </symbol>
+      <symbol id="face" viewBox="0 0 160 160">
+        <g fill="#423331">
+          <ellipse cx="55" cy="73" rx="5" ry="7"/><ellipse cx="95" cy="73" rx="5" ry="7"/>
+          <path d="M69 80Q75 76 81 80Q75 90 69 80"/>
+        </g>
+        <g fill="white"><circle cx="56" cy="70" r="2"/><circle cx="96" cy="70" r="2"/></g>
+        <g fill="none" stroke="#423331" stroke-width="2.5" stroke-linecap="round">
+          <path d="M75 83q-4 7-10 3m10-3q4 7 10 3"/>
+        </g>
+        <g fill="#f99781" opacity=".7"><ellipse cx="44" cy="82" rx="7" ry="3.5"/><ellipse cx="106" cy="82" rx="7" ry="3.5"/></g>
+      </symbol>
+      <symbol id="fox" viewBox="0 0 160 160">
+        <ellipse cx="85" cy="145" rx="63" ry="9" fill="#375458" opacity=".19"/>
+        <path fill="#db5b2f" d="M82 129Q105 134 113 101Q126 76 154 83Q134 91 147 110Q156 151 89 143Z"/>
+        <path fill="#fff1d1" d="M123 90Q138 78 154 83Q135 92 147 110L136 106L132 113Z"/>
+        <path fill="#e36a33" d="M48 96Q22 139 48 143H104Q126 134 100 96Z"/>
+        <path fill="#fff3dc" d="M54 102Q75 168 96 102Z"/>
+        <path fill="#fa8338" d="M43 106L50 137Q54 145 62 137L66 110M107 106L100 137Q96 145 88 137L84 110"/>
+        <g fill="#663f39"><ellipse cx="56" cy="139" rx="13" ry="7"/><ellipse cx="95" cy="139" rx="13" ry="7"/></g>
+        <path fill="#f9843e" d="M24 57Q15 6 22 6Q40 7 58 32Q75 27 92 32Q112 8 129 6Q136 6 126 57L138 79L128 80L134 88Q109 111 75 109Q39 111 15 88L22 80L12 79Z"/>
+        <path fill="#784238" d="M30 48L25 17Q42 23 49 37M120 48L125 17Q108 23 101 37"/>
+        <path fill="#fff4db" d="M19 75Q49 53 75 85Q101 53 131 75L125 81L134 88Q109 112 75 109Q39 112 15 88L25 81Z"/>
+        <path fill="#ffe2b0" d="M44 58q0-10 13-8l3 5M106 58q0-10-13-8l-3 5"/>
+        <use href="#face" width="160" height="160"/>
+        <path fill="#08756b" d="M44 102Q75 113 107 102L103 112L75 126L46 111Z"/>
+        <circle fill="#ffce66" cx="75" cy="115" r="5"/>
+      </symbol>
+      <symbol id="cat" viewBox="0 0 160 160">
+        <ellipse cx="86" cy="146" rx="60" ry="8" fill="#34535c" opacity=".19"/>
+        <path d="M92 135Q152 151 141 99" fill="none" stroke="#67799b" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="75" cy="114" rx="38" ry="31" fill="#7187a7"/>
+        <ellipse cx="75" cy="121" rx="23" ry="23" fill="#e9f6f9"/>
+        <g fill="#f6fbfe"><ellipse cx="52" cy="140" rx="13" ry="7"/><ellipse cx="98" cy="140" rx="13" ry="7"/></g>
+        <path fill="#8399bd" d="M25 54L28 18Q32 11 54 38Q75 34 96 38Q118 11 122 18L125 54Q151 108 75 110Q-1 108 25 54"/>
+        <path fill="#f3b7ba" d="M34 48L34 29L47 42M116 48L116 29L103 42"/>
+        <path fill="#546584" d="M58 38l8 15 2-16m3-1 4 22 5-22m3 1 2 16 8-15"/>
+        <ellipse cx="75" cy="89" rx="29" ry="18" fill="#f7fdfe"/>
+        <use href="#face" width="160" height="160"/>
+        <path d="M35 82L9 78M35 89L10 95M115 82L141 78M115 89L140 95" stroke="#49556e" stroke-width="3"/>
+        <path d="M50 107L99 107L74 125Z" fill="#ffc451"/>
+      </symbol>
+      <symbol id="rabbit" viewBox="0 0 160 160">
+        <ellipse cx="76" cy="146" rx="52" ry="8" fill="#34535c" opacity=".2"/>
+        <g fill="#fffaf3" stroke="#e2cec3" stroke-width="2">
+          <ellipse cx="119" cy="127" rx="13" ry="12"/>
+          <ellipse cx="75" cy="117" rx="37" ry="30"/>
+          <ellipse cx="51" cy="140" rx="17" ry="7"/><ellipse cx="99" cy="140" rx="17" ry="7"/>
+          <ellipse cx="50" cy="36" rx="15" ry="34" transform="rotate(-15 50 36)"/>
+          <ellipse cx="100" cy="36" rx="15" ry="34" transform="rotate(15 100 36)"/>
+        </g>
+        <g fill="#f9b7af">
+          <ellipse cx="50" cy="37" rx="7" ry="25" transform="rotate(-15 50 37)"/>
+          <ellipse cx="100" cy="37" rx="7" ry="25" transform="rotate(15 100 37)"/>
+        </g>
+        <ellipse cx="75" cy="78" rx="52" ry="35" fill="#fffaf3"/>
+        <use href="#face" width="160" height="160"/>
+        <path fill="#ee7980" d="M75 111q-28-15-17 10L75 115L92 121Q103 96 75 111"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 26 38">
+        <path d="M13 16v20m0-6Q3 29 2 23Q11 23 13 30m0 3Q24 31 25 26Q15 25 13 33" stroke="#469466" fill="#469466" stroke-width="2"/>
+        <path fill="#fffbe9" d="M9 8C2-2 24-2 17 8C28 2 29 20 18 15C26 24 9 29 12 17C7 28-2 16 7 14C-3 14 0 1 9 8"/>
+        <circle fill="#fdb344" cx="13" cy="12" r="4"/>
+      </symbol>
+      <symbol id="meadow" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid slice">
+        <rect width="760" height="270" fill="#b7e9ed"/>
+        <circle cx="629" cy="61" r="40" fill="#ffdc83"/>
+        <g fill="#f6fdfb">
+          <path d="M48 64q-8-24 20-22q10-37 44-15q12 8 10 20q26-5 22 17Z"/>
+          <path d="M540 77q-5-15 15-15q2-25 29-17q13 6 11 14q23-3 24 18Z"/>
+          <path d="M193 94q-1-12 17-13q22-31 39 1q21-3 19 12Z"/>
+        </g>
+        <path fill="#94d5bb" d="M0 116Q97 54 230 133T471 124T760 89V250H0Z"/>
+        <path fill="#69bd9f" d="M0 152Q63 93 157 139T362 147T577 146T760 117V225H0Z"/>
+        <g fill="#3d917b">
+          <path d="M18 160l28-46h-14l29-54 29 54H77l34 46Z"/>
+          <path d="M650 158l22-45h-12l28-51 30 51h-14l32 45Z"/>
+        </g>
+        <path fill="#fffae4" d="M202 153v-35l34-26 34 26v35Z"/>
+        <path fill="#c96745" d="M192 122l43-36 46 36h-13l-33-23-31 23Z"/>
+        <path fill="#9a6346" d="M227 154v-21a9 9 0 0 1 18 0v21Z"/>
+        <path fill="#9fd57e" d="M0 151Q97 139 236 150T496 150T760 153V270H0Z"/>
+        <path fill="#bee793" d="M0 197Q129 170 306 188T556 183T760 176V270H0Z"/>
+        <path fill="#d6ec9f" d="M135 270Q178 224 344 210T636 270Z"/>
+        <path fill="#6eb783" d="M0 190Q47 164 65 222Q101 191 116 240Q189 220 211 270H0ZM760 207Q716 175 681 229Q648 211 626 253Q584 233 558 270H760Z"/>
+        <g fill="#639e6d">
+          <path d="M173 242l-9-15 12 7 4-13 3 16 10-9-6 14Zm343-58-4-9 7 6 4-10v11l6-3-4 5Z"/>
+          <path d="M300 183l-7-8 11 2 3-11 2 15 8-4-6 6Zm177 63-5-13 9 6 2-14 4 15 11-9-7 15Z"/>
+        </g>
+        <use href="#flower" x="62" y="206" width="26" height="38"/>
+        <use href="#flower" x="87" y="227" width="19" height="29"/>
+        <use href="#flower" x="238" y="206" width="23" height="34"/>
+        <use href="#flower" x="505" y="202" width="19" height="29"/>
+        <use href="#flower" x="681" y="218" width="26" height="38"/>
+        <use href="#flower" x="706" y="201" width="19" height="29"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="shell top" id="pet">
+    <div class="identity">
+      <div class="brand"><svg aria-hidden="true"><use href="#paw"/></svg>Pet</div>
+      <h1>双端共养</h1>
+      <span class="tag">离线设计预览</span>
+    </div>
+    <div class="inline">
+      <button class="btn small" data-do="help" aria-expanded="false" aria-controls="guide">操作提示</button>
+      <button class="btn small" data-do="reset">重置示例</button>
+    </div>
+  </header>
+  <aside id="guide" class="shell help panel" hidden>
+    <strong>试一试</strong>　在触屏点“喂食”，观察网页的饱腹值。点另一只宠物，两端一起换主宠。
+    在设置中切换行为开关、查看自启和后台组合。两个界面可独立翻页。
+    <p>这是设计样稿。只在当前页面保存示例数值，刷新即恢复。授权、录音、任务、模型和卸载入口仅说明流程。</p>
+  </aside>
+  <main class="shell layout">
+    <section class="touchPane" aria-label="设备端">
+      <div class="paneHeading">
+        <h2>设备触屏</h2>
+        <button class="btn small" data-do="rotate" id="rotate">切换竖屏</button>
+      </div>
+      <div class="hardware">
+        <div id="touch" aria-label="模拟触屏"></div>
+        <div class="caseMark">NanoKVM Go</div>
+      </div>
+      <div class="panel log">
+        <div class="inline"><h3>双端动态</h3><span id="revision" class="tag"></span></div>
+        <ol id="log" aria-live="polite"></ol>
+      </div>
+    </section>
+    <section class="webPane" aria-label="网页端">
+      <div class="paneHeading">
+        <h2>认证网页</h2>
+        <span class="quiet">同一家园 · 示例数据</span>
+      </div>
+      <div id="web" class="webApp"></div>
+    </section>
+  </main>
+  <details class="shell panel catalog">
+    <summary>查看 12 个物种的动作验收清单</summary>
+    <div class="options" id="species"></div>
+    <p id="mapping" aria-live="polite"></p>
+    <ul id="moves"></ul>
+    <small>清单是后续制作目标。换色、镜像和不同机位不单独计数。三只示例角色仅用于本页交互。</small>
+  </details>
+  <footer class="shell foot quiet">
+    <span>Pet 设计稿 · 此页不连接设备、不录音、不发送数据。点击两侧的宠物切换主宠。</span>
+    <span>12 种宠物规划 · 每种至少 48 个动作</span>
+  </footer>
+  <script type="application/json" id="matrix">
+    {
+      "species": {
+        "猫": "压低前身，扑向滚动的果实并用爪按住",
+        "犬": "蹬地前跃，前爪托接后落地",
+        "兔": "后腿起跳，前爪抱住果实，耳朵跟随回弹",
+        "狐": "侧跃接住，摆尾保持平衡",
+        "熊": "直立伸掌，将果实收在怀中",
+        "鹦鹉": "振翅转向，伸喙接住果实",
+        "金鱼": "摆尾加速，跃出水面衔取",
+        "海豚": "冲出水面，用吻部顶回果实",
+        "龟": "伸颈对准落点，用前肢拦停果实",
+        "守宫": "贴地转身，用前足截住果实",
+        "龙": "短距滑翔，用前爪抓取",
+        "独角兽": "小跑减速，低头将果实挑回"
+      },
+      "groups": {
+        "日常": "待机、伸展、打哈欠、整理身体、环顾、打盹、熟睡、醒来",
+        "移动": "慢行、快跑、跃起、转身、靠近、退让、躲藏、探索",
+        "照料": "吃主食、吃零食、饮水、拒食、洗浴、清洁、服药、康复",
+        "情绪": "欢呼、委屈、生气、害怕、惊讶、好奇、困倦、生病",
+        "社交": "招呼、依偎、回应抚摸、邀请、追逐、赠礼、分享、告别",
+        "互动": "抛接、扑击、吹泡泡、跟拍、寻宝、解谜、庆祝胜利、失败反应"
+      }
+    }
+  </script>
+  <script>
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+    const pages = {
+      home: '家园', care: '照料', play: '娱乐', growth: '成长',
+      items: '物品', chat: '陪伴', settings: '设置'
+    };
+    const names = {
+      ...pages, menu: '菜单', family: '切换主宠', rules: '行为开关',
+      runtime: '运行开关', games: '小游戏', look: '外观主题',
+      memory: '长期记忆', auto: '自动照料', sound: '语音对话'
+    };
+    const icons = {
+      home: 'M3 10L12 3L21 10V21H15V14H9V21H3Z',
+      care: 'M12 21C-10 7 6-2 12 7C18-2 34 7 12 21Z',
+      play: 'M8 6H16Q20 6 21 12L22 17Q22 22 17 18L15 16H9L7 18Q2 22 2 17L3 12Q4 6 8 6ZM6 11H10M8 9V13M15 12H15.3M18 10H18.3',
+      growth: 'M12 21V11M12 14C4 14 3 10 3 6Q12 6 12 14ZM12 11Q11 3 21 3Q21 11 12 11Z',
+      items: 'M4 8H20L21 21H3ZM8 10V7A4 4 0 0 1 16 7V10',
+      chat: 'M4 17Q1 14 3 8Q5 2 14 3Q22 4 21 12Q20 20 10 19L4 22ZM8 11H8.2M12 11H12.2M16 11H16.2',
+      settings: 'M4 6H9M13 6H20M4 12H14M18 12H20M4 18H6M10 18H20M13 6A2 2 0 1 1 9 6A2 2 0 1 1 13 6M18 12A2 2 0 1 1 14 12A2 2 0 1 1 18 12M10 18A2 2 0 1 1 6 18A2 2 0 1 1 10 18',
+      food: 'M2 11H22Q21 21 12 21T2 11ZM4 11Q4 6 9 6Q12 0 16 6Q20 6 20 11',
+      water: 'M12 2Q5 11 5 14A7 7 0 1 0 19 14Q19 11 12 2ZM9 14Q9 17 12 17',
+      switch: 'M3 8H20L15 3M21 16H4L9 21',
+      info: 'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 11V17M12 7V7.3',
+      back: 'M16 4L8 12L16 20'
+    };
+    const petTypes = ['狐', '猫', '兔'];
+    const sprites = ['fox', 'cat', 'rabbit'];
+    const meters = ['饱腹', '水分', '心情', '精力'];
+    const palette = ['#eab134', '#5597cf', '#ee8064', '#2ca58c'];
+    const actions = {
+      feed: ['喂食', 'food', 0, 10, '好香呀！'],
+      drink: ['饮水', 'water', 1, 8, '咕噜咕噜'],
+      stroke: ['抚摸', 'care', 2, 5, '再摸摸我吧'],
+      playBall: ['抛接果实', 'play', 2, 7, '接住啦！'],
+      nap: ['休息', 'growth', 3, 12, '睡得真香'],
+      snack: ['零食', 'food', 0, 4, '还想吃一口']
+    };
+    const menus = {
+      care: ['feed', 'drink', 'snack', 'stroke', 'nap', '洗护与清洁', '就医与管教', '灯光与唤醒'],
+      play: ['games', '玩具', '探索', '旅行', '社交', '场景与天气', '节庆与信件', '偶发事件'],
+      games: ['playBall', '萤火追逐', '泡泡消除', '翻牌记忆', '节拍脚印', '草丛寻找', '雨滴反应', '回家拼图'],
+      growth: ['生命阶段', '进化路线', '行动原因', '个体偏好', '配对与遗传', '谱系', '纪念与重孵', '休假与暂停'],
+      items: ['背包', '商店', '装扮', '家具', '任务', '奖励', '成就', '资源包'],
+      chat: ['文字对话', 'sound', 'memory', 'auto', '服务配置', '故事与日记', '安静时段', '主动问候'],
+      settings: ['rules', 'runtime', 'look', '网页', '备份与恢复', '存储与日志', '依赖检查', '卸载'],
+      look: ['分层 2D', '像素主题', '参数化表情', '立体转帧', '网页实时 3D', '减弱动效'],
+      memory: ['开启后自动摘要', '查看与修改', '暂停与清空', '外发范围'],
+      auto: ['基础照料', '治疗与作息', '游戏与任务', '间隔与预算', '离线代办', '撤销授权'],
+      sound: ['配对网页', '独立声卡', '开始与结束', '打断播报']
+    };
+    const notes = {
+      '洗护与清洁': '梳理、洗澡、清理排泄物和住处分别记录。查看具体对象后再消耗用品。',
+      '就医与管教': '查看症状或呼唤原因。治疗看用药间隔，管教有独立窗口。',
+      '灯光与唤醒': '按物种作息开灯、关灯、入睡或唤醒。睡眠和离开页面分开处理。',
+      '配对与遗传': '核对双亲、血缘、家园名额和代价。后代继承先天特征，另建记忆。',
+      '行动原因': '精力降低时优先休息，暂不追逐，仍可安抚。',
+      '生命阶段': '孵化 → 幼年 → 少年 → 成年 → 老年。离开时最多补算 8 小时的需求。',
+      '休假与暂停': '休假冻结年龄、需求和任务。单宠暂停不影响同一家园的伙伴。',
+      '网页': '首选端口默认 19376，可在触屏和管理网页设置。下次服务启动生效，占用时自动顺延。/pet/ 跳转到实际端口。',
+      '备份与恢复': '预览家园、谱系和背包差异，确认后换代。普通导出不包含密钥、授权和记忆。',
+      '存储与日志': '查看程序与产物占用。清日志、清记忆、清家园各自需要确认。',
+      '依赖检查': '先自检已有组件。缺项展示完整变更清单，刷新索引和安装分别确认。',
+      '卸载': '默认保留配置，删除配置需二次确认。家园和加密记忆仍保留。这里只展示规则。',
+      '配对网页': '选择已认证的可见网页，该页用户同意本次收发后才能使用。此预览不请求权限。',
+      '独立声卡': '只允许已验证的独立声卡，排除原厂音轨、环回和默认设备。',
+      '开始与结束': '触屏点按开始，再点结束。网页按住说话、松开结束，页面隐藏时立即中止。',
+      '外发范围': '启用本机摘要和向模型发送摘要分别授权。停用后停止读取与新增。',
+      '暂停与清空': '暂停保留旧记录。清空需单独确认，同时撤销相关解密材料。',
+      '开启后自动摘要': '长期记忆默认关。启用后按宠物加密保存偏好，可编辑、删除或停用。',
+      '服务配置': '识别、对话、合成分别选择自托管或云端，确认发送的字段、目的地和可能费用。',
+      '游戏与任务': '自动成绩与人工成绩分列，普通奖励按局次和任务去重。',
+      '离线代办': '无人时不访问外部服务，回来按授权条件和同一预算补算。',
+      '间隔与预算': '设置单宠触发条件、最小间隔、周期次数、库存和虚拟币限额。',
+      '网页实时 3D': '网页可旋转视角。设备展示同一角色的立体转帧。此处仅展示路线。',
+      '参数化表情': '眼神、嘴型和对话口型叠加在角色上，优先表达疾病和困倦。'
+    };
+
+    const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+        stroke-linecap="round"><path d="${icons[key]}"/></svg>`;
+    const avatar = i => `<svg class="avatar" viewBox="0 0 160 160"
+        aria-hidden="true"><use href="#${sprites[i]}"/></svg>`;
+    const button = (op, text, css = '', attrs = '') =>
+      `<button class="${css}" data-do="${op}" ${attrs}>${text}</button>`;
+    const view = { touch: 'home', web: 'home' };
+    const details = { touch: '', web: '' };
+    const touchParent = { games: 'play', look: 'settings', runtime: 'settings',
+      rules: 'settings', auto: 'chat', memory: 'chat', sound: 'chat', family: 'home' };
+    let pets, current, rev, feedEnabled, background, boot, events, vertical;
+
+    function reset() {
+      pets = [
+        { name: '栗子', stage: '幼年', values: [68, 80, 92, 74] },
+        { name: '小雨', stage: '成年', values: [52, 71, 66, 95] },
+        { name: '团团', stage: '少年', values: [84, 65, 79, 81] }
+      ];
+      for (const pet of pets) {
+        pet.manual = null;
+        pet.speech = '今天一起玩吧！';
+      }
+      current = 0;
+      rev = 1;
+      feedEnabled = true;
+      background = boot = vertical = false;
+      view.touch = view.web = 'home';
+      details.touch = details.web = '';
+      events = ['两端已选中小狐栗子。试试喂食或切换主宠。'];
+    }
+
+    function scene(tiny) {
+      const actors = [1, 2, 0].map((offset, pos) => {
+        const i = (current + offset) % pets.length;
+        const action = offset ? 'pick' + i : 'stroke';
+        const label = (offset ? '切换到' : '抚摸') + pets[i].name;
+        return button(action, avatar(i), 'actor ' + ['left', 'right', 'main'][pos],
+                      `aria-label="${label}"`);
+      }).join('');
+      return `<div class="scene ${tiny ? 'tiny' : ''}">
+        <svg class="land" aria-hidden="true"><use href="#meadow" width="100%" height="100%"/></svg>
+        <div class="speech">${pets[current].speech}</div>${actors}</div>`;
+    }
+
+    function unavailable(op) {
+      const p = pets[current];
+      if (op === 'feed' && !(p.manual ?? feedEnabled)) return '喂食开关已关闭';
+      return p.values[actions[op][2]] === 100 ? '已满足' : '';
+    }
+
+    function actionButton(op, tiny) {
+      const [title, glyph] = actions[op];
+      const reason = unavailable(op);
+      const label = reason ? (reason === '已满足' ? title + '已满' : '喂食已关') : title;
+      return button(op, (tiny ? '' : icon(glyph)) + label,
+                    tiny ? '' : 'btn' + (op === 'feed' ? ' warm' : ''),
+                    reason ? `disabled title="${reason}"` : '');
+    }
+
+    function ruleButtons(tiny) {
+      const p = pets[current];
+      const effective = p.manual ?? feedEnabled;
+      const choice = (op, label, on) =>
+        button(op, label, tiny ? '' : 'btn choice' + (on ? ' active' : ''),
+               `aria-pressed="${on}"`);
+      const toggle = button('global', '家园默认 · ' + (feedEnabled ? '开' : '关'),
+                            tiny ? '' : 'btn');
+      const options = choice('inherit', '继承', p.manual === null) +
+        choice('allow', '单宠开', p.manual === true) +
+        choice('deny', '单宠关', p.manual === false);
+      const summary = `${p.name} · 手动喂食${effective ? '可用' : '已关'}`;
+      return tiny ? `<p class="screenMsg">${summary}</p>
+        <div class="touchGrid">${toggle}${options}</div>
+        <p class="screenMsg">自主与 AI 分开控制</p>` :
+        `<h3>手动喂食</h3><div class="setting">
+          <div><strong>家园默认</strong><small>影响所有选择继承的宠物</small></div>${toggle}
+        </div><div class="setting"><strong>${p.name}的设置</strong>
+        <div class="options">${options}</div></div>
+        <div class="detail">${summary} · 来自${p.manual === null ? '家园默认' : '单宠覆盖'}。
+        自主行为、需求计时和 AI 授权另行管理。本页演示一项手动行为的继承关系。</div>`;
+    }
+
+    function runtime(tiny) {
+      const items = [
+        ['boot', '开机自启', boot, '开机后等待首次使用'],
+        ['background', '后台运行', background, '保留网页访问，养成速度不变']
+      ];
+      const status = background ? '退出后网页仍可访问' : '仅剩网页退出后等 30 秒';
+      if (tiny) {
+        return `<div class="touchGrid">${items.map(([op, label, enabled]) =>
+          button(op, label + (enabled ? ' · 开' : ' · 关'), '',
+                 `aria-pressed="${enabled}"`)).join('')}</div>
+          <p class="screenMsg">${status}</p>`;
+      }
+      return items.map(([op, label, enabled, note]) =>
+        `<div class="setting"><div><strong>${label}</strong><small>${note}</small></div>
+          ${button(op, '', 'switch', `role="switch" aria-label="${label}" aria-checked="${enabled}"`)}
+        </div>`).join('') + `<p class="detail">${boot ? '开机自动启动' : '手动打开触屏启动'}。
+        ${status}。${background ? '' : '无网页时最后触屏退出即停服。'}无人时不采音、不访问模型。</p>`;
+    }
+
+    function pageContent(key, tiny) {
+      if (key === 'rules') return ruleButtons(tiny);
+      if (key === 'runtime') return runtime(tiny);
+      const grid = tiny ? 'touchGrid' : 'tiles';
+      if (key === 'family') {
+        return `<div class="${grid}">${pets.map((p, i) =>
+          button('pick' + i, avatar(i) + (tiny ? p.name :
+            `<strong>${p.name}</strong><span>${petTypes[i]} · ${p.stage}${current === i ? ' · 主宠' : ''}</span>`),
+          tiny ? '' : 'tile pet' + (i === current ? ' selected' : ''),
+          `aria-pressed="${i === current}"`)).join('')}</div>`;
+      }
+      const menu = key === 'menu' ? Object.keys(pages).concat('family') : menus[key];
+      return `<div class="${grid}">${menu.map(op => {
+        if (op in actions) return actionButton(op, tiny);
+        const label = names[op] || op;
+        const route = names[op] ? op : 'note-' + op;
+        const hint = names[op] ? '查看设置与选项' : '查看设计说明';
+        return button(route, tiny ? (icons[op] ? icon(op) : '') + label :
+          `<strong>${label}</strong><span>${hint} ›</span>`, tiny ? '' : 'tile');
+      }).join('')}</div>`;
+    }
+
+    function explain(side) {
+      const page = view[side];
+      const label = details[side];
+      if (notes[label]) return notes[label];
+      const summaries = {
+        care: '先核对需求和库存，再提交动作。两个界面共用同一次结果。',
+        play: '使用同一只主宠的状态、偏好和场景，活动奖励由设备统一结算。',
+        growth: '按可信时长和照料结果推进阶段，切宠不丢失每只宠物的经历。',
+        items: '物品和余额以家园账本为准，消耗与奖励同时提交，不发生真实支付。',
+        games: '支持触屏点按和网页输入，设备校验步号和局次，只结算一次。',
+        chat: '需单独启用相应服务并确认接收方。无网络时用本地短句与表情。',
+        look: '共用外观和动作时间线。此页仅说明设计，未加载正式角色包。',
+        auto: '默认关闭。逐项授权、逐宠限额，撤销后丢弃未执行的建议。',
+        memory: '记忆按宠物加密保存，可查改删停，卸载时随家园保留。',
+        sound: '明确授权后才能收发，本机和配对网页只选其一。'
+      };
+      return summaries[page] || '此处展示设置路径。预览不改变真实设备。';
+    }
+
+    function touchView() {
+      const p = pets[current];
+      const key = view.touch;
+      const back = button('back', icon('back') + '返回');
+      let title = details.touch || names[key];
+      let body;
+      if (details.touch) {
+        body = `<p class="screenNote">${explain('touch')}</p>`;
+      } else if (key === 'home') {
+        title = button('family', p.name + ' · ' + p.stage + ' ▾');
+        body = scene(true) + `<div class="touchActions">${actionButton('feed', true)}
+          ${actionButton('stroke', true)}${button('menu', '菜单')}</div>`;
+      } else {
+        body = pageContent(key, true);
+      }
+      const left = key === 'home' ? '' : back;
+      $('touch').classList.toggle('vertical', vertical);
+      $('rotate').textContent = vertical ? '切换横屏' : '切换竖屏';
+      $('touch').innerHTML = `<div class="screenBar">${left}<strong>${title}</strong>
+        ${key === 'home' ? `<output>饱腹 ${p.values[0]}</output>` : button('home', '家园')}
+        </div><div class="screenBody">${body}</div>`;
+    }
+
+    function webView() {
+      const p = pets[current];
+      const key = view.web;
+      const parent = touchParent[key] || key;
+      const nav = Object.entries(pages).map(([op, label]) =>
+        button(op, icon(op) + label, '', op === parent ? 'aria-current="page"' : '')).join('');
+      const home = key === 'home';
+      const heading = home ? p.name : details.web || names[key];
+      const sub = home ? `${petTypes[current]} · ${p.stage} · 当前主宠` : `当前主宠 · ${p.name}`;
+      const controls = home ? button('family', icon('switch') + '切换主宠', 'btn') :
+        button('back', icon('back') + '返回', 'btn small');
+      let body;
+      if (home) {
+        const bars = meters.map((label, i) => `<div class="meter"><span>${p.values[i]}</span>
+          ${label}<div class="bar"><i style="width:${p.values[i]}%;background:${palette[i]}"></i></div></div>`);
+        body = scene(false) + `<div class="meters">${bars.join('')}</div>
+          <div class="options quick">${['feed', 'drink', 'stroke', 'playBall'].map(op =>
+            actionButton(op, false)).join('')}</div>`;
+      } else if (details.web) {
+        body = `<p class="detail">${explain('web')}</p>`;
+      } else {
+        body = pageContent(key, false);
+      }
+      $('web').innerHTML = `<nav class="nav" aria-label="网页菜单">${nav}</nav>
+        <div class="webBody">
+          <div class="webTitle"><div class="lead">${avatar(current)}
+            <div><h2>${heading}</h2><p class="quiet">${sub}</p></div>
+          </div>${controls}</div>${body}
+        </div><div class="webNote">${icon('info')}<span>${events[0]}</span></div>`;
+    }
+
+    function redraw() {
+      touchView();
+      webView();
+      $('revision').textContent = '修订 ' + rev;
+      $('log').innerHTML = events.slice(0, 3).map((entry, i) =>
+        `<li><b>${String(rev - i).padStart(2, '0')}</b>${entry}</li>`).join('');
+    }
+
+    function dispatch(side, op) {
+      const p = pets[current];
+      const source = side === 'touch' ? '触屏' : '网页';
+      let message = '';
+      if (op === 'rotate') {
+        vertical = !vertical;
+      } else if (op === 'reset') {
+        reset();
+      } else if (op === 'help') {
+        $('guide').hidden = !$('guide').hidden;
+        document.querySelector('[data-do="help"]').setAttribute('aria-expanded', !$('guide').hidden);
+        return;
+      } else if (op === 'back') {
+        if (details[side]) details[side] = '';
+        else view[side] = touchParent[view[side]] ||
+          (side === 'touch' && view[side] !== 'menu' ? 'menu' : 'home');
+      } else if (op in names) {
+        details[side] = '';
+        view[side] = op;
+      } else if (op.startsWith('note-')) {
+        details[side] = op.slice(5);
+      } else if (op.startsWith('pick')) {
+        const next = Number(op.slice(4));
+        if (next !== current) {
+          current = next;
+          message = `${source}选中${pets[next].name}，两端已同步主宠。`;
+          details.touch = details.web = '';
+        }
+        view[side] = 'home';
+      } else if (op in actions) {
+        if (unavailable(op)) return;
+        const [label, , index, change, speech] = actions[op];
+        const original = p.values[index];
+        p.values[index] = Math.min(100, original + change);
+        p.speech = speech;
+        message = `${source} · ${label}，${p.name}的${meters[index]}由 ${original} 变为 ${p.values[index]}。`;
+      } else if (op === 'boot' || op === 'background') {
+        if (op === 'boot') boot = !boot;
+        else background = !background;
+        const enabled = op === 'boot' ? boot : background;
+        message = `${source}已${enabled ? '开启' : '关闭'}${op === 'boot' ? '开机自启' : '后台运行'}。`;
+      } else {
+        if (op === 'global') feedEnabled = !feedEnabled;
+        else p.manual = { inherit: null, allow: true, deny: false }[op];
+        message = `${source}更新喂食规则，${p.name}的手动喂食${(p.manual ?? feedEnabled) ? '可用' : '已关'}。`;
+      }
+      if (message) {
+        rev++;
+        events.unshift(message);
+        events.length = Math.min(3, events.length);
+      }
+      redraw();
+    }
+
+    document.addEventListener('click', event => {
+      const btn = event.target.closest('button[data-do]');
+      if (!btn) return;
+      const side = btn.closest('#touch') ? 'touch' : 'web';
+      const op = btn.dataset.do;
+      const focused = btn === document.activeElement && event.detail === 0;
+      dispatch(side, op);
+      if (focused && !btn.isConnected) {
+        const scope = $(side);
+        const target = scope.querySelector(`[data-do="${op}"]`) ||
+          scope.querySelector('[data-do="back"]') || scope.querySelector('button');
+        target?.focus({ preventScroll: true });
+      }
+    });
+    const matrix = JSON.parse($('matrix').textContent);
+    for (const [name, example] of Object.entries(matrix.species)) {
+      const btn = document.createElement('button');
+      btn.textContent = name;
+      btn.className = 'btn small';
+      btn.addEventListener('click', () => {
+        for (const item of $('species').children) {
+          item.setAttribute('aria-pressed', item === btn);
+        }
+        $('mapping').textContent = name + ' · 抛接动作设计为' + example + '。';
+      });
+      $('species').append(btn);
+    }
+    $('species').firstChild.click();
+    Object.entries(matrix.groups).forEach(([category, labels], i) => {
+      const group = document.createElement('li');
+      const heading = document.createElement('strong');
+      heading.textContent = category + ' · ' + (8 * i + 1) + '–' + (8 * i + 8);
+      group.append(heading, labels);
+      $('moves').append(group);
+    });
+    reset();
+    redraw();
+  </script>
+</body>
+</html>

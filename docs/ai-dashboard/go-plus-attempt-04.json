@@ -1,0 +1,61 @@
+{
+  "scope": "interruptedCampaign",
+  "release": false,
+  "manifest": "179acdafa1999b0d1fdf674f8cb70222d560452cc5c5c03c0700a4562d39f341",
+  "journalSha256": "a528dfd0514f8f6f2ddac37a3e2298e651c647122dc88135ae40e8f662443c80",
+  "toolDigest": "ad53a39c03664841a5842b57444dc58a0d168e7946e72d8fc007b21d0e6302e4",
+  "windowsCompleted": 5,
+  "windowSeconds": 3000.519,
+  "samples": 5537,
+  "completedCases": 0,
+  "reason": "original service lost",
+  "phase": "disabled",
+  "interruptedWindow": 3,
+  "soakStarted": false,
+  "oemTaskAgesSec": {
+    "kvm_vin": 23939,
+    "NanoKVM-Server": 23938,
+    "kvm_ui": 39
+  },
+  "oemUnitRestarts": {
+    "nanokvm-go.service": 0,
+    "kvmcomm.service": 0
+  },
+  "commFaultBeforeUiStartMs": 290,
+  "commFaultSpecifiesProcess": false,
+  "postStop": {
+    "workers": 0,
+    "hosts": 0,
+    "mountedNamespaces": 0,
+    "sdk": true,
+    "installed": false,
+    "retainedSettings": true,
+    "policy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    },
+    "cleanup": {
+      "cleanupStatus": "passed",
+      "remainingResources": {},
+      "retentionStatus": "passed",
+      "retentionVerified": true,
+      "softwareRemoved": true,
+      "stableProcesses": 0,
+      "status": "unverified",
+      "stopWarnings": {},
+      "unverified": [
+        "systemChanges"
+      ]
+    }
+  },
+  "recheckAgesSec": {
+    "kvm_vin": 24029,
+    "NanoKVM-Server": 24028,
+    "kvm_ui": 128
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "monitorNative": {
+    "idevice": "0.1.69",
+    "rsa": "0.10.0",
+    "tokio": "1.55.1",
+    "mdns-sd": "0.23.1",
+    "serde_json": "1.0.157",
+    "uuid": "1.30.0",
+    "base64": "0.23.1"
+  },
+  "dashboardNative": {
+    "github.com/QuantumNous/new-api/relaykit": "v0.3.9",
+    "github.com/pydantic/genai-prices/packages/go": "v0.4.1",
+    "github.com/MoeForge/moego": "v0.1.0-alpha.6",
+    "github.com/dlclark/regexp2": "v1.12.0",
+    "github.com/google/uuid": "v1.6.0",
+    "github.com/samber/lo": "v1.53.0",
+    "golang.org/x/text": "v0.45.0"
+  },
+  "voiceWheels": {
+    "audioop-lts": "0.3.1",
+    "av": "19.1.0",
+    "aiortc": "1.18.0",
+    "tornado": "6.6.2",
+    "cryptography": "51.0.1",
+    "aioice": "0.15.1",
+    "cffi": "2.1.1",
+    "dnspython": "2.9.2",
+    "ifaddr": "0.2.0",
+    "google-crc32c": "1.9.1",
+    "pycparser": "3.12",
+    "pyee": "16.1.2",
+    "pylibsrtp": "1.2.0",
+    "pyopenssl": "26.5.1",
+    "typing-extensions": "4.16.0"
+  },
+  "mihomo": "v1.19.36",
+  "sdk": {
+    "revision": "b47bee927ba0f78ff416e468bdb4db26302202e5",
+    "appbase.py": "b261264ea9c602665ec401c2e0c661db53489f65e7a7208aee4502cb70b7e82e",
+    "appbase.pyi": "f7dbe7d3ceebb072d14f946f220efbf58eaf11d71627148b6f2e769115f25940"
+  },
+  "bundled": {
+    "three": {
+      "version": "0.188.0",
+      "target": "0.188.0",
+      "license": "MIT",
+      "apps": [
+        "dice-go",
+        "pet-go"
+      ],
+      "assets": [
+        "assets/web/three.module.js",
+        "assets/web/three.core.js"
+      ],
+      "source": "https://registry.npmjs.org/three/0.188.0",
+      "integrity": "sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg=="
+    },
+    "d3": {
+      "version": "7.9.2",
+      "target": "7.9.2",
+      "license": "ISC",
+      "apps": [
+        "dice-go"
+      ],
+      "assets": [
+        "assets/web/d3.min.js"
+      ],
+      "source": "https://registry.npmjs.org/d3/7.9.2",
+      "integrity": "sha512-ZKb/mONPVKzaO5UlcWcwN8bS4ezvQaYu+bsou+XgNABdGC800kwH651ADTbbTxMPHW13UlvbQafdmJQDk1w7Mg=="
+    },
+    "cannon-es": {
+      "version": "0.20.0",
+      "target": "0.20.0",
+      "license": "MIT",
+      "apps": [
+        "dice-go"
+      ],
+      "assets": [
+        "assets/web/cannon-es.js"
+      ],
+      "source": "https://registry.npmjs.org/cannon-es/0.20.0"
+    },
+    "open-dice-dnd": {
+      "version": "2.0.0",
+      "target": "2.0.0",
+      "license": "MIT",
+      "apps": [
+        "dice-go"
+      ],
+      "assets": [
+        "assets/web/open-dice-dnd.es.js"
+      ],
+      "source": "https://registry.npmjs.org/open-dice-dnd/2.0.0"
+    },
+    "icepool": {
+      "version": "2.2.2",
+      "target": "2.2.2",
+      "license": "MIT",
+      "apps": [
+        "dice-go"
+      ],
+      "assets": [
+        "icepool/__init__.py"
+      ],
+      "source": "https://pypi.org/project/icepool/2.2.2/"
+    },
+    "uplot": {
+      "version": "1.6.32",
+      "target": "1.6.32",
+      "license": "MIT",
+      "apps": [
+        "ai-dashboard",
+        "clash-go",
+        "monitor-go"
+      ],
+      "assets": [
+        "uplot.js",
+        "uplot.css"
+      ],
+      "source": "https://registry.npmjs.org/uplot/1.6.32"
+    },
+    "sortablejs": {
+      "version": "1.15.7",
+      "target": "1.15.7",
+      "license": "MIT",
+      "apps": [
+        "clash-go"
+      ],
+      "assets": [
+        "assets/web/vendor/sortable.js"
+      ],
+      "source": "https://registry.npmjs.org/sortablejs/1.15.7"
+    },
+    "diff": {
+      "version": "10.0.1",
+      "target": "10.0.1",
+      "license": "BSD-3-Clause",
+      "apps": [
+        "clash-go"
+      ],
+      "assets": [
+        "assets/web/vendor/diff.js"
+      ],
+      "source": "https://registry.npmjs.org/diff/10.0.1",
+      "integrity": "sha512-fWUzbsVHDNoW/++dd0s3nrRiidk2uU12VJYV+km5D1KrDmYeBytG2aNcdHQqB/M2dHGBtrKAV2/sFVCvk1392w=="
+    },
+    "@tanstack/table-core": {
+      "version": "8.21.3",
+      "target": "9.3.8",
+      "license": "MIT",
+      "apps": [
+        "clash-go"
+      ],
+      "assets": [
+        "assets/web/vendor/table.js"
+      ],
+      "targetDependencies": {
+        "@tanstack/store": "0.11.3"
+      },
+      "compatible": "8.21.3",
+      "reason": "9.x 要求新增 @tanstack/store，保留 8.x 最新版",
+      "source": "https://registry.npmjs.org/@tanstack%2Ftable-core/8.21.3"
+    },
+    "MetaCubeXD": {
+      "version": "1.281.1",
+      "target": "1.281.1",
+      "license": "MIT",
+      "apps": [
+        "clash-go"
+      ],
+      "assets": [
+        "assets/web/dashboard.js"
+      ],
+      "sha256": "fdf473ae0afdcc4aba682adff193e4f1631e7c34c6f449ca599a3d91f8434a49",
+      "source": "https://github.com/MetaCubeX/metacubexd/tree/v1.281.1"
+    },
+    "epet_core": {
+      "version": "347ceafcb6cbefdf94e019f1d5ae98bea9247e27",
+      "target": "347ceafcb6cbefdf94e019f1d5ae98bea9247e27",
+      "license": "MIT",
+      "apps": [
+        "pet-go"
+      ],
+      "assets": [
+        "assets/bin/epet-armv7.so"
+      ],
+      "source": "https://github.com/pliashkou/epet/tree/347ceafcb6cbefdf94e019f1d5ae98bea9247e27"
+    }
+  },
+  "commonPackages": [
+    "python3",
+    "systemd",
+    "bash",
+    "ca-certificates",
+    "iproute2",
+    "libssl3t64",
+    "libsqlite3-0"
+  ],
+  "systemPackages": {
+    "ai-dashboard": [],
+    "clash-go": [
+      "curl",
+      "libcurl4t64",
+      "libfreetype6",
+      "iptables",
+      "wpasupplicant"
+    ],
+    "dice-go": [],
+    "monitor-go": [
+      "libzstd1"
+    ],
+    "pet-go": [
+      "libasound2t64",
+      "alsa-utils"
+    ],
+    "voice-record": [
+      "libavformat61",
+      "libavcodec61",
+      "libavutil59",
+      "libavfilter10",
+      "libswresample5",
+      "libffi8",
+      "libsrtp2-1"
+    ]
+  },
+  "toolchains": {
+    "go": "1.27.5",
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "zig": "0.13.0"
+  },
+  "voiceWheelsWithoutArmhf": [
+    "audioop-lts",
+    "cffi",
+    "google-crc32c",
+    "pylibsrtp",
+    "tornado"
+  ],
+  "previousVersions": {
+    "base64": "0.22.1",
+    "mdns-sd": "0.17.2",
+    "tokio": "1.54.2",
+    "uuid": "1.29.3",
+    "github.com/pydantic/genai-prices/packages/go": "v0.4.0",
+    "github.com/MoeForge/moego": "v0.1.0-alpha.5",
+    "github.com/dlclark/regexp2": "v1.11.5",
+    "golang.org/x/text": "v0.35.0",
+    "audioop-lts": "0.2.1",
+    "av": "18.1.1",
+    "pyee": "13.0.1",
+    "three": "0.184.0",
+    "d3": "7.9.0",
+    "diff": "9.0.0",
+    "MetaCubeXD": "1.280.2",
+    "mihomo": "v1.19.35"
+  },
+  "mihomoAssets": {
+    "armhf": [
+      "armv7",
+      23308791,
+      61997182,
+      "e280af3d2ddec6b0d9d41d11c3369cd5e12104668750c1f044ec62375192df6c",
+      "290db9b766ddd30a9a4f83eefabe29df3ca6925c7d7747c9ea72eb34686764a7",
+      1,
+      40
+    ],
+    "arm64": [
+      "arm64",
+      22864950,
+      63111294,
+      "8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925",
+      "12cbf5bb870769a50ca876c75220569ccb415e2aac1c2a0c23c289a1a5c778f5",
+      2,
+      183
+    ]
+  },
+  "monitorResolution": {
+    "aead 0.5.2": {"latest": "0.6.1", "targets": ["armv7", "aarch64"], "constraint": "chacha20poly1305 0.10.1 ^0.5"},
+    "aes 0.8.4": {"latest": "0.9.4", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.8"},
+    "async-stream 0.3.6": {"latest": "0.3.6", "targets": ["armv7", "aarch64"]},
+    "async-stream-impl 0.3.6": {"latest": "0.3.6", "targets": ["armv7", "aarch64"]},
+    "autocfg 1.5.2": {"latest": "1.5.2", "targets": ["armv7", "aarch64"]},
+    "base16ct 1.0.0": {"latest": "1.0.0", "targets": [], "license": "Apache-2.0 OR MIT"},
+    "base64 0.21.7": {"latest": "0.23.1", "targets": ["armv7", "aarch64"], "constraint": "idevice-srp 0.6.0 ^0.21.0"},
+    "base64 0.22.1": {"latest": "0.23.1", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.22"},
+    "base64 0.23.1": {"latest": "0.23.1", "targets": ["armv7", "aarch64"]},
+    "base64ct 1.8.3": {"latest": "1.8.3", "targets": ["armv7", "aarch64"]},
+    "bitflags 2.13.2": {"latest": "2.13.2", "targets": [], "license": "MIT OR Apache-2.0"},
+    "block-buffer 0.10.4": {"latest": "0.12.3", "targets": ["armv7", "aarch64"], "constraint": "digest 0.10.7 ^0.10"},
+    "block-buffer 0.12.3": {"latest": "0.12.3", "targets": ["armv7", "aarch64"]},
+    "block-padding 0.3.3": {"latest": "0.4.2", "targets": ["armv7", "aarch64"], "constraint": "inout 0.1.4 ^0.3"},
+    "bumpalo 3.20.4": {"latest": "3.20.4", "targets": [], "license": "MIT OR Apache-2.0"},
+    "bytes 1.12.2": {"latest": "1.12.2", "targets": ["armv7", "aarch64"]},
+    "cbc 0.1.2": {"latest": "0.2.1", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.1"},
+    "cc 1.16.0": {"latest": "1.16.0", "targets": ["armv7", "aarch64"]},
+    "cfg-if 1.0.5": {"latest": "1.0.5", "targets": ["armv7", "aarch64"]},
+    "chacha20 0.10.2": {"latest": "0.10.2", "targets": ["armv7", "aarch64"]},
+    "chacha20 0.9.1": {"latest": "0.10.2", "targets": ["armv7", "aarch64"], "constraint": "chacha20poly1305 0.10.1 ^0.9"},
+    "chacha20poly1305 0.10.1": {"latest": "0.11.0", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.10"},
+    "cipher 0.4.4": {"latest": "0.5.3", "targets": ["armv7", "aarch64"], "constraint": "aes 0.8.4 ^0.4.2"},
+    "cmov 0.5.4": {"latest": "0.5.4", "targets": ["armv7", "aarch64"]},
+    "const-oid 0.10.3": {"latest": "0.10.3", "targets": ["armv7", "aarch64"]},
+    "const-oid 0.9.6": {"latest": "0.10.3", "targets": ["armv7", "aarch64"], "constraint": "digest 0.10.7 ^0.9"},
+    "cpubits 0.1.1": {"latest": "0.1.1", "targets": ["armv7", "aarch64"]},
+    "cpufeatures 0.2.17": {"latest": "0.3.2", "targets": ["aarch64"], "constraint": "aes 0.8.4 ^0.2"},
+    "cpufeatures 0.3.2": {"latest": "0.3.2", "targets": ["aarch64"]},
+    "crypto-bigint 0.7.12": {"latest": "0.7.12", "targets": ["armv7", "aarch64"]},
+    "crypto-common 0.1.7": {"latest": "0.2.2", "targets": ["armv7", "aarch64"], "constraint": "aead 0.5.2 ^0.1.4"},
+    "crypto-common 0.2.2": {"latest": "0.2.2", "targets": ["armv7", "aarch64"]},
+    "crypto-primes 0.7.2": {"latest": "0.7.2", "targets": ["armv7", "aarch64"]},
+    "ctutils 0.4.9": {"latest": "0.4.9", "targets": ["armv7", "aarch64"]},
+    "curve25519-dalek 5.1.1": {"latest": "5.1.1", "targets": ["armv7", "aarch64"]},
+    "curve25519-dalek-derive 0.1.1": {"latest": "0.1.1", "targets": [], "license": "MIT/Apache-2.0"},
+    "der 0.8.3": {"latest": "0.8.3", "targets": ["armv7", "aarch64"]},
+    "deranged 0.5.9": {"latest": "0.5.9", "targets": ["armv7", "aarch64"]},
+    "digest 0.10.7": {"latest": "0.11.3", "targets": ["armv7", "aarch64"], "constraint": "hmac 0.12.1 ^0.10.3"},
+    "digest 0.11.3": {"latest": "0.11.3", "targets": ["armv7", "aarch64"]},
+    "ed25519 3.0.0": {"latest": "3.0.0", "targets": ["armv7", "aarch64"]},
+    "ed25519-dalek 3.0.0": {"latest": "3.0.0", "targets": ["armv7", "aarch64"]},
+    "equivalent 1.0.3": {"latest": "1.0.3", "targets": ["armv7", "aarch64"]},
+    "fastrand 2.5.0": {"latest": "2.5.0", "targets": ["armv7", "aarch64"]},
+    "fiat-crypto 0.3.0": {"latest": "0.3.0", "targets": [], "license": "MIT OR Apache-2.0 OR BSD-1-Clause"},
+    "find-msvc-tools 0.1.18": {"latest": "0.1.18", "targets": ["armv7", "aarch64"]},
+    "flume 0.12.0": {"latest": "0.12.0", "targets": ["armv7", "aarch64"]},
+    "futures 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-channel 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-core 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-executor 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-io 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-macro 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-sink 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-task 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "futures-util 0.3.34": {"latest": "0.3.34", "targets": ["armv7", "aarch64"]},
+    "generic-array 0.14.7": {"latest": "1.4.5", "targets": ["armv7", "aarch64"], "constraint": "crypto-common 0.1.7 =0.14.7"},
+    "getrandom 0.2.17": {"latest": "0.4.4", "targets": ["armv7", "aarch64"], "constraint": "rand_core 0.6.4 ^0.2"},
+    "getrandom 0.3.4": {"latest": "0.4.4", "targets": ["armv7", "aarch64"], "constraint": "jktcp 0.1.8 ^0.3"},
+    "getrandom 0.4.4": {"latest": "0.4.4", "targets": ["armv7", "aarch64"]},
+    "hashbrown 0.17.2": {"latest": "0.17.2", "targets": ["armv7", "aarch64"]},
+    "hkdf 0.12.4": {"latest": "0.13.0", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.12"},
+    "hmac 0.12.1": {"latest": "0.13.0", "targets": ["armv7", "aarch64"], "constraint": "hkdf 0.12.4 ^0.12.1"},
+    "hmac 0.13.0": {"latest": "0.13.0", "targets": ["armv7", "aarch64"]},
+    "hybrid-array 0.4.16": {"latest": "0.4.16", "targets": ["armv7", "aarch64"]},
+    "idevice 0.1.69": {"latest": "0.1.69", "targets": ["armv7", "aarch64"]},
+    "idevice-srp 0.6.0": {"latest": "0.6.0", "targets": ["armv7", "aarch64"]},
+    "if-addrs 0.15.0": {"latest": "0.16.0", "targets": ["armv7", "aarch64"], "constraint": "mdns-sd 0.23.1 ^0.15"},
+    "indexmap 2.15.0": {"latest": "2.15.0", "targets": ["armv7", "aarch64"]},
+    "inout 0.1.4": {"latest": "0.2.6", "targets": ["armv7", "aarch64"], "constraint": "cipher 0.4.4 ^0.1"},
+    "itoa 1.0.19": {"latest": "1.0.19", "targets": ["armv7", "aarch64"]},
+    "jktcp 0.1.8": {"latest": "0.1.8", "targets": ["armv7", "aarch64"]},
+    "js-sys 0.3.108": {"latest": "0.3.108", "targets": [], "license": "MIT OR Apache-2.0"},
+    "lazy_static 1.5.1": {"latest": "1.5.1", "targets": ["armv7", "aarch64"]},
+    "libc 0.2.192": {"latest": "0.2.192", "targets": ["armv7", "aarch64"]},
+    "lock_api 0.4.14": {"latest": "0.5.0", "targets": ["armv7", "aarch64"], "constraint": "parking_lot 0.12.5 ^0.4.14"},
+    "log 0.4.35": {"latest": "0.4.35", "targets": ["armv7", "aarch64"]},
+    "md-5 0.10.6": {"latest": "0.11.0", "targets": ["armv7", "aarch64"], "constraint": "uuid 1.30.0 ^0.10"},
+    "mdns-sd 0.23.1": {"latest": "0.23.1", "targets": ["armv7", "aarch64"]},
+    "memchr 2.8.4": {"latest": "2.8.4", "targets": ["armv7", "aarch64"]},
+    "mio 1.2.6": {"latest": "1.2.6", "targets": ["armv7", "aarch64"]},
+    "ns-keyed-archive 0.1.5": {"latest": "0.1.5", "targets": ["armv7", "aarch64"]},
+    "nskeyedarchiver_converter 0.1.3": {"latest": "0.1.3", "targets": ["armv7", "aarch64"]},
+    "num-bigint 0.4.8": {"latest": "0.5.1", "targets": ["armv7", "aarch64"], "constraint": "idevice-srp 0.6.0 ^0.4"},
+    "num-conv 0.2.2": {"latest": "0.2.2", "targets": ["armv7", "aarch64"]},
+    "num-integer 0.1.47": {"latest": "0.1.47", "targets": ["armv7", "aarch64"]},
+    "num-traits 0.2.19": {"latest": "0.2.19", "targets": ["armv7", "aarch64"]},
+    "once_cell 1.21.4": {"latest": "1.21.4", "targets": ["armv7", "aarch64"]},
+    "opaque-debug 0.3.1": {"latest": "0.4.0", "targets": ["armv7", "aarch64"], "constraint": "poly1305 0.8.0 ^0.3"},
+    "parking_lot 0.12.5": {"latest": "0.13.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "wasmtimer 0.4.6 ^0.12"},
+    "parking_lot_core 0.9.12": {"latest": "0.10.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "parking_lot 0.12.5 ^0.9.12"},
+    "pem-rfc7468 1.0.0": {"latest": "1.0.0", "targets": ["armv7", "aarch64"]},
+    "pin-project-lite 0.2.19": {"latest": "0.2.19", "targets": ["armv7", "aarch64"]},
+    "pkcs1 0.8.0": {"latest": "0.8.0", "targets": ["armv7", "aarch64"]},
+    "pkcs8 0.11.0": {"latest": "0.11.0", "targets": ["armv7", "aarch64"]},
+    "plist 1.11.0": {"latest": "1.11.0", "targets": ["armv7", "aarch64"]},
+    "plist-macro 0.1.6": {"latest": "0.1.6", "targets": ["armv7", "aarch64"]},
+    "poly1305 0.8.0": {"latest": "0.9.1", "targets": ["armv7", "aarch64"], "constraint": "chacha20poly1305 0.10.1 ^0.8"},
+    "powerfmt 0.2.1": {"latest": "0.2.1", "targets": ["armv7", "aarch64"]},
+    "ppv-lite86 0.2.21": {"latest": "0.2.21", "targets": ["armv7", "aarch64"]},
+    "proc-macro2 1.0.113": {"latest": "1.0.113", "targets": ["armv7", "aarch64"]},
+    "quick-xml 0.42.0": {"latest": "0.43.0", "targets": ["armv7", "aarch64"], "constraint": "plist 1.11.0 ^0.42.0"},
+    "quote 1.0.47": {"latest": "1.0.47", "targets": ["armv7", "aarch64"]},
+    "r-efi 5.3.0": {"latest": "7.2.0", "targets": [], "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later", "constraint": "getrandom 0.3.4 ^5.1"},
+    "r-efi 7.2.0": {"latest": "7.2.0", "targets": [], "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later"},
+    "rand 0.10.5": {"latest": "0.10.5", "targets": ["armv7", "aarch64"]},
+    "rand 0.9.5": {"latest": "0.10.5", "targets": ["armv7", "aarch64"], "constraint": "jktcp 0.1.8 ^0.9"},
+    "rand_chacha 0.9.0": {"latest": "0.10.1", "targets": ["armv7", "aarch64"], "constraint": "rand 0.9.5 ^0.9.0"},
+    "rand_core 0.10.1": {"latest": "0.10.1", "targets": ["armv7", "aarch64"]},
+    "rand_core 0.6.4": {"latest": "0.10.1", "targets": ["armv7", "aarch64"], "constraint": "crypto-common 0.1.7 ^0.6"},
+    "rand_core 0.9.5": {"latest": "0.10.1", "targets": ["armv7", "aarch64"], "constraint": "rand 0.9.5 ^0.9.0"},
+    "redox_syscall 0.5.18": {"latest": "0.10.0", "targets": [], "license": "MIT", "constraint": "parking_lot_core 0.9.12 ^0.5"},
+    "ring 0.17.14": {"latest": "0.17.14", "targets": ["armv7", "aarch64"]},
+    "rsa 0.10.0": {"latest": "0.10.0", "targets": ["armv7", "aarch64"]},
+    "rustc_version 0.4.1": {"latest": "0.4.1", "targets": ["armv7", "aarch64"]},
+    "rustls 0.23.49": {"latest": "0.23.49", "targets": ["armv7", "aarch64"]},
+    "rustls-pki-types 1.16.0": {"latest": "1.16.0", "targets": ["armv7", "aarch64"]},
+    "rustls-webpki 0.103.17": {"latest": "0.103.17", "targets": ["armv7", "aarch64"]},
+    "rustversion 1.0.23": {"latest": "1.0.23", "targets": [], "license": "MIT OR Apache-2.0"},
+    "scopeguard 1.2.0": {"latest": "1.2.0", "targets": ["armv7", "aarch64"]},
+    "semver 1.0.28": {"latest": "1.0.28", "targets": ["armv7", "aarch64"]},
+    "serde 1.0.230": {"latest": "1.0.230", "targets": ["armv7", "aarch64"]},
+    "serde_core 1.0.230": {"latest": "1.0.230", "targets": ["armv7", "aarch64"]},
+    "serde_derive 1.0.230": {"latest": "1.0.230", "targets": ["armv7", "aarch64"]},
+    "serde_json 1.0.157": {"latest": "1.0.157", "targets": ["armv7", "aarch64"]},
+    "serdect 0.4.3": {"latest": "0.4.3", "targets": [], "license": "Apache-2.0 OR MIT"},
+    "sha1 0.10.7": {"latest": "0.11.0", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.10"},
+    "sha2 0.10.9": {"latest": "0.11.3", "targets": ["armv7", "aarch64"], "constraint": "idevice 0.1.69 ^0.10"},
+    "sha2 0.11.3": {"latest": "0.11.3", "targets": ["armv7", "aarch64"]},
+    "shlex 2.0.1": {"latest": "2.0.1", "targets": ["armv7", "aarch64"]},
+    "signature 3.0.0": {"latest": "3.0.0", "targets": ["armv7", "aarch64"]},
+    "siphasher 1.0.6": {"latest": "1.0.6", "targets": ["armv7", "aarch64"]},
+    "slab 0.4.12": {"latest": "0.4.12", "targets": ["armv7", "aarch64"]},
+    "smallvec 1.16.7": {"latest": "2.0.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "parking_lot_core 0.9.12 ^1.6.1"},
+    "socket-pktinfo 0.4.3": {"latest": "0.4.3", "targets": ["armv7", "aarch64"]},
+    "socket2 0.6.7": {"latest": "0.6.7", "targets": ["armv7", "aarch64"]},
+    "spin 0.9.9": {"latest": "0.12.3", "targets": ["armv7", "aarch64"], "constraint": "flume 0.12.0 ^0.9.8"},
+    "spki 0.8.1": {"latest": "0.8.1", "targets": ["armv7", "aarch64"]},
+    "subtle 2.6.1": {"latest": "2.6.1", "targets": ["armv7", "aarch64"]},
+    "syn 2.0.119": {"latest": "3.0.12", "targets": ["armv7", "aarch64"], "constraint": "async-stream-impl 0.3.6 ^2.0.2"},
+    "syn 3.0.12": {"latest": "3.0.12", "targets": ["armv7", "aarch64"]},
+    "thiserror 2.0.27": {"latest": "2.0.27", "targets": ["armv7", "aarch64"]},
+    "thiserror-impl 2.0.27": {"latest": "2.0.27", "targets": ["armv7", "aarch64"]},
+    "time 0.3.55": {"latest": "0.3.55", "targets": ["armv7", "aarch64"]},
+    "time-core 0.1.9": {"latest": "0.1.9", "targets": ["armv7", "aarch64"]},
+    "time-macros 0.2.32": {"latest": "0.2.32", "targets": [], "license": "MIT OR Apache-2.0"},
+    "tokio 1.55.1": {"latest": "1.55.1", "targets": ["armv7", "aarch64"]},
+    "tokio-macros 2.7.2": {"latest": "2.7.2", "targets": ["armv7", "aarch64"]},
+    "tokio-rustls 0.26.6": {"latest": "0.26.6", "targets": ["armv7", "aarch64"]},
+    "tracing 0.1.45": {"latest": "0.1.45", "targets": ["armv7", "aarch64"]},
+    "tracing-attributes 0.1.32": {"latest": "0.1.32", "targets": ["armv7", "aarch64"]},
+    "tracing-core 0.1.37": {"latest": "0.1.37", "targets": ["armv7", "aarch64"]},
+    "typenum 1.20.1": {"latest": "1.20.1", "targets": ["armv7", "aarch64"]},
+    "unicode-ident 1.0.27": {"latest": "1.0.27", "targets": ["armv7", "aarch64"]},
+    "universal-hash 0.5.1": {"latest": "0.6.1", "targets": ["armv7", "aarch64"], "constraint": "poly1305 0.8.0 ^0.5"},
+    "untrusted 0.9.0": {"latest": "0.9.0", "targets": ["armv7", "aarch64"]},
+    "uuid 1.30.0": {"latest": "1.30.0", "targets": ["armv7", "aarch64"]},
+    "uuid-rng-internal 1.30.0": {"latest": "1.30.0", "targets": [], "license": "Apache-2.0 OR MIT"},
+    "version_check 0.9.5": {"latest": "0.9.5", "targets": ["armv7", "aarch64"]},
+    "wasi 0.11.1+wasi-snapshot-preview1": {"latest": "0.14.7+wasi-0.2.4", "targets": [], "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT", "constraint": "getrandom 0.2.17 ^0.11"},
+    "wasip2 1.0.4+wasi-0.2.12": {"latest": "2.0.2+wasi-0.2.12", "targets": [], "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT", "constraint": "getrandom 0.3.4 ^1"},
+    "wasm-bindgen 0.2.131": {"latest": "0.2.131", "targets": [], "license": "MIT OR Apache-2.0"},
+    "wasm-bindgen-futures 0.4.81": {"latest": "0.4.81", "targets": [], "license": "MIT OR Apache-2.0"},
+    "wasm-bindgen-macro 0.2.131": {"latest": "0.2.131", "targets": [], "license": "MIT OR Apache-2.0"},
+    "wasm-bindgen-macro-support 0.2.131": {"latest": "0.2.131", "targets": [], "license": "MIT OR Apache-2.0"},
+    "wasm-bindgen-shared 0.2.131": {"latest": "0.2.131", "targets": [], "license": "MIT OR Apache-2.0"},
+    "wasmtimer 0.4.6": {"latest": "0.4.6", "targets": [], "license": "MIT"},
+    "windows-link 0.101.0": {"latest": "0.101.0", "targets": [], "license": "MIT OR Apache-2.0"},
+    "windows-link 0.2.1": {"latest": "0.101.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "parking_lot_core 0.9.12 ^0.2.0"},
+    "windows-sys 0.52.0": {"latest": "0.101.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "ring 0.17.14 ^0.52"},
+    "windows-sys 0.61.2": {"latest": "0.101.0", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "if-addrs 0.15.0 ^0.61.2"},
+    "windows-targets 0.52.6": {"latest": "0.53.5", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-sys 0.52.0 ^0.52.0"},
+    "windows_aarch64_gnullvm 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_aarch64_msvc 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_i686_gnu 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_i686_gnullvm 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_i686_msvc 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_x86_64_gnu 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_x86_64_gnullvm 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "windows_x86_64_msvc 0.52.6": {"latest": "0.53.1", "targets": [], "license": "MIT OR Apache-2.0", "constraint": "windows-targets 0.52.6 ^0.52.6"},
+    "wit-bindgen 0.57.1": {"latest": "0.64.1", "targets": [], "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT", "constraint": "wasip2 1.0.4+wasi-0.2.12 ^0.57.1"},
+    "x25519-dalek 3.0.0": {"latest": "3.0.0", "targets": ["armv7", "aarch64"]},
+    "zerocopy 0.8.66": {"latest": "0.8.66", "targets": ["armv7", "aarch64"]},
+    "zerocopy-derive 0.8.66": {"latest": "0.8.66", "targets": [], "license": "BSD-2-Clause OR Apache-2.0 OR MIT"},
+    "zeroize 1.9.2": {"latest": "1.9.2", "targets": ["armv7", "aarch64"]},
+    "zmij 1.0.23": {"latest": "1.0.23", "targets": ["armv7", "aarch64"]}
+  }
+}

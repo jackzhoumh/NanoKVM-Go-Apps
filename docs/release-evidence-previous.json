@@ -1,0 +1,2985 @@
+{
+  "schema": 1,
+  "scope": "functional",
+  "apps": {
+    "clash-go": {
+      "archive": "ed5fc300801ad7d8c8cf7cdc4fa198aaca5e3b22fbcfa3dcf9bafcb3da167c78",
+      "members": 82,
+      "zipBytes": 569254,
+      "expandedBytes": 1555230,
+      "oem": {
+        "archive": "ed5fc300801ad7d8c8cf7cdc4fa198aaca5e3b22fbcfa3dcf9bafcb3da167c78",
+        "matches": 81,
+        "expected": 82,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "probes": [
+        {
+          "limit": 1,
+          "mixed": 3,
+          "peerPeak": 1,
+          "requests": 24,
+          "roundMaxMs": 1921.63,
+          "roundMedianMs": 1893.3,
+          "roundMs": [
+            1893.3,
+            1859.13,
+            1921.63
+          ],
+          "rounds": 3,
+          "complete": true,
+          "inputDrops": 0
+        },
+        {
+          "limit": 2,
+          "mixed": 3,
+          "peerPeak": 2,
+          "requests": 24,
+          "roundMaxMs": 1185.31,
+          "roundMedianMs": 1160.04,
+          "roundMs": [
+            1160.04,
+            1185.31,
+            1082.93
+          ],
+          "rounds": 3,
+          "complete": true,
+          "inputDrops": 0
+        }
+      ],
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "c357f3030f0437e2a6667862ed0a8d6c3da01b59cae10eb83ba0030967036b76",
+          "resources": {
+            "minFreeKiB": 161340,
+            "samples": 386,
+            "maxGapMs": 215,
+            "vin": 7291,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 63.656,
+              "peakPssKiB": 48710,
+              "samples": 195,
+              "ms": {
+                "core": 7871.5,
+                "web": 10209.0,
+                "checks": 47447.1
+              },
+              "checks": {
+                "phase": "failed",
+                "items": {
+                  "uvloop": "deferred",
+                  "orjson": "deferred",
+                  "ijson": "deferred",
+                  "yaml": "verified",
+                  "freetype": "verified",
+                  "tornado": "verified",
+                  "cryptography": "verified",
+                  "jq": "verified",
+                  "curl": "failed",
+                  "core": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "yaml": "new",
+                  "freetype": "new",
+                  "tornado": "new",
+                  "cryptography": "new",
+                  "jq": "new",
+                  "curl": "new",
+                  "core": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 12581.02
+            },
+            {
+              "mode": "restart",
+              "tapMs": 65.809,
+              "peakPssKiB": 48620,
+              "samples": 121,
+              "ms": {
+                "core": 7165.9,
+                "web": 11438.7,
+                "checks": 29780.6,
+                "business": 29784.8
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "uvloop": "deferred",
+                  "orjson": "deferred",
+                  "ijson": "deferred",
+                  "yaml": "cached",
+                  "freetype": "cached",
+                  "tornado": "cached",
+                  "cryptography": "cached",
+                  "jq": "cached",
+                  "curl": "verified",
+                  "core": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "curl": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 10176.27
+            }
+          ]
+        },
+        {
+          "stage": "new",
+          "runtime": "8933db3cd36cc78bc1c355d7726a606871d8fb197bd2754ee4947d036cd9d5f3",
+          "resources": {
+            "minFreeKiB": 187504,
+            "samples": 265,
+            "maxGapMs": 218,
+            "vin": 5005,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 125.981,
+              "peakPssKiB": 48548,
+              "samples": 177,
+              "ms": {
+                "core": 7264.7,
+                "web": 8031.1,
+                "checks": 43742.0,
+                "business": 43744.4
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "uvloop": "deferred",
+                  "orjson": "deferred",
+                  "ijson": "deferred",
+                  "yaml": "verified",
+                  "freetype": "verified",
+                  "tornado": "verified",
+                  "cryptography": "verified",
+                  "jq": "verified",
+                  "curl": "verified",
+                  "core": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "yaml": "new",
+                  "freetype": "new",
+                  "tornado": "new",
+                  "cryptography": "new",
+                  "jq": "new",
+                  "curl": "new",
+                  "core": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 12350.98
+            },
+            {
+              "mode": "restart",
+              "tapMs": 65.676,
+              "peakPssKiB": 48487,
+              "samples": 31,
+              "ms": {
+                "core": 7268.6,
+                "checks": 7331.2,
+                "web": 8215.5,
+                "business": 8223.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "uvloop": "deferred",
+                  "orjson": "deferred",
+                  "ijson": "deferred",
+                  "yaml": "cached",
+                  "freetype": "cached",
+                  "tornado": "cached",
+                  "cryptography": "cached",
+                  "jq": "cached",
+                  "curl": "cached",
+                  "core": "cached"
+                },
+                "scope": "required",
+                "reasons": {},
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 6826.03
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 176.551,
+            "p95Us": 307.083,
+            "peakPssKiB": 31344,
+            "peakRssKiB": 42484,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 188.585,
+            "p95Us": 340.115,
+            "peakPssKiB": 31294,
+            "peakRssKiB": 42468,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 161.178,
+            "p95Us": 253.318,
+            "peakPssKiB": 31303,
+            "peakRssKiB": 41896,
+            "writeBytes": 0
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 178.186,
+            "p95Us": 316.862,
+            "peakPssKiB": 31355,
+            "peakRssKiB": 42592,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 174.316,
+            "p95Us": 294.261,
+            "peakPssKiB": 31339,
+            "peakRssKiB": 42296,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 165.712,
+            "p95Us": 320.208,
+            "peakPssKiB": 30549,
+            "peakRssKiB": 41656,
+            "writeBytes": 0
+          }
+        ],
+        "retest": [
+          {
+            "app": "clash-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 172.711,
+            "p95Us": 236.32,
+            "peakPssKiB": 32583,
+            "peakRssKiB": 46128,
+            "writeBytes": 0
+          },
+          {
+            "app": "clash-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 179.252,
+            "p95Us": 258.767,
+            "peakPssKiB": 32486,
+            "peakRssKiB": 46128,
+            "writeBytes": 0
+          },
+          {
+            "app": "clash-go",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 173.217,
+            "p95Us": 265.247,
+            "peakPssKiB": 32486,
+            "peakRssKiB": 46128,
+            "writeBytes": 0
+          }
+        ]
+      },
+      "previousProbes": [
+        {
+          "limit": 1,
+          "mixed": 3,
+          "peerPeak": 1,
+          "requests": 24,
+          "roundMaxMs": 2267.44,
+          "roundMedianMs": 2201.73,
+          "roundMs": [
+            2267.44,
+            2201.73,
+            2125.59
+          ],
+          "rounds": 3,
+          "complete": true,
+          "inputDrops": 0
+        },
+        {
+          "limit": 2,
+          "mixed": 3,
+          "peerPeak": 2,
+          "requests": 24,
+          "roundMaxMs": 1455.05,
+          "roundMedianMs": 1378.94,
+          "roundMs": [
+            1378.94,
+            1348.66,
+            1455.05
+          ],
+          "rounds": 3,
+          "complete": true,
+          "inputDrops": 0
+        }
+      ],
+      "previousOem": {
+        "archive": "ed5fc300801ad7d8c8cf7cdc4fa198aaca5e3b22fbcfa3dcf9bafcb3da167c78",
+        "matches": 81,
+        "expected": 82,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "releaseReady": false,
+      "openRequirements": [
+        "realExits",
+        "productionRecovery",
+        "wifiFailover",
+        "sustainedProbing"
+      ]
+    },
+    "voice-record": {
+      "archive": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+      "members": 57,
+      "zipBytes": 222533,
+      "expandedBytes": 723268,
+      "isolated": {
+        "archive": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+        "current": true,
+        "passed": true,
+        "tests": 8,
+        "skipped": 0,
+        "seconds": 102.336,
+        "minFreeKiB": 203644,
+        "peakPssKiB": 45967
+      },
+      "initialInstallerResult": "unconfirmed",
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "61598caf9d392006d964e4a8263717888ce91ab4b74ed4dea4d0c4da19cf02f8",
+          "resources": {
+            "minFreeKiB": 174676,
+            "samples": 556,
+            "maxGapMs": 218,
+            "vin": 10491,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 52.37,
+              "peakPssKiB": 70705,
+              "samples": 416,
+              "ms": {
+                "web": 20732.6,
+                "core": 101054.8,
+                "checks": 101054.8,
+                "business": 101061.4
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "wav-48000": "deferred",
+                  "flac-48000": "deferred",
+                  "mp3-48000": "deferred",
+                  "opus-48000": "deferred",
+                  "aac-48000": "deferred",
+                  "alac-48000": "deferred",
+                  "aiff-48000": "deferred",
+                  "wv-48000": "deferred",
+                  "caf-48000": "deferred",
+                  "transport": "verified",
+                  "m4a-48000": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "transport": "new",
+                  "m4a-48000": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 21715.03
+            },
+            {
+              "mode": "restart",
+              "tapMs": 41.096,
+              "peakPssKiB": 46858,
+              "samples": 48,
+              "ms": {
+                "core": 7798.9,
+                "checks": 7798.9,
+                "web": 11992.2,
+                "business": 12005.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "wav-48000": "deferred",
+                  "flac-48000": "deferred",
+                  "mp3-48000": "deferred",
+                  "opus-48000": "deferred",
+                  "aac-48000": "deferred",
+                  "alac-48000": "deferred",
+                  "aiff-48000": "deferred",
+                  "wv-48000": "deferred",
+                  "caf-48000": "deferred",
+                  "transport": "cached",
+                  "m4a-48000": "cached"
+                },
+                "scope": "required",
+                "reasons": {},
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 7833.39
+            }
+          ]
+        },
+        {
+          "stage": "new",
+          "runtime": "158a0320202c213782311aa7fc08ce5bcc0b696a3f9e1fd8c051ebcf7b2ec9fc",
+          "resources": {
+            "minFreeKiB": 176180,
+            "samples": 491,
+            "maxGapMs": 218,
+            "vin": 9278,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 27.161,
+              "peakPssKiB": 70963,
+              "samples": 363,
+              "ms": {
+                "web": 17419.5,
+                "core": 87534.1,
+                "checks": 87606.1,
+                "business": 87610.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "wav-48000": "deferred",
+                  "flac-48000": "deferred",
+                  "mp3-48000": "deferred",
+                  "opus-48000": "deferred",
+                  "aac-48000": "deferred",
+                  "alac-48000": "deferred",
+                  "aiff-48000": "deferred",
+                  "wv-48000": "deferred",
+                  "caf-48000": "deferred",
+                  "transport": "verified",
+                  "m4a-48000": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "transport": "new",
+                  "m4a-48000": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 20268.12
+            },
+            {
+              "mode": "restart",
+              "tapMs": 34.665,
+              "peakPssKiB": 46670,
+              "samples": 48,
+              "ms": {
+                "core": 7590.2,
+                "checks": 7590.2,
+                "web": 11973.6,
+                "business": 11991.3
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "wav-48000": "deferred",
+                  "flac-48000": "deferred",
+                  "mp3-48000": "deferred",
+                  "opus-48000": "deferred",
+                  "aac-48000": "deferred",
+                  "alac-48000": "deferred",
+                  "aiff-48000": "deferred",
+                  "wv-48000": "deferred",
+                  "caf-48000": "deferred",
+                  "transport": "cached",
+                  "m4a-48000": "cached"
+                },
+                "scope": "required",
+                "reasons": {},
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 7745.09
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 79.921,
+            "p95Us": 97.267,
+            "peakPssKiB": 44220,
+            "peakRssKiB": 48164,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 80.687,
+            "p95Us": 107.811,
+            "peakPssKiB": 44232,
+            "peakRssKiB": 48096,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 95.5,
+            "p95Us": 127.909,
+            "peakPssKiB": 44174,
+            "peakRssKiB": 48488,
+            "writeBytes": 0
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 77.507,
+            "p95Us": 86.762,
+            "peakPssKiB": 44307,
+            "peakRssKiB": 48360,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 79.74,
+            "p95Us": 98.622,
+            "peakPssKiB": 44295,
+            "peakRssKiB": 48648,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 93.969,
+            "p95Us": 116.536,
+            "peakPssKiB": 44296,
+            "peakRssKiB": 48164,
+            "writeBytes": 0
+          }
+        ],
+        "retest": [
+          {
+            "app": "voice-record",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 102.249,
+            "p95Us": 126.677,
+            "peakPssKiB": 42006,
+            "peakRssKiB": 45572,
+            "writeBytes": 0
+          },
+          {
+            "app": "voice-record",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 83.676,
+            "p95Us": 113.053,
+            "peakPssKiB": 42134,
+            "peakRssKiB": 45572,
+            "writeBytes": 0
+          },
+          {
+            "app": "voice-record",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 106.52,
+            "p95Us": 128.58,
+            "peakPssKiB": 42134,
+            "peakRssKiB": 45572,
+            "writeBytes": 0
+          }
+        ]
+      },
+      "previousIsolated": {
+        "archive": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+        "current": true,
+        "passed": true,
+        "tests": 8,
+        "skipped": 0,
+        "seconds": 62.366,
+        "minFreeKiB": 206600,
+        "peakPssKiB": 45779
+      },
+      "oem": {
+        "archive": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+        "matches": 56,
+        "expected": 57,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "releaseReady": false,
+      "previousOem": {
+        "archive": "e6d63b3ac888673e997acaa8de418cf494c4ba37c5344483f23695ffd2ee95a5",
+        "matches": 56,
+        "expected": 57,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "openRequirements": [
+        "hardwareCapture",
+        "liveCall",
+        "sustainedDualOutput"
+      ]
+    },
+    "monitor-go": {
+      "archive": "acccc6314d0c87272e06b2e7f735b7c6c4dc555d37bbe8641044e50cbbd4b739",
+      "members": 65,
+      "zipBytes": 1960366,
+      "expandedBytes": 4002066,
+      "oem": {
+        "archive": "acccc6314d0c87272e06b2e7f735b7c6c4dc555d37bbe8641044e50cbbd4b739",
+        "matches": 64,
+        "expected": 65,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "browser": {
+        "changed": [],
+        "complete": true,
+        "consistent": true,
+        "countdownSeconds": 16,
+        "paired": true,
+        "played": 16,
+        "reconnected": true,
+        "records": 40,
+        "refreshed": true,
+        "revoked": true,
+        "samples": {
+          "browser": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 1,
+            "valid": 16
+          },
+          "local": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 0,
+            "valid": 16
+          }
+        },
+        "stopped": true,
+        "synthetic": false
+      },
+      "identity": {
+        "unmapped": false,
+        "mapped": [
+          true,
+          true
+        ],
+        "hostFilesUnchanged": true
+      },
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "d81e0e8969e301dbd82b742c73d42ca26e48f1c7a15764583e37ff692b9c69fb",
+          "resources": {
+            "minFreeKiB": 198484,
+            "samples": 115,
+            "maxGapMs": 211,
+            "vin": 2160,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 37.428,
+              "peakPssKiB": 29220,
+              "samples": 52,
+              "ms": {
+                "core": 4226.2,
+                "checks": 9920.1,
+                "web": 12345.1,
+                "business": 12352.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "psutil": "deferred",
+                  "orjson": "deferred",
+                  "zstandard": "deferred",
+                  "prometheus_client": "deferred",
+                  "ssh": "deferred",
+                  "adb": "deferred",
+                  "fastfetch": "deferred",
+                  "hardware": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live",
+                  "hardware": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 5505.02
+            },
+            {
+              "mode": "restart",
+              "tapMs": 39.226,
+              "peakPssKiB": 29194,
+              "samples": 32,
+              "ms": {
+                "core": 4077.0,
+                "checks": 5074.0,
+                "web": 7455.7,
+                "business": 7464.2
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "psutil": "deferred",
+                  "orjson": "deferred",
+                  "zstandard": "deferred",
+                  "prometheus_client": "deferred",
+                  "ssh": "deferred",
+                  "adb": "deferred",
+                  "fastfetch": "deferred",
+                  "hardware": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live",
+                  "hardware": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4836.12
+            }
+          ]
+        },
+        {
+          "stage": "new",
+          "runtime": "601a724d0a4949a44639efb82783d7807debd54682f8adf84ea97253fdc3389b",
+          "resources": {
+            "minFreeKiB": 200996,
+            "samples": 129,
+            "maxGapMs": 218,
+            "vin": 2423,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 42.215,
+              "peakPssKiB": 38774,
+              "samples": 51,
+              "ms": {
+                "core": 3845.3,
+                "checks": 9648.5,
+                "web": 12020.5,
+                "business": 12028.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "psutil": "deferred",
+                  "orjson": "deferred",
+                  "zstandard": "deferred",
+                  "prometheus_client": "deferred",
+                  "ssh": "deferred",
+                  "adb": "deferred",
+                  "fastfetch": "deferred",
+                  "hardware": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live",
+                  "hardware": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 5398.13
+            },
+            {
+              "mode": "restart",
+              "tapMs": 37.487,
+              "peakPssKiB": 29169,
+              "samples": 45,
+              "ms": {
+                "core": 3916.1,
+                "checks": 8232.0,
+                "web": 10617.1,
+                "business": 10625.8
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "psutil": "deferred",
+                  "orjson": "deferred",
+                  "zstandard": "deferred",
+                  "prometheus_client": "deferred",
+                  "ssh": "deferred",
+                  "adb": "deferred",
+                  "fastfetch": "deferred",
+                  "hardware": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live",
+                  "hardware": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 5254.28
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 14.933,
+            "p95Us": 22.628,
+            "peakPssKiB": 19966,
+            "peakRssKiB": 29636,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 12.164,
+            "p95Us": 15.428,
+            "peakPssKiB": 19945,
+            "peakRssKiB": 29460,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 14.267,
+            "p95Us": 21.084,
+            "peakPssKiB": 20006,
+            "peakRssKiB": 29604,
+            "writeBytes": 0
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 16.516,
+            "p95Us": 22.739,
+            "peakPssKiB": 19559,
+            "peakRssKiB": 29528,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 14.944,
+            "p95Us": 22.028,
+            "peakPssKiB": 19512,
+            "peakRssKiB": 28740,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 14.44,
+            "p95Us": 27.828,
+            "peakPssKiB": 19548,
+            "peakRssKiB": 29016,
+            "writeBytes": 0
+          }
+        ],
+        "retest": [
+          {
+            "app": "monitor-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 14.281,
+            "p95Us": 21.879,
+            "peakPssKiB": 18848,
+            "peakRssKiB": 29036,
+            "writeBytes": 0
+          },
+          {
+            "app": "monitor-go",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 11.884,
+            "p95Us": 20.011,
+            "peakPssKiB": 18845,
+            "peakRssKiB": 29036,
+            "writeBytes": 0
+          },
+          {
+            "app": "monitor-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 11.327,
+            "p95Us": 16.233,
+            "peakPssKiB": 18850,
+            "peakRssKiB": 29036,
+            "writeBytes": 0
+          }
+        ]
+      },
+      "previousBrowser": {
+        "changed": [],
+        "complete": true,
+        "consistent": true,
+        "countdownSeconds": 16,
+        "paired": true,
+        "played": 16,
+        "reconnected": true,
+        "records": 40,
+        "refreshed": true,
+        "revoked": true,
+        "samples": {
+          "browser": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 0,
+            "valid": 16
+          },
+          "local": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 0,
+            "valid": 16
+          }
+        },
+        "stopped": true,
+        "synthetic": false
+      },
+      "syntheticBrowser": {
+        "changed": [],
+        "complete": true,
+        "consistent": true,
+        "countdownSeconds": 16,
+        "paired": true,
+        "played": 16,
+        "reconnected": true,
+        "records": 40,
+        "refreshed": true,
+        "revoked": true,
+        "samples": {
+          "browser": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 0,
+            "valid": 16
+          },
+          "local": {
+            "count": 16,
+            "gaps": 0,
+            "missed": 0,
+            "valid": 16
+          }
+        },
+        "stopped": true,
+        "synthetic": true
+      },
+      "syntheticMonitor": [
+        {
+          "compression": "zst",
+          "devices": 11,
+          "exports": {
+            "csv": "ok",
+            "jsonl": "ok",
+            "sqlite": "ok"
+          },
+          "missed": 0,
+          "monitorOnly": true,
+          "paired": true,
+          "recordMs": 14544,
+          "samples": 45
+        },
+        {
+          "compression": "zst",
+          "devices": 11,
+          "exports": {
+            "csv": "ok",
+            "jsonl": "ok",
+            "sqlite": "ok"
+          },
+          "missed": 0,
+          "monitorOnly": true,
+          "paired": true,
+          "recordMs": 11596,
+          "samples": 43
+        }
+      ],
+      "previousOem": {
+        "archive": "acccc6314d0c87272e06b2e7f735b7c6c4dc555d37bbe8641044e50cbbd4b739",
+        "matches": 64,
+        "expected": 65,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true,
+        "browserWidths": [
+          1280,
+          375,
+          320
+        ],
+        "panel": [
+          {
+            "kind": "stage",
+            "stage": "checking",
+            "web": false,
+            "ms": 22323.0
+          },
+          {
+            "kind": "stage",
+            "stage": "done",
+            "web": false,
+            "ms": 35734.8
+          },
+          {
+            "kind": "stage",
+            "stage": "done",
+            "web": true,
+            "ms": 57343.1
+          },
+          {
+            "kind": "ready",
+            "phase": "done",
+            "ms": 57397.7
+          },
+          {
+            "kind": "ssh",
+            "ok": true,
+            "category": ""
+          },
+          {
+            "kind": "closed"
+          }
+        ]
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "installedPanel": {
+        "service": {
+          "active": true,
+          "restarts": 0,
+          "stage": "done",
+          "itemCount": 9,
+          "cached": 0,
+          "verified": 2,
+          "missing": 0,
+          "failed": 0,
+          "forced": false,
+          "waiting": false,
+          "panelOpen": true,
+          "webPublished": true,
+          "serviceMs": {
+            "panel": 11354.838,
+            "core": 11799.455,
+            "web": 29986.685,
+            "checks": 20416.585
+          }
+        },
+        "ms": {
+          "tap": 42.574,
+          "core": 11064.505,
+          "observed": 29209.77
+        },
+        "video": {
+          "active": false,
+          "vin": 2648,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 2
+        },
+        "minFreeKiB": 195032,
+        "samples": 166,
+        "items": {
+          "web": "verified",
+          "psutil": "deferred",
+          "orjson": "deferred",
+          "zstandard": "deferred",
+          "prometheus_client": "deferred",
+          "ssh": "deferred",
+          "adb": "deferred",
+          "fastfetch": "deferred",
+          "hardware": "verified"
+        },
+        "selected": [],
+        "app": "monitor-go",
+        "archive": "acccc6314d0c87272e06b2e7f735b7c6c4dc555d37bbe8641044e50cbbd4b739",
+        "scope": "installedPanel",
+        "authenticatedWeb": false,
+        "functionalPassed": true
+      },
+      "releaseReady": false,
+      "openRequirements": [
+        "nativeRemote",
+        "mobileDevices",
+        "sustainedCapture"
+      ]
+    },
+    "dice-go": {
+      "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+      "members": 123,
+      "zipBytes": 1039438,
+      "expandedBytes": 4339289,
+      "oem": {
+        "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+        "matches": 122,
+        "expected": 123,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "isolated": {
+        "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+        "current": true,
+        "passed": true,
+        "tests": 20,
+        "skipped": 0,
+        "seconds": 22.051,
+        "minFreeKiB": 210784,
+        "peakPssKiB": 21591
+      },
+      "earlierFailure": {
+        "archive": "6a8ce7c587152a5f9da75b29070c57f4dd09cd36966c1ad8d49f992917ad96cb",
+        "timeouts": [
+          "test_keep",
+          "test_preview_reuses_integer_counts_without_sharing_replies"
+        ]
+      },
+      "preview": {
+        "outcomes": 1296,
+        "bins": 16,
+        "trials": [
+          {
+            "wallMs": 789.889,
+            "cpuMs": 554.476,
+            "inputAndImport": 686,
+            "distributionAndPoints": 45020,
+            "result": "exact"
+          },
+          {
+            "wallMs": 698.206,
+            "cpuMs": 536.519,
+            "inputAndImport": 2476,
+            "distributionAndPoints": 50047,
+            "result": "exact"
+          },
+          {
+            "wallMs": 1040.648,
+            "cpuMs": 616.68,
+            "inputAndImport": 804,
+            "distributionAndPoints": 56093,
+            "result": "exact"
+          },
+          {
+            "wallMs": 940.341,
+            "cpuMs": 617.807,
+            "inputAndImport": 979,
+            "distributionAndPoints": 67005,
+            "result": "exact"
+          },
+          {
+            "wallMs": 941.108,
+            "cpuMs": 633.229,
+            "inputAndImport": 893,
+            "distributionAndPoints": 64481,
+            "result": "exact"
+          },
+          {
+            "wallMs": 728.232,
+            "cpuMs": 537.338,
+            "inputAndImport": 672,
+            "distributionAndPoints": 54986,
+            "result": "exact"
+          },
+          {
+            "wallMs": 759.496,
+            "cpuMs": 562.736,
+            "inputAndImport": 751,
+            "distributionAndPoints": 74124,
+            "result": "exact"
+          },
+          {
+            "wallMs": 1014.599,
+            "cpuMs": 603.649,
+            "inputAndImport": 1025,
+            "distributionAndPoints": 79480,
+            "result": "exact"
+          },
+          {
+            "wallMs": 964.83,
+            "cpuMs": 628.747,
+            "inputAndImport": 2974,
+            "distributionAndPoints": 74981,
+            "result": "exact"
+          },
+          {
+            "wallMs": 855.527,
+            "cpuMs": 603.706,
+            "inputAndImport": 3201,
+            "distributionAndPoints": 53114,
+            "result": "exact"
+          }
+        ]
+      },
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "bf54bfa05dd9de222e90d398e63b40c4bc18d5ec55b303a50834abcbe29e3019",
+          "resources": {
+            "minFreeKiB": 193872,
+            "samples": 256,
+            "maxGapMs": 213,
+            "vin": 4839,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 69.599,
+              "peakPssKiB": 35623,
+              "samples": 176,
+              "ms": {
+                "core": 3772.0,
+                "web": 8243.9,
+                "checks": 41724.3,
+                "business": 41735.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "dice": "new",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 10984.04
+            },
+            {
+              "mode": "restart",
+              "tapMs": 69.533,
+              "peakPssKiB": 25651,
+              "samples": 28,
+              "ms": {
+                "core": 3388.9,
+                "checks": 4584.0,
+                "web": 6932.3,
+                "business": 6946.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4363.26
+            }
+          ]
+        },
+        {
+          "stage": "new",
+          "runtime": "ec5cca4fe54ee9cbb28cc9e86fce2722955a439bc94622a940d15fc1ccdcaa62",
+          "resources": {
+            "minFreeKiB": 196488,
+            "samples": 247,
+            "maxGapMs": 212,
+            "vin": 4664,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 53.453,
+              "peakPssKiB": 34508,
+              "samples": 170,
+              "ms": {
+                "core": 3258.5,
+                "web": 7696.6,
+                "checks": 40211.0,
+                "business": 40216.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "dice": "new",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 10561.34
+            },
+            {
+              "mode": "restart",
+              "tapMs": 57.477,
+              "peakPssKiB": 26387,
+              "samples": 30,
+              "ms": {
+                "core": 3536.9,
+                "checks": 4746.4,
+                "web": 7194.8,
+                "business": 7213.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4426.18
+            }
+          ]
+        },
+        {
+          "stage": "latest",
+          "runtime": "00ed6198356e530f7b33d97875459d7be9cfa29ad6b20389887b9f2c87364503",
+          "resources": {
+            "minFreeKiB": 193364,
+            "samples": 262,
+            "maxGapMs": 214,
+            "vin": 4939,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 49.469,
+              "peakPssKiB": 34611,
+              "samples": 178,
+              "ms": {
+                "core": 3359.0,
+                "web": 10791.4,
+                "checks": 43265.6,
+                "business": 43272.3
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "dice": "new",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 10887.28
+            },
+            {
+              "mode": "restart",
+              "tapMs": 61.351,
+              "peakPssKiB": 25536,
+              "samples": 31,
+              "ms": {
+                "core": 3612.4,
+                "checks": 5211.1,
+                "web": 7628.3,
+                "business": 7636.0
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "dice": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4522.14
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 2144.786,
+            "p95Us": 10906.649,
+            "peakPssKiB": 19981,
+            "peakRssKiB": 30100,
+            "writeBytes": 2441216
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 2122.215,
+            "p95Us": 11210.305,
+            "peakPssKiB": 19996,
+            "peakRssKiB": 29628,
+            "writeBytes": 2441216
+          },
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 2195.327,
+            "p95Us": 10339.244,
+            "peakPssKiB": 19988,
+            "peakRssKiB": 30236,
+            "writeBytes": 2441216
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 2305.894,
+            "p95Us": 12944.727,
+            "peakPssKiB": 19913,
+            "peakRssKiB": 29836,
+            "writeBytes": 2441216
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 2309.919,
+            "p95Us": 10848.164,
+            "peakPssKiB": 19909,
+            "peakRssKiB": 30048,
+            "writeBytes": 2441216
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 2224.353,
+            "p95Us": 16237.928,
+            "peakPssKiB": 19906,
+            "peakRssKiB": 30108,
+            "writeBytes": 2441216
+          }
+        ],
+        "retest": [
+          {
+            "app": "dice-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 2966.945,
+            "p95Us": 11336.118,
+            "peakPssKiB": 19111,
+            "peakRssKiB": 28972,
+            "writeBytes": 2441216
+          },
+          {
+            "app": "dice-go",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 3041.58,
+            "p95Us": 10808.384,
+            "peakPssKiB": 19115,
+            "peakRssKiB": 28972,
+            "writeBytes": 2441216
+          },
+          {
+            "app": "dice-go",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 2578.29,
+            "p95Us": 12349.611,
+            "peakPssKiB": 19112,
+            "peakRssKiB": 28972,
+            "writeBytes": 2441216
+          }
+        ]
+      },
+      "previousIsolated": {
+        "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+        "current": true,
+        "passed": true,
+        "tests": 20,
+        "skipped": 0,
+        "seconds": 14.648,
+        "minFreeKiB": 211368,
+        "peakPssKiB": 21644
+      },
+      "previousOem": {
+        "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+        "matches": 122,
+        "expected": 123,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true,
+        "browserWidths": [
+          1280,
+          375,
+          320
+        ],
+        "panel": [
+          {
+            "kind": "stage",
+            "stage": "checking",
+            "web": false,
+            "ms": 15851.7
+          },
+          {
+            "kind": "stage",
+            "stage": "checking",
+            "web": true,
+            "ms": 39991.7
+          },
+          {
+            "kind": "stage",
+            "stage": "done",
+            "web": true,
+            "ms": 214471.5
+          },
+          {
+            "kind": "ready",
+            "phase": "done",
+            "ms": 214499.1
+          },
+          {
+            "kind": "closed"
+          }
+        ]
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "installedPanel": {
+        "service": {
+          "active": true,
+          "restarts": 0,
+          "stage": "done",
+          "itemCount": 2,
+          "cached": 0,
+          "verified": 2,
+          "missing": 0,
+          "failed": 0,
+          "forced": false,
+          "waiting": false,
+          "panelOpen": true,
+          "webPublished": true,
+          "serviceMs": {
+            "panel": 8901.958,
+            "core": 8905.543,
+            "web": 21263.553,
+            "checks": 45272.106
+          }
+        },
+        "ms": {
+          "tap": 70.646,
+          "core": 8184.988,
+          "observed": 44972.26
+        },
+        "video": {
+          "active": false,
+          "vin": 4066,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 4
+        },
+        "minFreeKiB": 195500,
+        "samples": 269,
+        "items": {
+          "web": "verified",
+          "dice": "verified"
+        },
+        "selected": [],
+        "app": "dice-go",
+        "archive": "11fa60082ac5cec9fe44f99f29f5babfdd3533e74b30887865200a93ba5e9084",
+        "scope": "installedPanel",
+        "authenticatedWeb": false,
+        "functionalPassed": true
+      },
+      "releaseReady": false,
+      "openRequirements": [
+        "hardwareCoexistence",
+        "sustainedRolling",
+        "deviceRetention"
+      ]
+    },
+    "pet-go": {
+      "archive": "6b3b3dade5b7d18304980937b04ab4bd72c400ead2c58374c6a71df59652946e",
+      "members": 89,
+      "zipBytes": 6807746,
+      "expandedBytes": 15749868,
+      "oem": {
+        "archive": "6b3b3dade5b7d18304980937b04ab4bd72c400ead2c58374c6a71df59652946e",
+        "matches": 88,
+        "expected": 89,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": true
+      },
+      "isolated": {
+        "archive": "6b3b3dade5b7d18304980937b04ab4bd72c400ead2c58374c6a71df59652946e",
+        "current": true,
+        "passed": true,
+        "tests": 41,
+        "skipped": 0,
+        "seconds": 24.335,
+        "minFreeKiB": 200924,
+        "peakPssKiB": 21253
+      },
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "8c850403c8b67c5a3dd0bc40f3bd66183c7b8f0c5d313563018feb36904f0210",
+          "resources": {
+            "minFreeKiB": 198368,
+            "samples": 95,
+            "maxGapMs": 216,
+            "vin": 1781,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 57.812,
+              "peakPssKiB": 26638,
+              "samples": 33,
+              "ms": {
+                "core": 3660.1,
+                "checks": 5962.1,
+                "web": 8173.3,
+                "business": 8182.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "care": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "care": "live",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4890.26
+            },
+            {
+              "mode": "restart",
+              "tapMs": 74.369,
+              "peakPssKiB": 27631,
+              "samples": 30,
+              "ms": {
+                "core": 3556.9,
+                "checks": 4996.0,
+                "web": 7314.2,
+                "business": 7323.6
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "care": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "care": "live",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4677.14
+            }
+          ]
+        },
+        {
+          "stage": "beforeKeyboardSpacing",
+          "runtime": "b2514055ac64579e3a8d09b847e7a989e3b5b3fc404fd14f385f8c7e1135b6fb",
+          "resources": {
+            "minFreeKiB": 188024,
+            "samples": 97,
+            "maxGapMs": 211,
+            "vin": 1827,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 52.632,
+              "peakPssKiB": 26751,
+              "samples": 31,
+              "ms": {
+                "core": 3606.5,
+                "checks": 5422.7,
+                "web": 7631.3,
+                "business": 7642.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "care": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "care": "live",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4785.69
+            },
+            {
+              "mode": "restart",
+              "tapMs": 70.955,
+              "peakPssKiB": 27578,
+              "samples": 30,
+              "ms": {
+                "core": 3808.7,
+                "checks": 5074.5,
+                "web": 7287.9,
+                "business": 7296.6
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "care": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "care": "live",
+                  "web": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 4710.73
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 43.868,
+            "p95Us": 243.155,
+            "peakPssKiB": 16984,
+            "peakRssKiB": 27460,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 45.043,
+            "p95Us": 260.137,
+            "peakPssKiB": 16981,
+            "peakRssKiB": 26908,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 61.411,
+            "p95Us": 371.529,
+            "peakPssKiB": 16981,
+            "peakRssKiB": 27264,
+            "writeBytes": 0
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 43.678,
+            "p95Us": 252.118,
+            "peakPssKiB": 16873,
+            "peakRssKiB": 27400,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 42.931,
+            "p95Us": 251.42,
+            "peakPssKiB": 16867,
+            "peakRssKiB": 27400,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 50.289,
+            "p95Us": 251.261,
+            "peakPssKiB": 16927,
+            "peakRssKiB": 27400,
+            "writeBytes": 0
+          }
+        ],
+        "retest": [
+          {
+            "app": "pet-go",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 47.585,
+            "p95Us": 271.254,
+            "peakPssKiB": 16352,
+            "peakRssKiB": 27488,
+            "writeBytes": 0
+          },
+          {
+            "app": "pet-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 49.598,
+            "p95Us": 273.068,
+            "peakPssKiB": 16348,
+            "peakRssKiB": 27488,
+            "writeBytes": 0
+          },
+          {
+            "app": "pet-go",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 59.102,
+            "p95Us": 394.345,
+            "peakPssKiB": 16270,
+            "peakRssKiB": 27488,
+            "writeBytes": 0
+          }
+        ]
+      },
+      "previousArchive": "1a0f7a4511c899e23d1379e0667fe21356ab87ef8893ccf35f7a0d44b868f6f1",
+      "previousIsolated": {
+        "archive": "4cc338df9e1a87def2979c94e2bbfac6212d5554b8e75082d8a1bd2f3ed343ec",
+        "current": false,
+        "passed": true,
+        "tests": 34,
+        "skipped": 0,
+        "seconds": 11.767,
+        "minFreeKiB": 215676,
+        "peakPssKiB": 21466
+      },
+      "previousOem": {
+        "archive": "4cc338df9e1a87def2979c94e2bbfac6212d5554b8e75082d8a1bd2f3ed343ec",
+        "matches": 62,
+        "expected": 63,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "current": false,
+        "browserWidths": [
+          1280,
+          375,
+          320
+        ],
+        "panel": [
+          {
+            "kind": "stage",
+            "stage": "checking",
+            "web": false,
+            "ms": 16805.5
+          },
+          {
+            "kind": "stage",
+            "stage": "done",
+            "web": false,
+            "ms": 26575.5
+          },
+          {
+            "kind": "stage",
+            "stage": "done",
+            "web": true,
+            "ms": 47728.9
+          },
+          {
+            "kind": "ready",
+            "phase": "done",
+            "ms": 47799.8
+          },
+          {
+            "kind": "closed"
+          }
+        ]
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "installedPanel": {
+        "service": {
+          "active": true,
+          "restarts": 0,
+          "stage": "done",
+          "itemCount": 2,
+          "cached": 0,
+          "verified": 2,
+          "missing": 0,
+          "failed": 0,
+          "forced": false,
+          "waiting": false,
+          "panelOpen": true,
+          "webPublished": true,
+          "serviceMs": {
+            "panel": 10278.032,
+            "core": 10290.859,
+            "web": 20803.922,
+            "checks": 12511.708
+          }
+        },
+        "ms": {
+          "tap": 32.514,
+          "core": 9256.527,
+          "observed": 19955.458
+        },
+        "video": {
+          "active": false,
+          "vin": 1817,
+          "encoded": 0,
+          "lost": 0,
+          "jpeg": 2
+        },
+        "minFreeKiB": 195596,
+        "samples": 106,
+        "items": {
+          "web": "verified",
+          "care": "verified"
+        },
+        "selected": [],
+        "app": "pet-go",
+        "archive": "6b3b3dade5b7d18304980937b04ab4bd72c400ead2c58374c6a71df59652946e",
+        "scope": "installedPanel",
+        "authenticatedWeb": false,
+        "functionalPassed": true
+      },
+      "releaseReady": false,
+      "openRequirements": [
+        "fullAutonomy",
+        "materialPacks",
+        "independentSoundCard",
+        "motionReview",
+        "sustainedCare"
+      ]
+    },
+    "ai-dashboard": {
+      "runtime": "741cf133f92914b5ae407be2c9c41b144a4855dfc5014e7bcb1114abf66a78a2",
+      "members": 74,
+      "expandedBytes": 13365292,
+      "functional": [
+        {
+          "stage": "before",
+          "cases": 116,
+          "failures": 0,
+          "windowCount": 18,
+          "minFreeKiB": 176412,
+          "peakPssKiB": 60674,
+          "recovered": true
+        },
+        {
+          "stage": "after",
+          "cases": 116,
+          "failures": 0,
+          "windowCount": 18,
+          "minFreeKiB": 149044,
+          "peakPssKiB": 61114,
+          "recovered": true
+        }
+      ],
+      "campaign": false,
+      "retainedRevisionDelta": 1,
+      "remainingFieldsMatched": true,
+      "oem": {
+        "archive": "da785a4eb4f547fea25fd902e1b48a6613f738be58a6145caa57989c2043e7f8",
+        "matches": 73,
+        "expected": 74,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "temporary": true
+      },
+      "startupEncoderOff": [
+        {
+          "stage": "old",
+          "runtime": "179acdafa1999b0d1fdf674f8cb70222d560452cc5c5c03c0700a4562d39f341",
+          "resources": {
+            "minFreeKiB": 181208,
+            "samples": 171,
+            "maxGapMs": 223,
+            "vin": 3219,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 55.848,
+              "peakPssKiB": 38273,
+              "samples": 49,
+              "ms": {
+                "core": 4061.1,
+                "checks": 10899.0,
+                "web": 12192.1,
+                "business": 12204.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 6626.7
+            },
+            {
+              "mode": "restart",
+              "tapMs": 63.249,
+              "peakPssKiB": 37994,
+              "samples": 31,
+              "ms": {
+                "core": 4359.0,
+                "checks": 6016.2,
+                "web": 8018.0,
+                "business": 8028.0
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 5598.4
+            },
+            {
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38154,
+              "samples": 32,
+              "ms": {
+                "core": 3224.5,
+                "checks": 5466.9,
+                "web": 7676.7,
+                "business": 7689.3
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              }
+            },
+            {
+              "mode": "hot",
+              "ms": {
+                "checks": 15.402,
+                "web": 55.402,
+                "core": 2173.551,
+                "business": 2182.773
+              },
+              "tapMs": 40.061,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              }
+            }
+          ]
+        },
+        {
+          "stage": "latest",
+          "runtime": "741cf133f92914b5ae407be2c9c41b144a4855dfc5014e7bcb1114abf66a78a2",
+          "resources": {
+            "minFreeKiB": 177992,
+            "samples": 172,
+            "maxGapMs": 214,
+            "vin": 3248,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "mode": "first",
+              "tapMs": 91.536,
+              "peakPssKiB": 39396,
+              "samples": 50,
+              "ms": {
+                "core": 3920.4,
+                "checks": 10942.4,
+                "web": 12214.2,
+                "business": 12225.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 6670.79
+            },
+            {
+              "mode": "restart",
+              "tapMs": 77.935,
+              "peakPssKiB": 37824,
+              "samples": 30,
+              "ms": {
+                "core": 4228.8,
+                "checks": 5856.5,
+                "web": 7859.6,
+                "business": 7870.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "cpuMs": 5646.75
+            },
+            {
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38594,
+              "samples": 33,
+              "ms": {
+                "core": 3188.1,
+                "checks": 5547.2,
+                "web": 7896.6,
+                "business": 7916.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              }
+            },
+            {
+              "mode": "hot",
+              "ms": {
+                "checks": 32.051,
+                "web": 95.312,
+                "core": 2120.967,
+                "business": 2129.478
+              },
+              "tapMs": 40.551,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              }
+            }
+          ]
+        }
+      ],
+      "local": {
+        "old": [
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 27.554,
+            "p95Us": 32.734,
+            "peakPssKiB": 28520,
+            "peakRssKiB": 39356,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 33.353,
+            "p95Us": 44.338,
+            "peakPssKiB": 28896,
+            "peakRssKiB": 39328,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 34.584,
+            "p95Us": 43.689,
+            "peakPssKiB": 28512,
+            "peakRssKiB": 39228,
+            "writeBytes": 0
+          }
+        ],
+        "final": [
+          {
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 33.886,
+            "p95Us": 48.778,
+            "peakPssKiB": 28698,
+            "peakRssKiB": 39844,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 26.903,
+            "p95Us": 31.45,
+            "peakPssKiB": 29031,
+            "peakRssKiB": 39776,
+            "writeBytes": 0
+          },
+          {
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 29.507,
+            "p95Us": 44.001,
+            "peakPssKiB": 29007,
+            "peakRssKiB": 38988,
+            "writeBytes": 0
+          }
+        ],
+        "retest": [
+          {
+            "app": "ai-dashboard",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 35.154,
+            "p95Us": 43.561,
+            "peakPssKiB": 31638,
+            "peakRssKiB": 44160,
+            "writeBytes": 0
+          },
+          {
+            "app": "ai-dashboard",
+            "count": 60,
+            "seconds": 6.0,
+            "cpuUs": 28.433,
+            "p95Us": 36.441,
+            "peakPssKiB": 31643,
+            "peakRssKiB": 44160,
+            "writeBytes": 0
+          },
+          {
+            "app": "ai-dashboard",
+            "count": 60,
+            "seconds": 6.001,
+            "cpuUs": 35.049,
+            "p95Us": 44.755,
+            "peakPssKiB": 31638,
+            "peakRssKiB": 44160,
+            "writeBytes": 0
+          }
+        ]
+      },
+      "releaseReady": false,
+      "interruptedShortTests": [
+        {
+          "stage": "beforeUpload",
+          "reason": "browser script",
+          "cases": 116,
+          "windows": 18,
+          "recovered": true
+        },
+        {
+          "stage": "beforeWindows",
+          "reason": "RuntimeError",
+          "cases": 0,
+          "windows": 0,
+          "recovered": true
+        }
+      ],
+      "previousOem": {
+        "archive": "da785a4eb4f547fea25fd902e1b48a6613f738be58a6145caa57989c2043e7f8",
+        "matches": 73,
+        "expected": 74,
+        "reorderedManifest": 1,
+        "sdk": true,
+        "complete": true,
+        "temporary": true
+      },
+      "installer": {
+        "inspection": {
+          "http": 200,
+          "code": 0,
+          "dir": true,
+          "id": true
+        },
+        "result": {
+          "http": 200,
+          "parse": 0,
+          "code": 0,
+          "results": 1,
+          "logs": 9,
+          "markers": [
+            "post_script",
+            "install"
+          ]
+        }
+      },
+      "openRequirements": [
+        "personalSubscriptions",
+        "vendorAccounts",
+        "sameCampaignSoak"
+      ],
+      "previousFunctional": [
+        {
+          "stage": "before",
+          "cases": 116,
+          "failures": 0,
+          "windowCount": 18,
+          "minFreeKiB": 178544,
+          "peakPssKiB": 60285,
+          "recovered": true
+        },
+        {
+          "stage": "after",
+          "cases": 116,
+          "failures": 0,
+          "windowCount": 18,
+          "minFreeKiB": 148868,
+          "peakPssKiB": 60509,
+          "recovered": true
+        }
+      ],
+      "temporaryRemoved": true
+    }
+  },
+  "hardware": "Go+",
+  "baseline": "497f62c",
+  "auditFirst": {
+    "apps": {
+      "ai-dashboard": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "clash-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "dice-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "monitor-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "pet-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "voice-record": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      }
+    },
+    "systemComparison": {
+      "addresses": "same",
+      "ip6tables": "changed",
+      "ip6tablesPolicy": "same",
+      "iptables": "changed",
+      "iptablesPolicy": "same",
+      "kvmcomm.service": "same",
+      "listeners-tcp": "same",
+      "listeners-tcp6": "same",
+      "listeners-udp": "same",
+      "listeners-udp6": "same",
+      "nanokvm-go.service": "same",
+      "packages": "same",
+      "routes": "same",
+      "rules": "same",
+      "systemFile0": "same",
+      "systemFile1": "same",
+      "systemFile2": "same",
+      "systemFile3": "same",
+      "systemFile4": "same",
+      "systemFile5": "same"
+    },
+    "systemPolicy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    }
+  },
+  "auditSecond": {
+    "apps": {
+      "ai-dashboard": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "clash-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "dice-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "monitor-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "pet-go": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "voice-record": {
+        "cleanupStatus": "passed",
+        "remainingResources": {},
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "stopWarnings": {},
+        "unverified": [
+          "systemChanges"
+        ]
+      }
+    },
+    "systemComparison": {
+      "addresses": "same",
+      "ip6tables": "changed",
+      "ip6tablesPolicy": "same",
+      "iptables": "changed",
+      "iptablesPolicy": "same",
+      "kvmcomm.service": "same",
+      "listeners-tcp": "same",
+      "listeners-tcp6": "same",
+      "listeners-udp": "same",
+      "listeners-udp6": "same",
+      "nanokvm-go.service": "same",
+      "packages": "same",
+      "routes": "same",
+      "rules": "same",
+      "systemFile0": "same",
+      "systemFile1": "same",
+      "systemFile2": "same",
+      "systemFile3": "same",
+      "systemFile4": "same",
+      "systemFile5": "same"
+    },
+    "systemPolicy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    }
+  },
+  "retest": {
+    "version": "1.0.0",
+    "device": "Go+",
+    "longTests": false,
+    "published": false,
+    "realAccounts": false,
+    "productionNetwork": false,
+    "realAudio": false,
+    "retained": [
+      "ai-dashboard"
+    ],
+    "cliNoAccount": {
+      "Codex": "0.180.0",
+      "Claude Code": "2.1.358",
+      "Antigravity": "1.6.5",
+      "Grok": "2.0.31"
+    },
+    "orcaHelp": "1.4.322"
+  },
+  "previousAuditFirst": {
+    "apps": {
+      "ai-dashboard": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "clash-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "dice-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "monitor-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "pet-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "voice-record": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      }
+    },
+    "systemPolicy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    }
+  },
+  "previousAuditSecond": {
+    "apps": {
+      "ai-dashboard": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "clash-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "dice-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "monitor-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "pet-go": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      },
+      "voice-record": {
+        "cleanupStatus": "passed",
+        "retentionStatus": "passed",
+        "retentionVerified": true,
+        "softwareRemoved": true,
+        "stableProcesses": 0,
+        "status": "unverified",
+        "unverified": [
+          "systemChanges"
+        ]
+      }
+    },
+    "systemPolicy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    }
+  }
+}

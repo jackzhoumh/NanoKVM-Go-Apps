@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>NanoKVM Go 应用 · 不同工况下的资源占用</title>
+<style>
+:root{--ink:#132f48;--sub:#52697d;--blue:#2759b5;--sea:#007870;--ochre:#a34d14;--bg:#f2f6fa;--rule:#dce5ef;--code:'SFMono-Regular',Consolas,'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(27px,3vw,41px);font-weight:850;letter-spacing:-.04em}
+h2{font-size:23px;margin-bottom:12px}
+h3{font-size:18px;margin:1.4em 0 .65em}
+b,strong{font-weight:720}
+small,.hint,footer{color:var(--sub);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:none;background:transparent;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #528feb;outline-offset:2px}
+button:active{transform:translateY(1px)}
+.mono,td,output,.legend em,.metric,.count{font-family:var(--code);font-variant-numeric:tabular-nums}
+.wrap{width:min(1192px,94%);margin:auto}
+header{background:white;border-top:4px solid var(--ink)}
+.brand,.intro,.filters,.legend,.key,.line,.cardtop,.bars,.cols,.actions{display:flex;align-items:center}
+.brand,.filters,.legend,.cardtop,.intro{justify-content:space-between}
+.brand{gap:14px;padding:16px 0 13px;border-bottom:1px solid var(--rule);font-weight:700}
+.key{gap:10px}
+.key svg{width:34px;height:28px}
+.key span{font-weight:500;color:var(--sub);font-size:13px;letter-spacing:.08em}
+.actions{gap:20px}
+.actions button{font-size:13px;color:var(--blue);font-weight:700}
+.actions button:hover{text-decoration:underline}
+.intro{padding:25px 0 21px;gap:34px}
+.intro p{margin:7px 0 0;color:var(--sub);max-width:800px;font-size:14px}
+.env{border-left:1px solid var(--rule);padding-left:26px;white-space:nowrap;color:var(--sub);font-size:13px}
+.env strong{display:block;color:var(--ink);font-size:14px}
+nav{display:flex;gap:34px;font-weight:650;overflow:auto}
+nav button{padding:9px 0 12px;border-bottom:3px solid transparent;white-space:nowrap;flex-shrink:0;color:var(--sub)}
+nav button[aria-pressed=true],nav button:hover{border-color:var(--blue);color:var(--blue)}
+main{padding:20px 0 30px}
+section[hidden],div[hidden]{display:none}
+.card{background:white;border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #132f4804}
+.pad{padding:27px 32px}
+.pad p{margin:10px 0;color:#384f64}
+.pad h3{padding-top:20px;border-top:1px solid var(--rule)}
+.filters{gap:13px 18px;flex-wrap:wrap;padding:18px 22px 14px}
+#groups{display:flex;gap:6px;flex-wrap:wrap}
+#groups button{border-radius:7px;font-size:14px;font-weight:600;color:var(--sub);padding:6px 11px}
+#groups button:hover{background:var(--bg)}
+#groups button[aria-pressed=true]{background:var(--ink);color:white}
+.count{font-size:11px;font-weight:500;margin-left:6px;opacity:.82}
+.sort,select,input{font-size:13px}
+select,input{background:white;border:1px solid #bfcedc;border-radius:7px;padding:7px 9px;max-width:100%;min-height:36px}
+.legend{font-size:12px;gap:14px;padding:0 25px 14px;color:var(--sub)}
+.legend .line{gap:16px;flex-wrap:wrap}
+.swatch{width:10px;height:10px;border-radius:2px;display:inline-block;margin-right:6px}
+.c{--tone:var(--blue)}
+.v{--tone:var(--sea)}
+.b{--tone:var(--ink)}
+.t{--tone:var(--sub)}
+.swatch,.part,.cpu .fill{background:var(--tone)}
+.head,.summary{display:grid;grid-template-columns:minmax(275px,1.48fr) minmax(122px,.8fr) minmax(156px,1.05fr) .4fr .4fr .32fr 15px;gap:20px;align-items:center;padding:0 24px}
+.head{background:#edf3f8;border-block:1px solid var(--rule);font-weight:600;color:var(--sub);font-size:12px;min-height:44px}
+.head span:not(:first-child){text-align:right}
+.summary{padding-block:13px;width:100%;text-align:left;font-size:14px;transition:background .15s}
+.summary:hover,.summary[aria-expanded=true]{background:#f4f8fc}
+.summary[aria-expanded=true] .plus{transform:rotate(45deg)}
+.row+.row{border-top:1px solid var(--rule)}
+.rowtitle{line-height:1.5}
+.rowtitle small{font-size:12px;display:block;margin:3px 0 0 21px}
+.rowtitle b{font-weight:650}
+.rowtitle .swatch{width:11px;margin-right:10px;height:11px}
+.b .rowtitle .swatch{background:linear-gradient(90deg,var(--blue) 50%,var(--sea) 50%)}
+.metric{text-align:right;white-space:nowrap;font-size:14px}
+.metric small{display:none}
+.meter{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.meter .num{min-width:56px}
+.meter.pss .num{min-width:62px;font-weight:700}
+.track{display:flex;position:relative;flex:1;min-width:32px;height:10px;background:#eaf0f5;border-radius:3px;overflow:hidden}
+.track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent calc(25% - 1px),#ffffff96 calc(25% - 1px),#ffffff96 25%)}
+.cpu{--tone:var(--ochre);color:var(--ochre)}
+.fill,.part{height:100%;min-width:1px}
+.plus{font-size:22px;color:var(--sub);line-height:1;justify-self:center}
+.detail{padding:12px 28px 20px;background:#f4f8fc;display:grid;grid-template-columns:2fr 3fr;gap:26px;font-size:13px}
+.detail p+p{margin-top:6px}
+.detail table{font-size:12px}
+.detail th,.detail td{padding:5px 7px}
+.detail th{background:transparent}
+.callout{border-left:3px solid var(--sea);padding:10px 16px;background:#edf8f7;border-radius:0 7px 7px 0;font-size:14px;margin:15px 0}
+.sep{border-top:1px solid var(--rule)}
+#footnote{padding:15px 24px;background:#f9fbfd}
+footer{padding:15px 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scroller{overflow:auto;margin:16px 0}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--sub);background:var(--bg);font-size:13px}
+td:first-child,th:first-child{text-align:left;font-family:inherit}
+td:first-child{font-weight:580}
+tbody tr:hover{background:#f4f8fc}
+.highlight{background:#e9f5f4}
+.form{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px}
+.form label{display:flex;flex-direction:column;font-size:13px;gap:6px;font-weight:600}
+.form input,.form select{font-weight:450;font-size:15px;width:100%}
+#capacity{background:#e6f5f2;margin:21px 0 6px;padding:17px 22px;border-radius:10px;display:flex;gap:25px;align-items:center}
+#capacity output{font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--sea);white-space:nowrap}
+#formula{font-size:14px}
+.cols{gap:25px;align-items:stretch}
+.cols>*{flex:1;min-width:0}
+button.pick{color:var(--blue);text-align:left}
+button.pick:hover{text-decoration:underline}
+ul{padding-left:22px}
+li{margin:9px 0}
+.limit{color:var(--ochre);font-weight:600}
+@media(max-width:1020px){.head,.summary{gap:12px;padding-inline:18px;grid-template-columns:1.9fr 1fr 1.1fr .44fr .43fr .34fr 12px}.meter .num,.meter.pss .num{min-width:49px}.metric{font-size:13px}.wrap{width:96%}.cols{display:block}.env{display:none}.sort{margin-left:auto}.pad{padding:23px}.legend{flex-wrap:wrap;gap:5px}.cardtop{flex-wrap:wrap}}
+@media(max-width:810px){.head{display:none}.summary{grid-template-columns:1fr 1fr 1fr;gap:9px 16px;padding:15px 17px}.summary .rowtitle{grid-column:1/-1;padding-right:20px}.rowtitle small{margin-left:0}.meter{grid-column:1/-1}.summary .metric small{display:block;font:12px/1.45 'Noto Sans CJK SC',sans-serif;text-align:left}.meter small{width:75px}.summary .metric{text-align:left;font-size:14px}.metric .num{min-width:58px;text-align:right}.metric:not(.meter){display:flex;align-items:center;gap:6px;white-space:normal}.plus{position:absolute;top:15px;right:16px}.summary{position:relative}.row:first-child{border-top:1px solid var(--rule)}.detail{display:block;padding:5px 16px 18px}.detail table{margin-bottom:12px}.detail th,.detail td{white-space:normal}.intro{padding:18px 0}nav{gap:22px;font-size:14px}.wrap{width:94%}.pad{padding:18px}.filters{padding:14px;gap:9px}.legend{padding:0 17px 12px}.form{grid-template-columns:1fr 1fr}.form label:first-child{grid-column:1/-1}.form input,.form select{font-size:14px}.pad p,.pad li{font-size:14px}#capacity{flex-direction:column;gap:7px;align-items:start;padding:15px}.key span{display:none}.actions{gap:14px}.brand{font-size:14px}.key{gap:6px}.key svg{width:28px}#footnote{padding:14px}#groups{gap:4px}#groups button{font-size:13px;padding:5px 9px}main{padding-top:13px}}
+@media(max-width:420px){.metric:not(.meter){flex-direction:column;align-items:start;gap:0}.legend .line{gap:9px}.wrap{width:95%}.summary{padding-inline:13px}nav{font-size:13px;gap:16px}.actions button{font-size:12px}.pad{padding:14px}#groups button{font-size:12px;padding:6px 7px}.count{margin-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}.actions,.filters,nav,.plus{display:none}.card{border:0}.wrap{width:100%}.row,tr{break-inside:avoid}.scroller{overflow:visible}table{font-size:11px}th,td{padding:5px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="key">
+<svg viewBox="0 0 36 28" aria-hidden="true"><rect x="1" y="1" rx="6" width="34" height="26" fill="#132f48"/><path d="M6 15h5l3-7 4 13 4-16 3 10h5" fill="none" stroke="#73d6c1" stroke-width="2.3" stroke-linejoin="round"/></svg>
+NanoKVM Go <span>应用测试  /  1.0.0</span></div>
+<div class="actions"><button id="export">导出当前表格 ↓</button><button id="print">打印</button></div></div>
+<div class="intro"><div><h1>不同工况下的资源占用</h1>
+<p id="lede">比较 Clash 和 Voice Record 的 CPU、内存、网络与存储开销。点击工况可查看进程明细。</p></div>
+<div class="env"><strong>Linux x86_64 · 本机合成测试</strong>20 秒观察窗 · 每组 81 个采样点</div></div>
+<nav aria-label="查看报告">
+<button data-page="chart" aria-pressed="true">工况对比</button>
+<button data-page="audio" aria-pressed="false">录音容量</button>
+<button data-page="disk" aria-pressed="false">部署与维护</button>
+<button data-page="method" aria-pressed="false">测量说明</button>
+</nav>
+</div></header>
+<main class="wrap">
+<section id="chart" class="card">
+<div class="filters"><div id="groups" role="group" aria-label="筛选应用"></div>
+<label class="sort">排序 <select id="sort"><option value="index">按工况</option><option value="cpu">CPU 从高到低</option><option value="pss">内存从高到低</option><option value="peak">内存峰值从高到低</option><option value="fd">描述符从高到低</option></select></label></div>
+<div class="legend"><div class="line"><span><i class="swatch c"></i>Clash</span><span><i class="swatch v"></i>Voice Record</span><span><i style="--tone:var(--ochre)" class="swatch"></i>单核 CPU</span></div><span id="scale"></span></div>
+<div class="head"><span>工况与负载</span><span>平均 CPU</span><span>PSS 中位 / MiB</span><span>PSS 峰值</span><span>RSS 峰值</span><span>FD 峰值</span><span></span></div>
+<div id="matrix"></div>
+<div class="hint sep" id="footnote"></div>
+</section>
+<section class="card pad" id="audio" hidden>
+<h2>剩余空间能录多久</h2>
+<p>选取一个已测的录音方案，输入文件系统当前可用空间和已占用的录音额度。分别按应用预算与本次样本估算，默认假设磁盘充足、产物目录为空。</p>
+<div class="form">
+<label>录音方案<select id="choice"></select></label>
+<label>磁盘当前可用（GiB）<input id="free" type="number" value="12" min="0" step="any"></label>
+<label>已用录音额度（GiB）<input id="used" type="number" value="0" min="0" step="any"></label>
+</div>
+<div id="capacity" aria-live="polite"><output id="timeLeft" for="choice free used"></output><div id="formula"></div></div>
+<div class="hint">可写量取「10 GiB 减已用录音额度」与「磁盘可用量减 256 MiB」中的较小值，再扣写入、封尾及索引预算。初始索引按 0 字节计。实际分配块、封装、分段和其他写入会改变结果。</div>
+<h3>每小时增长与输入带宽</h3>
+<p>“样本折算”用本次封尾后的音频文件字节数除以实际录音时长。每段约 23 秒，信号为合成音调。<b>实际语音和环境声可能相差很大。</b>“应用预算”按目标码率或 PCM 计算，用于上方估算。点击方案名可切换。</p>
+<div class="scroller" id="rates"></div>
+<p class="hint">* FLAC、ALAC 和 WavPack 对内容敏感，程序用未压缩 PCM 粗估。M4A 未标 ALAC 时为 AAC。麦克风列仅算上传音频净荷，不含每只每秒 700 B 的应用帧头、WSS、TLS 和网络协议开销。本次主音源 WebRTC 在本机回环。转发流量与录音上传量分开计。</p>
+<h3>Opus 的目标码率会低估部分输入</h3>
+<p>独立调用同一编码器，为每种信号编码 120 秒的 PCM，封尾并解码，每声道均还原 5,760,000 个采样点。下表按文件大小折算 MiB/h，不含采集、网络和索引。固定音调与噪声只用于对照，无法代表真实人声或音乐。</p>
+<div class="scroller" id="opus"></div>
+<h3>为什么同样的声道数会写出不同大小</h3>
+<p>48 kHz、16 位 PCM 每声道每秒 96,000 B。AAC 与 MP3 每份文件至少按两个声道计，每声道 64 kbps。Opus 每声道 32 kbps，每份最低 64 kbps。三声道 AAC 合在一份约 82.4 MiB/h，按来源拆成两份后约 109.9 MiB/h。预留麦克风没有接入时，对应声道仍会补静音。</p>
+<p>单格式由编码线程写入。双格式共享采集，每种格式独立启动 1 个编码进程。每声道 48 帧 PCM 缓冲约 90 KiB，另有解码、对象及进程间复制。每 200 ms 核对写入额度，每 5 秒同步音频与索引。默认 30 分钟分段，任一单文件达到 2 GiB 减 2 MiB 时全部换段。两个并发下载流每次各读取 128 KiB，整组下载边读边生成 ZIP。</p>
+</section>
+<section class="card pad" id="disk" hidden>
+<h2>安装、启动和后台维护</h2>
+<p>当前两份 1.0.0 ZIP 与源码在内存中重新构建的结果逐字节一致。外置文件来自各自的安装清单。下表按逻辑字节计算，未计入文件系统块对齐、依赖、密钥、用户数据和升级暂存。</p>
+<div class="scroller"><table>
+<thead><tr><th>应用</th><th>ZIP / B</th><th>展开 / B</th><th>外置文件 / B</th><th>展开 + 外置 / B</th><th>含上传副本 / B</th></tr></thead>
+<tbody>
+<tr><td>Clash · 123 项</td><td>801,029</td><td>2,537,361</td><td>214,770（28 项）</td><td>2,752,131</td><td>3,553,160</td></tr>
+<tr><td>Voice Record · 37 项</td><td>112,591</td><td>350,449</td><td>94,538（15 项）</td><td>444,987</td><td>557,578</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Clash 的 ZIP 没有内核。</b> 以项目固定的 Mihomo v1.19.35 armv7 为例，单份展开 53.56 MiB，连同应用和外置文件共约 56.19 MiB。新旧两份内核与一份 gzip 下载同时存在，三者共约 127.21 MiB。更新时还要按分卷计入已有应用、规则、其他候选和暂存，已经计入的两份内核无需重复叠加。</div>
+<p>已满足的共享依赖无需重装。历史单台设备补装 12 个共享包，APT 预计新增 6.34 MiB，事后统计相关文件、字节码和归档约 11.86 MiB，缺少前后基线，不能相加或当作净增量。录音在固件已有媒体栈、仅缺 Tornado 的假设下，历史软件源候选展开约 1.70 MiB。已共享的 Tornado 不重复计。</p>
+<h3>启动瞬间</h3>
+<div class="scroller" id="starts"></div>
+<p class="hint">各阶段仅观察一次，启动耗时包含本机测试初始化和就绪检查。管理进程采用最小或千节点配置。启动内核阶段包含管理进程、配置校验和内核。录音服务阶段包含 MCP 助手与串行格式探测。每约 10 或 25 ms 采样，可能漏过更短的峰值。各次开录的预检峰值另见工况明细。</p>
+<h3>订阅编译与加密备份</h3>
+<div id="compile" class="scroller"></div>
+<p class="hint">使用合成 JSON 配置，全部选择 DIRECT。各组独立运行，完整编译含输入序列化、隔离子进程、校验、合并与结果回读。预热 1 次后取 5 次中位数，CPU 合计调用方与子进程。子进程 RSS 为这一组最高值。加密备份只测所选来源的序列化与密封，预热后取 30 次 CPU 中位数。未包含下载、实际落盘、WebDAV 或切换验证。</p>
+<h3>持久化与巡检</h3>
+<p>按应用持久根 /home/clash-go/ 和 /home/voice-record/ 分开计量。每应用程序数据超过 128 MiB 提醒，上限 256 MiB，普通写入预留 1 MiB 恢复空间。每应用最多留存 8 份各 2 MiB 的日志，包含当前文件。日志占满后，普通数据的理论额度约 239 MiB。录音另有 10 GiB 产物额度，涵盖目录、在写片段、索引与事件页。</p>
+<p>触屏打开或已认证页面可见时，立即检查并约每 10 秒复核一次。关闭页面停止周期全树检查，保留写前核验。按分配块计量并对同一 inode 去重。下表在本机临时目录中，用热缓存和每个文件 1 B 的样本，强制执行程序数据与录音产物复核。</p>
+<div class="scroller" id="scan"></div>
+<p class="hint">每档独立进程，预热后 11 次取中位数。RSS 含解释器及测试程序。未含远端助手调用与冷盘读取。日志另测 100 个文件的非空刷新，每次约 2.385 ms CPU。无事件不追加。若每 5 秒一批、每批仅 1 条 error，按紧凑格式预估约 0.76 MiB/天/应用，实际闪存写放大待测。</p>
+<p>Clash 修订上限为 12 MiB 明文，旧两版与候选共存时密文合计最多 36 MiB 加 264 B。地理库等单项上限 32 MiB，在用二进制资源合计最多 64 MiB。密文、回退版本、日志和管理记录共用程序额度。升级跨卷迁移还需容纳完整源树并另留恢复空间。</p>
+</section>
+<section class="card pad" id="method" hidden>
+<h2>怎样读这些数据</h2>
+<p>本机 Linux x86_64，Python 3.12.3，Clash 和 Voice Record 均为 1.0.0。独立进程运行用户态服务，只在回环地址和临时目录中测试。<b>Go 和 Go+ 未执行性能验收。</b> 两款机型的 256 MB 与 512 MB 均为整机总内存，原厂服务、系统和 KVM 会话还需另计。</p>
+<div class="callout" id="checks"></div>
+<h3>计量范围</h3>
+<ul>
+<li>各工况一次。就绪后预热至少 3 秒，窗口约 20 秒，每 250 ms 采样，合计 81 个点。核对进程号、启动时间和进程数量。单应用工况只计算选中应用。多组实验可能同时运行，系统缓存和共享页会影响结果。同一组内复用后台，前序工况的缓存可能保留。</li>
+<li>平均 CPU 按进程组用户态和内核态累计时间差除以观察时间。单核满载为 100%。20 秒内每个进程的 1 个时钟节拍约对应 0.05 个百分点，极低负载显示“未检出”。</li>
+<li>内存单位为 MiB。PSS 按共享比例分摊内存，先对每个时点的进程求和，再取中位数和窗口最大值。RSS 直接求和可能重复计算共享页。分进程中位数之和可与整组中位数略有出入。FD 是同一时点打开的文件描述符数，包含套接字。</li>
+<li>图中蓝色代表 Clash，绿色代表 Voice Record。总条长按整组 PSS 中位数，双应用分色比例按各进程中位数近似分摊。峰值均为采样所见，瞬时峰值可能更高。文件大小、CPU、PSS 和磁盘配额使用不同的计量口径。</li>
+</ul>
+<h3>Clash</h3><p id="idle-note"></p>
+<p>本机运行 Tornado 管理服务与已核对压缩包摘要的 Mihomo v1.19.35 amd64，使用项目回环测试夹具替代特权操作。端口以 Mixed 接收 SOCKS5 TCP 连接，DIRECT 转发至本机合成源，单向定速下载，每秒约 25 批。标称值为所有连接合计，详情显示接收端实收速率。负载发生器、面板客户端和浏览器渲染不计。使用默认功能设置。单独测量面板时只连接状态流，没有主动发起网页存储巡检。订阅面板计入实际 WSS 推送。不含远端加密代理、真实链路、TUN、双栈、Wi-Fi 或 USB 网关。</p>
+<p>最小规则为单源、1 个选择组和 1 条兜底规则。千节点用例生成 1,000 个占位节点，单源 5,000 条规则，四源保留 1 条兜底后共 4,997 条规则。节点数代表加载规模，转发始终走 DIRECT。常用单源下管理服务和内核稳态 PSS 合计不超过 80 MiB、空闲低于单核 1% 是项目目标。低于 24 MiB 可用内存时推迟非必要任务。</p>
+<h3>Voice Record</h3>
+<p>使用 PyAV 17.1.0、aiortc 1.15.0 和 Tornado 6.4.2。独立管理服务与 MCP 助手通过 Unix 套接字通信，模拟原厂授权和设备目录。被控端双声道经实际 WebRTC / Opus 回环，麦克风经 WSS 送入 48 kHz、16 位合成音频。统计包含双格式的两个编码子进程，排除模拟原厂服务、发送端、下载客户端和采样器。</p>
+<p>30 次录音均只建立 1 次媒体会话，共核验 53 份音频文件的解码采样数。每帧 20 ms，缺失时按源补零。工况明细所列缺失帧包含启停边界，麦克风按源相加。音频短样本可解码不代表连续性已经通过设备验收。</p>
+<p>开录前试编码 20 帧，用时需在 400 ms 以内。这一阈值只涵盖试编码。另计媒体协商等过程后，开始到首批帧被观察到的总时间可能更长。有可用内存读数时，需保留 16 MiB，加 8 MiB 采集启动、各声道 48 帧、下载缓冲和试编码相关预算。双格式按试编码峰值乘进程数预留。</p>
+<h3>触屏与实机边界</h3>
+<p>触屏单列官方 SDK 与界面进程，284 × 240 RGB565 模拟帧缓冲，0° 和 90°，6 FPS。使用模拟状态和空触摸，不计真实驱动或后台响应成本。退出触屏释放前台，后台和已启动的录音独立运行。</p>
+<p>实机验收需同一固件与 KVM 负载下先取基线，预热 2 分钟、观察至少 10 分钟，核对整机可用内存、队列延迟、缺帧、触摸与画面响应。扩展并发、故障恢复、升级临时峰值和长时间增长仍待实机测量。</p>
+<h3>工程依据</h3>
+<p class="hint">应用详细设计中 Clash 第 19 节、Voice Record 第 7 与第 10 节。主要代码路径包括 modules/engine.py、modules/policy.py、modules/server.py、voice/engine.py、voice/sinks.py、voice/routing.py、voice/library.py 及 _shared/quota.py。指标取自 Linux proc、封尾文件和录音索引。此报告可离线打开，所有数值均为静态记录。</p>
+</section>
+<footer><span>Clash · Voice Record</span><span>本机短测与容量预算　/　不含原厂 KVM 负载</span></footer>
+<noscript>请启用本地 JavaScript 查看表格和容量计算，或打开随附的 CSV。</noscript>
+</main>
+<script>
+'use strict';
+const db = {"rows":[{"key":"c0","duration":20.0,"samples":81,"n":1,"cpu":0.05,"pss":34.46,"peak":34.46,"rss":45.89,"fd":7,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"仅管理服务","detail":"已载入最小规则，内核未启动","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.05,"pss":34.46}]},{"key":"c1","duration":20.0,"samples":81,"n":2,"cpu":0.0,"pss":75.4,"peak":75.4,"rss":86.83,"fd":14,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"Mixed 端口空闲","detail":"单源 · 仅 DIRECT 与 REJECT","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.0,"pss":34.62},{"app":"c","name":"Mihomo","cpu":0.0,"pss":40.78}]},{"key":"c2","duration":20.0,"samples":81,"n":2,"cpu":0.35,"pss":75.46,"peak":75.47,"rss":87.14,"fd":15,"mbps":0.0,"conn":0,"panels":1,"panelKiBs":0.192,"events":20,"title":"空闲时查看面板","detail":"1 个面板订阅 · 无转发流量","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.25,"pss":34.66},{"app":"c","name":"Mihomo","cpu":0.1,"pss":40.8}]},{"key":"c3","duration":20.0,"samples":81,"n":2,"cpu":0.3,"pss":76.0,"peak":76.0,"rss":87.9,"fd":20,"mbps":10.02,"conn":1,"panels":0,"panelKiBs":0.0,"events":0,"title":"10 Mbps · 1 条连接","detail":"最小规则 · 无面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.05,"pss":34.43},{"app":"c","name":"Mihomo","cpu":0.25,"pss":41.57}]},{"key":"c4","duration":20.0,"samples":81,"n":2,"cpu":0.35,"pss":76.11,"peak":76.12,"rss":87.91,"fd":20,"mbps":50.09,"conn":1,"panels":0,"panelKiBs":0.0,"events":0,"title":"50 Mbps · 1 条连接","detail":"最小规则 · 无面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.05,"pss":34.53},{"app":"c","name":"Mihomo","cpu":0.3,"pss":41.58}]},{"key":"c5","duration":20.0,"samples":81,"n":2,"cpu":0.35,"pss":76.15,"peak":76.25,"rss":87.92,"fd":20,"mbps":100.19,"conn":1,"panels":0,"panelKiBs":0.0,"events":0,"title":"100 Mbps · 1 条连接","detail":"最小规则 · 无面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.0,"pss":34.56},{"app":"c","name":"Mihomo","cpu":0.35,"pss":41.59}]},{"key":"c6","duration":20.0,"samples":81,"n":2,"cpu":1.15,"pss":75.91,"peak":76.14,"rss":88.1,"fd":62,"mbps":100.18,"conn":8,"panels":0,"panelKiBs":0.0,"events":0,"title":"100 Mbps · 8 条连接","detail":"最小规则 · 无面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.0,"pss":34.37},{"app":"c","name":"Mihomo","cpu":1.15,"pss":41.54}]},{"key":"c7","duration":20.0,"samples":81,"n":2,"cpu":3.6,"pss":77.62,"peak":77.67,"rss":89.63,"fd":206,"mbps":100.18,"conn":32,"panels":0,"panelKiBs":0.0,"events":0,"title":"100 Mbps · 32 条连接","detail":"最小规则 · 无面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.05,"pss":34.37},{"app":"c","name":"Mihomo","cpu":3.55,"pss":43.3}]},{"key":"c8","duration":20.0,"samples":81,"n":2,"cpu":3.95,"pss":80.49,"peak":81.5,"rss":93.46,"fd":208,"mbps":99.98,"conn":32,"panels":1,"panelKiBs":11.946,"events":19,"title":"100 Mbps · 32 条连接","detail":"最小规则 · 1 个面板订阅","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.3,"pss":34.37},{"app":"c","name":"Mihomo","cpu":3.65,"pss":46.12}]},{"key":"c9","duration":20.0,"samples":81,"n":2,"cpu":4.0,"pss":83.07,"peak":83.53,"rss":95.58,"fd":209,"mbps":99.98,"conn":32,"panels":3,"panelKiBs":37.728,"events":60,"title":"100 Mbps · 32 条连接","detail":"最小规则 · 3 个面板订阅","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.3,"pss":34.37},{"app":"c","name":"Mihomo","cpu":3.7,"pss":48.7}]},{"key":"c14","duration":20.0,"samples":81,"n":2,"cpu":0.1,"pss":83.53,"peak":83.62,"rss":95.59,"fd":14,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"关闭连接后回到空闲","detail":"承接 32 条连接与 3 个面板 · 内核仍运行","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.1,"pss":34.27},{"app":"c","name":"Mihomo","cpu":0.0,"pss":49.26}]},{"key":"c10","duration":20.0,"samples":81,"n":2,"cpu":0.15,"pss":93.02,"peak":97.96,"rss":109.62,"fd":14,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"千节点单源空闲","detail":"1,000 个节点 · 5,000 条规则","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.15,"pss":38.64},{"app":"c","name":"Mihomo","cpu":0.0,"pss":54.23}]},{"key":"c11","duration":20.0,"samples":81,"n":2,"cpu":1.65,"pss":100.42,"peak":104.38,"rss":116.19,"fd":63,"mbps":99.98,"conn":8,"panels":1,"panelKiBs":3.304,"events":20,"title":"千节点单源转发","detail":"100 Mbps · 8 条连接 · 1 个面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.35,"pss":39.11},{"app":"c","name":"Mihomo","cpu":1.3,"pss":61.31}]},{"key":"c12","duration":20.0,"samples":81,"n":2,"cpu":0.1,"pss":93.76,"peak":98.29,"rss":109.87,"fd":14,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"千节点四源空闲","detail":"合计 1,000 个节点 · 合并后 4,997 条规则","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.05,"pss":38.71},{"app":"c","name":"Mihomo","cpu":0.05,"pss":55.06}]},{"key":"c13","duration":20.0,"samples":81,"n":2,"cpu":1.7,"pss":100.13,"peak":101.7,"rss":113.37,"fd":63,"mbps":99.98,"conn":8,"panels":1,"panelKiBs":3.305,"events":20,"title":"千节点四源转发","detail":"100 Mbps · 8 条连接 · 1 个面板","group":"c","app":"Clash","parts":[{"app":"c","name":"管理服务","cpu":0.35,"pss":38.77},{"app":"c","name":"Mihomo","cpu":1.35,"pss":61.37}]},{"key":"v0","duration":20.0,"samples":81,"n":2,"cpu":0.1,"pss":66.71,"peak":66.71,"rss":100.19,"fd":12,"title":"管理服务待机","detail":"已完成格式自检 · 未建媒体会话","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":0.05,"pss":51.37},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.34}]},{"key":"v25","duration":20.0,"samples":81,"n":2,"cpu":0.25,"pss":66.75,"peak":66.83,"rss":100.52,"fd":13,"title":"待机时查看状态","detail":"1 条已认证的网页状态连接","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":0.2,"pss":51.43},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.32}]},{"key":"v1","duration":20.0,"samples":81,"n":2,"cpu":5.799,"pss":71.11,"peak":71.11,"rss":106.07,"fd":16,"fmt":"m4a","mode":"stereo","widths":[],"secondary":"","ch":3,"start":{"ms":356,"peak":85.6,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":1161,"spkRanges":[],"micRanges":[[0,1161]],"audioBytes":564879,"productBytes":573440,"target":86400000,"required":271510016,"title":"仅播放声 · M4A","detail":"无麦克风上传 · 留空的第三声道补静音","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.749,"pss":55.79},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.32}],"segmentSec":23.22,"audioRate":83.521,"budgetRate":82.397,"input":0.0,"losslessEst":false,"warmDisk":258.932,"budgetHours":124.24},{"key":"v2","duration":20.0,"samples":81,"n":2,"cpu":7.1,"pss":70.94,"peak":70.95,"rss":106.48,"fd":17,"fmt":"m4a","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":347,"peak":86.41,"samples":13},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1159,1160]],"audioBytes":564982,"productBytes":573440,"target":86400000,"required":271510016,"title":"三声道 M4A","detail":"默认设置 · 1 只单声道麦克风","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":7.05,"pss":55.62},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.32}],"segmentSec":23.2,"audioRate":83.608,"budgetRate":82.397,"input":0.768,"losslessEst":false,"warmDisk":258.932,"budgetHours":124.24},{"key":"v3","duration":20.0,"samples":81,"n":2,"cpu":6.9,"pss":70.12,"peak":71.26,"rss":106.92,"fd":17,"fmt":"m4a","mode":"mix","widths":[1],"secondary":"","ch":3,"start":{"ms":347,"peak":86.87,"samples":13},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1159,1160]],"audioBytes":378595,"productBytes":389120,"target":57600000,"required":270703616,"title":"立体声混音 · M4A","detail":"3 路输入合为 2 声道","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.85,"pss":55.31},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.81}],"segmentSec":23.2,"audioRate":56.026,"budgetRate":54.932,"input":0.768,"losslessEst":false,"warmDisk":258.163,"budgetHours":186.374},{"key":"v4","duration":20.0,"samples":81,"n":2,"cpu":7.8,"pss":72.15,"peak":73.33,"rss":108.88,"fd":18,"fmt":"m4a","mode":"dual","widths":[1],"secondary":"","ch":3,"start":{"ms":344,"peak":86.92,"samples":13},"files":2,"ticks":1160,"gapSpeaker":0,"gapMic":2,"spkRanges":[],"micRanges":[[1158,1160]],"audioBytes":757498,"productBytes":770048,"target":115200000,"required":271903232,"title":"按来源分文件 · M4A","detail":"播放声与单声道麦克风各存 1 份","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":7.75,"pss":57.34},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.81}],"segmentSec":23.2,"audioRate":112.098,"budgetRate":109.863,"input":0.768,"losslessEst":false,"warmDisk":259.307,"budgetHours":93.177},{"key":"v5","duration":20.0,"samples":81,"n":2,"cpu":5.5,"pss":72.02,"peak":72.02,"rss":108.79,"fd":17,"fmt":"wav","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":345,"peak":87.44,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":6687462,"productBytes":6696960,"target":1036800000,"required":269436416,"title":"三声道 WAV","detail":"未压缩 PCM","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.45,"pss":57.21},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.81}],"segmentSec":23.22,"audioRate":988.785,"budgetRate":988.77,"input":0.768,"losslessEst":false,"warmDisk":256.955,"budgetHours":10.355},{"key":"v6","duration":20.0,"samples":81,"n":2,"cpu":5.65,"pss":79.33,"peak":79.37,"rss":116.23,"fd":17,"fmt":"flac","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":345,"peak":87.66,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":1046297,"productBytes":1056768,"target":1036800000,"required":269436416,"title":"三声道 FLAC","detail":"无损压缩 · 文件大小随音频变化","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.6,"pss":64.54},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.79}],"segmentSec":23.22,"audioRate":154.702,"budgetRate":988.77,"input":0.768,"losslessEst":true,"warmDisk":256.955,"budgetHours":10.355},{"key":"v7","duration":20.0,"samples":81,"n":2,"cpu":6.601,"pss":72.37,"peak":72.88,"rss":109.9,"fd":18,"fmt":"opus","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":351,"peak":87.91,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":473436,"productBytes":483328,"target":43200000,"required":269436416,"title":"三声道 Opus","detail":"1 只单声道麦克风","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.551,"pss":57.81},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.56}],"segmentSec":23.22,"audioRate":70.001,"budgetRate":41.199,"input":0.768,"losslessEst":false,"warmDisk":256.955,"budgetHours":248.528},{"key":"v8","duration":20.0,"samples":81,"n":2,"cpu":9.501,"pss":73.23,"peak":73.46,"rss":110.88,"fd":18,"fmt":"mp3","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":334,"peak":88.56,"samples":12},"files":2,"ticks":1160,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":744282,"productBytes":753664,"target":115200000,"required":269829632,"title":"三声道 MP3","detail":"自动拆为 1 份双声道与 1 份单声道","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":9.401,"pss":58.66},{"app":"v","name":"MCP 助手","cpu":0.1,"pss":14.57}],"segmentSec":23.2,"audioRate":110.142,"budgetRate":109.863,"input":0.768,"losslessEst":false,"warmDisk":257.33,"budgetHours":93.195},{"key":"v15","duration":20.0,"samples":81,"n":2,"cpu":7.9,"pss":78.35,"peak":78.35,"rss":114.79,"fd":17,"fmt":"aac","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":354,"peak":94.74,"samples":13},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1159,1160]],"audioBytes":565748,"productBytes":577536,"target":86400000,"required":269436416,"title":"三声道 AAC","detail":"ADTS 封装","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":7.8,"pss":63.22},{"app":"v","name":"MCP 助手","cpu":0.1,"pss":15.13}],"segmentSec":23.2,"audioRate":83.722,"budgetRate":82.397,"input":0.768,"losslessEst":false,"warmDisk":256.955,"budgetHours":124.264},{"key":"v16","duration":20.0,"samples":81,"n":2,"cpu":5.95,"pss":79.02,"peak":79.09,"rss":115.55,"fd":18,"fmt":"alac","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":727,"peak":93.84,"samples":25},"files":1,"ticks":1180,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1179,1180]],"audioBytes":5420943,"productBytes":5431296,"target":1036800000,"required":271510016,"title":"三声道 M4A（ALAC）","detail":"无损压缩 · 文件大小随音频变化","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.9,"pss":63.89},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.13}],"segmentSec":23.6,"audioRate":788.616,"budgetRate":988.77,"input":0.768,"losslessEst":true,"warmDisk":258.932,"budgetHours":10.353},{"key":"v17","duration":20.0,"samples":81,"n":2,"cpu":5.649,"pss":81.0,"peak":81.0,"rss":117.46,"fd":17,"fmt":"wv","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":339,"peak":90.38,"samples":12},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":1088687,"productBytes":1097728,"target":1036800000,"required":269436416,"title":"三声道 WavPack","detail":"无损压缩 · 文件大小随音频变化","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.599,"pss":65.87},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.13}],"segmentSec":23.2,"audioRate":161.108,"budgetRate":988.77,"input":0.768,"losslessEst":true,"warmDisk":256.955,"budgetHours":10.355},{"key":"v18","duration":20.0,"samples":81,"n":2,"cpu":5.85,"pss":80.3,"peak":80.84,"rss":117.34,"fd":17,"fmt":"aiff","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":335,"peak":91.88,"samples":12},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":6681674,"productBytes":6692864,"target":1036800000,"required":269436416,"title":"三声道 AIFF","detail":"大端 PCM","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.8,"pss":65.44},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.87}],"segmentSec":23.2,"audioRate":988.78,"budgetRate":988.77,"input":0.768,"losslessEst":false,"warmDisk":256.955,"budgetHours":10.355},{"key":"v19","duration":20.0,"samples":81,"n":2,"cpu":5.849,"pss":80.24,"peak":80.53,"rss":117.36,"fd":17,"fmt":"caf","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":332,"peak":91.93,"samples":12},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1159,1160]],"audioBytes":6681730,"productBytes":6692864,"target":1036800000,"required":269436416,"title":"三声道 CAF","detail":"未压缩 PCM","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.799,"pss":65.37},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.88}],"segmentSec":23.2,"audioRate":988.789,"budgetRate":988.77,"input":0.768,"losslessEst":false,"warmDisk":256.955,"budgetHours":10.355},{"key":"v23","duration":20.0,"samples":81,"n":2,"cpu":8.6,"pss":73.38,"peak":73.67,"rss":110.9,"fd":17,"fmt":"m4a","mode":"stereo","widths":[2],"secondary":"","ch":4,"start":{"ms":355,"peak":88.35,"samples":13},"files":1,"ticks":1160,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":751625,"productBytes":761856,"target":115200000,"required":272316416,"title":"四声道 M4A","detail":"1 只双声道麦克风","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":8.6,"pss":58.7},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.67}],"segmentSec":23.2,"audioRate":111.228,"budgetRate":109.863,"input":1.536,"losslessEst":false,"warmDisk":259.701,"budgetHours":93.173},{"key":"v9","duration":20.0,"samples":81,"n":2,"cpu":11.399,"pss":73.8,"peak":74.17,"rss":111.63,"fd":17,"fmt":"m4a","mode":"stereo","widths":[1,1,1],"secondary":"","ch":5,"start":{"ms":376,"peak":90.02,"samples":14},"files":1,"ticks":1162,"gapSpeaker":1,"gapMic":4,"spkRanges":[[1161,1162]],"micRanges":[[0,2],[1161,1162],[1161,1162]],"audioBytes":936609,"productBytes":946176,"target":144000000,"required":273122816,"title":"五声道 M4A","detail":"3 只单声道麦克风","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":11.399,"pss":59.29},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.51}],"segmentSec":23.24,"audioRate":138.365,"budgetRate":137.329,"input":2.304,"losslessEst":false,"warmDisk":260.47,"budgetHours":74.533},{"key":"v10","duration":20.0,"samples":81,"n":2,"cpu":12.549,"pss":74.56,"peak":74.67,"rss":112.48,"fd":17,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"","ch":8,"start":{"ms":795,"peak":90.73,"samples":28},"files":1,"ticks":1182,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":1521536,"productBytes":1531904,"target":230400000,"required":275542016,"title":"八声道 M4A","detail":"3 只双声道麦克风","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":12.499,"pss":60.05},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.51}],"segmentSec":23.64,"audioRate":220.972,"budgetRate":219.727,"input":4.608,"losslessEst":false,"warmDisk":262.777,"budgetHours":46.573},{"key":"v22","duration":20.0,"samples":81,"n":2,"cpu":9.15,"pss":75.66,"peak":75.75,"rss":113.58,"fd":17,"fmt":"m4a","mode":"mix","widths":[2,2,2],"secondary":"","ch":8,"start":{"ms":359,"peak":90.69,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":378625,"productBytes":389120,"target":57600000,"required":270703616,"title":"八路混为立体声 · M4A","detail":"3 只双声道麦克风 · 输出 2 声道","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":9.1,"pss":61.15},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.51}],"segmentSec":23.22,"audioRate":55.982,"budgetRate":54.932,"input":4.608,"losslessEst":false,"warmDisk":258.163,"budgetHours":186.374},{"key":"v11","duration":20.0,"samples":81,"n":2,"cpu":6.649,"pss":75.64,"peak":75.69,"rss":113.5,"fd":18,"fmt":"wav","mode":"stereo","widths":[2,2,2],"secondary":"","ch":8,"start":{"ms":319,"peak":86.91,"samples":12},"files":1,"ticks":1161,"gapSpeaker":1,"gapMic":2,"spkRanges":[[1160,1161]],"micRanges":[[1160,1161],[1160,1161]],"audioBytes":17833062,"productBytes":17842176,"target":2764800000,"required":270012416,"title":"八声道 WAV","detail":"3 只双声道麦克风 · 未压缩","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.599,"pss":61.13},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.51}],"segmentSec":23.22,"audioRate":2636.734,"budgetRate":2636.719,"input":4.608,"losslessEst":false,"warmDisk":257.504,"budgetHours":3.883},{"key":"v24","duration":20.0,"samples":81,"n":2,"cpu":9.051,"pss":78.51,"peak":78.58,"rss":115.0,"fd":20,"fmt":"opus","mode":"stereo","widths":[2,2,2],"secondary":"","ch":8,"start":{"ms":358,"peak":92.48,"samples":13},"files":4,"ticks":1161,"gapSpeaker":0,"gapMic":3,"spkRanges":[],"micRanges":[[0,1],[0,1],[0,1]],"audioBytes":1429964,"productBytes":1445888,"target":115200000,"required":271192064,"title":"八声道 Opus","detail":"超出本机布局能力 · 自动拆分","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":9.001,"pss":63.38},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":15.13}],"segmentSec":23.22,"audioRate":211.429,"budgetRate":109.863,"input":4.608,"losslessEst":false,"warmDisk":258.629,"budgetHours":93.183},{"key":"v20","duration":20.0,"samples":81,"n":4,"cpu":9.5,"pss":106.46,"peak":106.46,"rss":184.55,"fd":26,"fmt":"m4a","mode":"stereo","widths":[1],"secondary":"wav","ch":3,"start":{"ms":358,"peak":92.12,"samples":13},"files":2,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":7252654,"productBytes":7262208,"target":1123200000,"required":272248832,"title":"三声道 M4A + WAV","detail":"1 只单声道麦克风 · 双格式","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":5.75,"pss":57.64},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.41},{"app":"v","name":"编码进程 1","cpu":3.1,"pss":17.9},{"app":"v","name":"编码进程 2","cpu":0.6,"pss":16.51}],"segmentSec":23.22,"audioRate":1072.352,"budgetRate":1071.167,"input":0.768,"losslessEst":false,"warmDisk":259.637,"budgetHours":9.556},{"key":"v12","duration":20.0,"samples":81,"n":4,"cpu":17.85,"pss":107.97,"peak":108.48,"rss":186.89,"fd":28,"fmt":"m4a","mode":"stereo","widths":[1,1,1],"secondary":"mp3","ch":5,"start":{"ms":392,"peak":93.72,"samples":14},"files":4,"ticks":1161,"gapSpeaker":0,"gapMic":4,"spkRanges":[],"micRanges":[[0,2],[1160,1161],[1160,1161]],"audioBytes":2053840,"productBytes":2064384,"target":316800000,"required":274878464,"title":"五声道 M4A + MP3","detail":"3 只单声道麦克风 · 双格式","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.0,"pss":57.58},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.43},{"app":"v","name":"编码进程 1","cpu":5.65,"pss":18.05},{"app":"v","name":"编码进程 2","cpu":6.15,"pss":17.91}],"segmentSec":23.22,"audioRate":303.674,"budgetRate":302.124,"input":2.304,"losslessEst":false,"warmDisk":262.145,"budgetHours":33.873},{"key":"v14","duration":20.0,"samples":81,"n":4,"cpu":14.65,"pss":115.06,"peak":115.09,"rss":193.05,"fd":26,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"flac","ch":8,"start":{"ms":383,"peak":100.64,"samples":14},"files":2,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":4515978,"productBytes":4526080,"target":2995200000,"required":276856832,"title":"八声道 M4A + FLAC","detail":"3 只双声道麦克风 · 双格式","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.9,"pss":58.03},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.57},{"app":"v","name":"编码进程 1","cpu":6.7,"pss":18.51},{"app":"v","name":"编码进程 2","cpu":1.0,"pss":23.95}],"segmentSec":23.22,"audioRate":667.717,"budgetRate":2856.445,"input":4.608,"losslessEst":true,"warmDisk":264.031,"budgetHours":3.582},{"key":"v21","duration":20.0,"samples":81,"n":4,"cpu":21.351,"pss":109.7,"peak":109.71,"rss":188.21,"fd":29,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"mp3","ch":8,"start":{"ms":397,"peak":95.53,"samples":14},"files":5,"ticks":1160,"gapSpeaker":0,"gapMic":3,"spkRanges":[],"micRanges":[[0,1],[0,1],[0,1]],"audioBytes":2983120,"productBytes":2994176,"target":460800000,"required":278036480,"title":"八声道 M4A + MP3","detail":"MP3 自动拆分 · 双格式","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.65,"pss":58.0},{"app":"v","name":"MCP 助手","cpu":0.1,"pss":14.56},{"app":"v","name":"编码进程 1","cpu":5.9,"pss":18.49},{"app":"v","name":"编码进程 2","cpu":8.7,"pss":18.65}],"segmentSec":23.2,"audioRate":441.454,"budgetRate":439.453,"input":4.608,"losslessEst":false,"warmDisk":265.156,"budgetHours":23.281},{"key":"v13","duration":20.0,"samples":81,"n":4,"cpu":7.55,"pss":105.81,"peak":106.11,"rss":182.48,"fd":26,"fmt":"wav","mode":"stereo","widths":[2,2,2],"secondary":"aiff","ch":8,"start":{"ms":356,"peak":91.37,"samples":13},"files":2,"ticks":1161,"gapSpeaker":0,"gapMic":0,"spkRanges":[],"micRanges":[],"audioBytes":35666096,"productBytes":35680256,"target":5529600000,"required":271327232,"title":"八声道 WAV + AIFF","detail":"3 只双声道麦克风 · 双份 PCM","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":6.3,"pss":58.23},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.46},{"app":"v","name":"编码进程 1","cpu":0.65,"pss":16.56},{"app":"v","name":"编码进程 2","cpu":0.6,"pss":16.56}],"segmentSec":23.22,"audioRate":5273.464,"budgetRate":5273.438,"input":4.608,"losslessEst":false,"warmDisk":258.758,"budgetHours":1.941},{"key":"v26","duration":20.0,"samples":81,"n":2,"cpu":8.75,"pss":73.06,"peak":73.42,"rss":110.72,"fd":21,"fmt":"m4a","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":355,"peak":88.01,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1160,1161]],"audioBytes":565192,"productBytes":573440,"target":86400000,"required":271510016,"download":16.02,"title":"三声道 M4A + 2 路下载","detail":"同时下载历史录音 ZIP · 每路限读 1 MB/s","group":"v","app":"Voice Record","parts":[{"app":"v","name":"录音服务","cpu":8.65,"pss":58.56},{"app":"v","name":"MCP 助手","cpu":0.1,"pss":14.5}],"segmentSec":23.22,"audioRate":83.567,"budgetRate":82.397,"input":0.768,"losslessEst":false,"warmDisk":258.932,"budgetHours":124.24},{"key":"b0","duration":20.0,"samples":81,"n":4,"cpu":0.2,"pss":140.58,"peak":141.27,"rss":187.39,"fd":26,"mbps":0.0,"conn":0,"panels":0,"panelKiBs":0.0,"events":0,"title":"两个后台空闲","detail":"最小规则 · Mixed 已启动 · 录音待机","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":0.1,"pss":50.57},{"app":"v","name":"MCP 助手","cpu":0.05,"pss":14.52},{"app":"c","name":"管理服务","cpu":0.05,"pss":34.28},{"app":"c","name":"Mihomo","cpu":0.0,"pss":41.21}]},{"key":"b1","duration":20.0,"samples":81,"n":4,"cpu":8.799,"pss":145.85,"peak":145.92,"rss":194.12,"fd":38,"fmt":"m4a","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":378,"peak":83.78,"samples":14},"files":1,"ticks":1162,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1161,1162]],"audioBytes":565530,"productBytes":577536,"target":86400000,"required":271510016,"mbps":50.01,"conn":1,"panels":0,"panelKiBs":0.0,"events":0,"title":"50 Mbps + 三声道 M4A","detail":"最小规则 · 1 条连接 · 无面板","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":8.449,"pss":55.04},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.51},{"app":"c","name":"管理服务","cpu":0.05,"pss":34.28},{"app":"c","name":"Mihomo","cpu":0.3,"pss":42.05}],"segmentSec":23.24,"audioRate":83.545,"budgetRate":82.397,"input":0.768,"losslessEst":false,"warmDisk":258.932,"budgetHours":124.24},{"key":"b2","duration":20.0,"samples":81,"n":4,"cpu":10.199,"pss":146.14,"peak":146.82,"rss":195.87,"fd":81,"fmt":"m4a","mode":"stereo","widths":[1],"secondary":"","ch":3,"start":{"ms":440,"peak":84.73,"samples":16},"files":1,"ticks":1165,"gapSpeaker":0,"gapMic":1,"spkRanges":[],"micRanges":[[1164,1165]],"audioBytes":567319,"productBytes":577536,"target":86400000,"required":271510016,"mbps":99.93,"conn":8,"panels":1,"panelKiBs":3.351,"events":24,"title":"100 Mbps + 三声道 M4A","detail":"最小规则 · 8 条连接 · 1 个面板","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":8.849,"pss":54.64},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.5},{"app":"c","name":"管理服务","cpu":0.35,"pss":34.34},{"app":"c","name":"Mihomo","cpu":1.0,"pss":42.72}],"segmentSec":23.3,"audioRate":83.594,"budgetRate":82.397,"input":0.768,"losslessEst":false,"warmDisk":258.932,"budgetHours":124.24},{"key":"b3","duration":20.0,"samples":81,"n":4,"cpu":16.498,"pss":149.11,"peak":149.31,"rss":198.36,"fd":80,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"","ch":8,"start":{"ms":377,"peak":85.83,"samples":13},"files":1,"ticks":1161,"gapSpeaker":0,"gapMic":3,"spkRanges":[],"micRanges":[[1160,1161],[1160,1161],[1160,1161]],"audioBytes":1493311,"productBytes":1503232,"target":230400000,"required":275542016,"mbps":99.76,"conn":8,"panels":1,"panelKiBs":3.228,"events":23,"title":"100 Mbps + 八声道 M4A","detail":"最小规则 · 8 条连接 · 1 个面板","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":15.248,"pss":56.33},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.5},{"app":"c","name":"管理服务","cpu":0.3,"pss":34.34},{"app":"c","name":"Mihomo","cpu":0.95,"pss":43.97}],"segmentSec":23.22,"audioRate":220.796,"budgetRate":219.727,"input":4.608,"losslessEst":false,"warmDisk":262.777,"budgetHours":46.573},{"key":"b4","duration":20.0,"samples":81,"n":6,"cpu":29.601,"pss":183.33,"peak":183.41,"rss":273.46,"fd":93,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"mp3","ch":8,"start":{"ms":404,"peak":90.11,"samples":14},"files":5,"ticks":1160,"gapSpeaker":0,"gapMic":4,"spkRanges":[],"micRanges":[[1158,1160],[1159,1160],[1159,1160]],"audioBytes":2980827,"productBytes":2994176,"target":460800000,"required":278036480,"mbps":99.56,"conn":8,"panels":1,"panelKiBs":3.353,"events":24,"title":"100 Mbps + 八声道双格式","detail":"最小规则 · 8 条连接 · 面板 · M4A + MP3","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":8.35,"pss":52.93},{"app":"v","name":"MCP 助手","cpu":0.1,"pss":14.43},{"app":"c","name":"管理服务","cpu":0.3,"pss":34.26},{"app":"v","name":"编码进程 1","cpu":8.1,"pss":18.42},{"app":"v","name":"编码进程 2","cpu":11.7,"pss":18.71},{"app":"c","name":"Mihomo","cpu":1.05,"pss":44.58}],"segmentSec":23.2,"audioRate":441.115,"budgetRate":439.453,"input":4.608,"losslessEst":false,"warmDisk":265.156,"budgetHours":23.281},{"key":"b5","duration":19.99,"samples":81,"n":6,"cpu":27.261,"pss":206.1,"peak":207.39,"rss":296.05,"fd":94,"fmt":"m4a","mode":"stereo","widths":[2,2,2],"secondary":"mp3","ch":8,"start":{"ms":409,"peak":90.81,"samples":14},"files":5,"ticks":1160,"gapSpeaker":0,"gapMic":4,"spkRanges":[],"micRanges":[[1158,1160],[1159,1160],[1159,1160]],"audioBytes":2980827,"productBytes":2994176,"target":460800000,"required":278036480,"mbps":99.7,"conn":8,"panels":1,"panelKiBs":3.216,"events":23,"title":"千节点转发 + 八声道双格式","detail":"100 Mbps · 8 条连接 · 面板 · M4A + MP3","group":"b","app":"同时运行","parts":[{"app":"v","name":"录音服务","cpu":7.803,"pss":53.07},{"app":"v","name":"MCP 助手","cpu":0.0,"pss":14.5},{"app":"c","name":"管理服务","cpu":0.4,"pss":39.15},{"app":"v","name":"编码进程 1","cpu":7.403,"pss":18.45},{"app":"v","name":"编码进程 2","cpu":10.554,"pss":18.77},{"app":"c","name":"Mihomo","cpu":1.1,"pss":62.16}],"segmentSec":23.2,"audioRate":441.115,"budgetRate":439.453,"input":4.608,"losslessEst":false,"warmDisk":265.156,"budgetHours":23.281},{"key":"t0","duration":20.0,"samples":81,"n":1,"cpu":0.8,"pss":18.72,"peak":18.72,"rss":28.99,"fd":6,"rotate":0,"title":"Clash 就绪首页","detail":"0° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"c","name":"触屏","cpu":0.8,"pss":18.72}]},{"key":"t1","duration":20.0,"samples":81,"n":1,"cpu":0.9,"pss":17.25,"peak":17.25,"rss":27.39,"fd":6,"rotate":0,"title":"录音待机首页","detail":"0° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"v","name":"触屏","cpu":0.9,"pss":17.25}]},{"key":"t2","duration":20.0,"samples":81,"n":1,"cpu":1.1,"pss":17.23,"peak":17.23,"rss":27.38,"fd":6,"rotate":0,"title":"录音中显示四音源电平","detail":"0° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"v","name":"触屏","cpu":1.1,"pss":17.23}]},{"key":"t3","duration":20.0,"samples":81,"n":1,"cpu":0.75,"pss":18.65,"peak":18.65,"rss":28.88,"fd":6,"rotate":90,"title":"Clash 就绪首页","detail":"90° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"c","name":"触屏","cpu":0.75,"pss":18.65}]},{"key":"t4","duration":20.0,"samples":81,"n":1,"cpu":0.9,"pss":17.15,"peak":17.24,"rss":27.39,"fd":6,"rotate":90,"title":"录音待机首页","detail":"90° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"v","name":"触屏","cpu":0.9,"pss":17.15}]},{"key":"t5","duration":20.0,"samples":81,"n":1,"cpu":1.3,"pss":17.13,"peak":17.23,"rss":27.47,"fd":6,"rotate":90,"title":"录音中显示四音源电平","detail":"90° · 6 FPS · 仅模拟前台进程","group":"t","app":"触屏前台","parts":[{"app":"v","name":"触屏","cpu":1.3,"pss":17.13}]}],"aux":{"compile1_0":{"key":"compile1_0","sources":1,"nodes":0,"rules":1,"wallMs":86.76,"cpuMs":86.92,"peakRss":40.73,"size":116,"backup":324,"backupMs":0.007},"compile1_100":{"key":"compile1_100","sources":1,"nodes":100,"rules":500,"wallMs":96.9,"cpuMs":97.0,"peakRss":41.17,"size":22346,"backup":25152,"backupMs":0.068},"compile1_1000":{"key":"compile1_1000","sources":1,"nodes":1000,"rules":5000,"wallMs":172.84,"cpuMs":172.8,"peakRss":44.76,"size":230645,"backup":256851,"backupMs":0.662},"compile4_250":{"key":"compile4_250","sources":4,"nodes":1000,"rules":4997,"wallMs":173.73,"cpuMs":173.82,"peakRss":44.59,"size":226580,"backup":253005,"backupMs":0.627},"scan0":{"key":"scan0","n":0,"wallMs":0.831,"cpuMs":0.831,"peakRss":24.11},"scan100":{"key":"scan100","n":100,"wallMs":1.396,"cpuMs":1.396,"peakRss":24.09},"scan1000":{"key":"scan1000","n":1000,"wallMs":6.265,"cpuMs":6.258,"peakRss":24.28},"scan10000":{"key":"scan10000","n":10000,"wallMs":59.268,"cpuMs":59.269,"peakRss":29.87},"opus3zero":{"key":"opus3zero","rate":1.47,"size":51409,"samples":5760000,"target":41.2},"opus3tone":{"key":"opus3tone","rate":76.35,"size":2668781,"samples":5760000,"target":41.2},"opus3noise":{"key":"opus3noise","rate":35.65,"size":1245965,"samples":5760000,"target":41.2},"opus2zero":{"key":"opus2zero","rate":0.78,"size":27400,"samples":5760000,"target":27.47},"opus2tone":{"key":"opus2tone","rate":48.58,"size":1698040,"samples":5760000,"target":27.47},"opus2noise":{"key":"opus2noise","rate":24.06,"size":841025,"samples":5760000,"target":27.47},"idle60":{"key":"idle60","cpu":0.0633,"seconds":60.06,"manager":0.0505,"core":0.0128}},"cold":{"c0Cold":{"key":"c0Cold","ms":346,"peak":48.44,"samples":31},"c1Start":{"key":"c1Start","ms":117,"peak":74.81,"samples":10},"c10Cold":{"key":"c10Cold","ms":470,"peak":54.05,"samples":43},"c10Start":{"key":"c10Start","ms":165,"peak":92.43,"samples":14},"c12Cold":{"key":"c12Cold","ms":419,"peak":50.81,"samples":38},"c12Start":{"key":"c12Start","ms":158,"peak":92.54,"samples":14},"vCold":{"key":"vCold","ms":1525,"peak":91.07,"samples":56}}};
+const el = id => document.getElementById(id);
+const all = s => Array.from(document.querySelectorAll(s));
+const fmt = (n,k=1) => n.toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k});
+const cpu = n => n===0 ? '未检出' : fmt(n,2)+'%';
+const bytes = n => fmt(n,0)+' B';
+const mib = 2**20;
+const gib = 2**30;
+const byId = Object.fromEntries(db.rows.map(r=>[r.key,r]));
+const groupNames={top:'典型工况',c:'Clash',v:'Voice Record',b:'同时运行',t:'触屏',all:'全部'};
+const picks=['c0','c1','c7','c11','v0','v2','v10','v21','b0','b2','b5'];
+const only = g => g==='top' ? picks.map(k=>byId[k]).filter(Boolean) :
+    db.rows.filter(r=>g==='all'||r.group===g);
+const source = only('v').filter(r=>r.fmt&&r.key!=='v26');
+const cpuMax=Math.max(5,5*Math.ceil(Math.max(...db.rows.map(r=>r.cpu))/5));
+const memMax=50*Math.ceil(Math.max(...db.rows.map(r=>r.pss))/50);
+const visible = new Set();
+let group='top', seen=[];
+function table(heads,rows){
+  const cells=rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>');
+  return '<table><thead><tr>'+heads.map(v=>'<th scope="col">'+v+'</th>').join('')+
+      '</tr></thead><tbody>'+cells.join('')+'</tbody></table>';
+}
+function small(r){
+  const notes=[];
+  notes.push('<b>'+r.app+'</b> · '+r.n+' 个进程 · '+fmt(r.duration,2)+' 秒 · '+r.samples+' 次采样');
+  if(r.mbps!==undefined) notes.push('Mixed 实收 '+fmt(r.mbps,2)+' Mbps，'+r.conn+' 条转发连接，'+r.panels+' 个面板订阅。'+
+     (r.panels?'面板合计推送 '+fmt(r.panelKiBs,2)+' KiB/s，计 '+r.events+' 次消息。':''));
+  if(r.key==='c1'&&db.aux.idle60) notes.push('补测 60 秒，改用高精度进程 CPU 时钟，空闲平均约占单核 '+fmt(db.aux.idle60.cpu,3)+'%。');
+  if(r.key==='c14') notes.push('关闭连接后短时内存仍高于初始空闲值。此窗口不足以判断缓存长期变化。');
+  if(r.key==='c10'||r.key==='c11'||r.key==='b5') notes.push('1 个来源、1,000 个占位节点、5,000 条规则。');
+  if(r.key==='c12'||r.key==='c13') notes.push('4 个来源、1,000 个占位节点、4,997 条合并后规则。');
+  if(r.group==='t') notes.push('只测模拟前台，后台状态由测试程序提供。显示与触摸硬件、远程操作耗时均未计。');
+  if(r.fmt){
+    notes.push('麦克风上传净荷 '+fmt(r.input,3)+' Mbps。每段 '+r.files+' 份音频，应用预算 '+fmt(r.budgetRate)+' MiB/h，样本折算 '+fmt(r.audioRate)+' MiB/h。');
+    notes.push('本段 '+fmt(r.segmentSec,2)+' 秒，音频 '+bytes(r.audioBytes)+'，目录含索引分配量为 '+bytes(r.productBytes)+'。'+
+      (r.download?'两路 ZIP 客户端合计读取约 '+fmt(r.download,2)+' Mbps。':''));
+    notes.push('开录命令返回后至观察到首批帧约 '+r.start.ms+' ms，起录时录音进程组 PSS 采样峰值 '+fmt(r.start.peak)+' MiB。初始磁盘可用量需高于 '+fmt(r.warmDisk,2)+' MiB。');
+    notes.push('缺失帧按每帧 20 ms 统计。播放声 '+r.gapSpeaker+' 帧，'+
+      (r.widths.length?'麦克风按源合计 '+r.gapMic+' 帧。':'麦克风未接入，预留声道全程补静音。'));
+    if(r.gapSpeaker) notes.push('播放声缺失的半开区间为 '+r.spkRanges.map(a=>'['+a.join(', ')+')').join('、')+'，本段共 '+r.ticks+' 帧。');
+    if(r.widths.length && r.gapMic) notes.push('麦克风缺失区间为 '+r.micRanges.map(a=>'['+a.join(', ')+')').join('、')+'，各源分别记录。');
+  }
+  return '<div>'+table(['进程','平均 CPU','PSS 中位 / MiB'],
+      r.parts.map(p=>['<i class="swatch '+p.app+'"></i>'+p.name,cpu(p.cpu),fmt(p.pss,2)]))+
+      '</div><div>'+notes.map(s=>'<p>'+s+'</p>').join('')+'</div>';
+}
+function metric(label,val){
+  return '<span class="metric"><small>'+label+'</small>'+val+'</span>';
+}
+function row(r){
+  const sum=r.parts.reduce((s,p)=>s+p.pss,0);
+  const lanes=['c','v'].map(a=>{
+    const size=r.parts.filter(p=>p.app===a).reduce((s,p)=>s+p.pss,0);
+    return size>0 ? '<span class="part '+a+'" style="width:'+100*(size/sum)*r.pss/memMax+'%"></span>' : '';
+  }).join('');
+  const cpuText=r.key==='c1'&&db.aux.idle60?'未检出*':cpu(r.cpu);
+  const cpuBar=r.cpu?'<span class="fill" style="width:'+(100*r.cpu/cpuMax)+'%"></span>':'';
+  return '<div class="row '+r.group+'"><button class="summary" aria-expanded="'+visible.has(r.key)+'" aria-controls="d'+r.key+'" data-k="'+r.key+'">'+
+    '<span class="rowtitle"><i class="swatch"></i><b>'+r.title+'</b><small>'+r.detail+'</small></span>'+
+    '<span class="metric meter cpu"><small>平均 CPU</small><span class="track">'+cpuBar+'</span><span class="num">'+cpuText+'</span></span>'+
+    '<span class="metric meter pss"><small>PSS / MiB</small><span class="track">'+lanes+'</span><span class="num">'+fmt(r.pss,2)+'</span></span>'+
+    metric('PSS 峰值',fmt(r.peak,2))+metric('RSS 峰值',fmt(r.rss,2))+metric('FD 峰值',r.fd)+
+    '<span class="plus" aria-hidden="true">+</span></button>'+
+    '<div id="d'+r.key+'" class="detail" '+(visible.has(r.key)?'':'hidden')+'>'+small(r)+'</div></div>';
+}
+function render(){
+  seen=only(group);
+  const key=el('sort').value;
+  if(key!=='index') seen.sort((a,b)=>b[key]-a[key]);
+  el('matrix').innerHTML=seen.map(row).join('');
+  all('#groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
+  el('scale').textContent='条长上限为单核 '+cpuMax+'% 和 '+memMax+' MiB，所有工况共用刻度';
+  el('footnote').textContent='共 '+seen.length+' 项。点击行展开进程、流量和录音明细。PSS 按比例分摊共享页，RSS 求和可重复计入。内存峰值为约 20 秒内的最大采样值（MiB），FD 为文件描述符数。未检出表示采样时钟未捕捉到 CPU 增量。'+(seen.some(r=>r.key==='c1')?' * 另用高精度进程时钟补测 60 秒，Mixed 空闲 CPU 为单核 '+fmt(db.aux.idle60.cpu,3)+'%。':'');
+}
+el('groups').innerHTML=Object.entries(groupNames).map(([g,title])=>
+  '<button data-group="'+g+'">'+title+'<span class="count">'+only(g).length+'</span></button>').join('');
+all('#groups button').forEach(b=>b.onclick=()=>{group=b.dataset.group;render()});
+el('sort').onchange=render;
+el('matrix').onclick=e=>{
+  const b=e.target.closest('.summary');
+  if(!b) return;
+  const k=b.dataset.k;
+  if(visible.has(k)) visible.delete(k); else visible.add(k);
+  b.setAttribute('aria-expanded',visible.has(k));
+  el('d'+k).hidden=!visible.has(k);
+};
+render();
+const sampleAudio=db.rows.filter(r=>r.fmt);
+const spk=sampleAudio.filter(r=>r.gapSpeaker);
+const mic=sampleAudio.filter(r=>r.gapMic&&r.widths.length);
+el('checks').textContent='已核对 '+db.rows.length+' 个工况。其中 '+sampleAudio.length+' 次实际录制均已保存并逐文件解码。'+spk.length+
+  ' 次记录到播放声缺失，'+mic.length+' 次接入麦克风的录制有麦克风缺失帧。未接入麦克风的预留静音另计。这批样本的缺失均位于开头或末尾，每段每源的缺失区间为 1 至 2 帧。各段详情可在工况对比中展开。';
+el('lede').textContent='本机 x86_64 短测 · '+db.rows.length+' 个工况，点击行查看进程明细。Go 和 Go+ 实机待测。';
+el('choice').innerHTML=source.map(r=>'<option value="'+r.key+'">'+r.title+'</option>').join('');
+el('choice').value='v2';
+el('rates').innerHTML=table(['已测方案','文件 / 段','麦克风 / Mbps','样本折算 MiB/h','应用预算 MiB/h','空额度预算 / h'],
+  source.map(r=>['<button class="pick" data-choice="'+r.key+'">'+r.title+'</button>',r.files,fmt(r.input,3),fmt(r.audioRate),fmt(r.budgetRate)+(r.losslessEst?' *':''),fmt(r.budgetHours,2)]));
+function update(){
+  const r=byId[el('choice').value],free=el('free').valueAsNumber,used=el('used').valueAsNumber;
+  all('#rates button').forEach(b=>b.closest('tr').classList.toggle('highlight',b.dataset.choice===r.key));
+  if(!(Number.isFinite(free)&&Number.isFinite(used)&&free>=0&&used>=0)){
+    el('timeLeft').textContent='—';
+    el('formula').textContent='请填写两个非负的空间数值。';return;
+  }
+  const quota=(10-used)*gib,disk=free*gib-256*mib;
+  const reserve=r.required-256*mib;
+  const n=Math.max(0,Math.min(quota,disk)-reserve);
+  const timeText=h=>h<=0?'0 小时':h<1/60?'不足 1 分钟':h<1?fmt(h*60,1)+' 分钟':fmt(h,2)+' 小时';
+  el('timeLeft').textContent=timeText(n/r.target);
+  el('formula').innerHTML='<b>按应用预算估算</b>，按本次样本增长速度约可录 '+timeText(n/(r.audioRate*mib))+'。<br>'+
+    (n?((disk<quota?'受磁盘余量限制':'受录音额度限制')+'，扣除 '+fmt(reserve/mib,2)+' MiB 写入与封尾等预算后还可写 '+fmt(n/mib,1)+' MiB。'):
+      '当前存储余量不足以开录。')+
+    (r.audioRate>r.budgetRate*1.1?'<br><span class="limit">本次样本增长明显快于目标码率。建议按实录文件复核。</span>':'');
+}
+all('#rates button').forEach(b=>b.onclick=()=>{
+  el('choice').value=b.dataset.choice;
+  update();
+  el('choice').scrollIntoView({block:'center'});
+});
+for(const id of ['free','used','choice']) el(id).oninput=update;
+update();
+const nameForStart={'c0Cold':'Clash 管理 · 最小规则','c1Start':'启动内核 · 最小规则',
+ 'c10Cold':'Clash 管理 · 千节点单源','c10Start':'启动内核 · 千节点单源',
+ 'c12Cold':'Clash 管理 · 千节点四源','c12Start':'启动内核 · 千节点四源','vCold':'Voice Record · 助手与管理服务就绪'};
+el('starts').innerHTML=table(['观察阶段','耗时 / ms','PSS 峰值 / MiB','采样次数'],
+   Object.entries(db.cold).map(([k,r])=>[nameForStart[k],r.ms,fmt(r.peak,2),r.samples]));
+const aux=Object.values(db.aux);
+el('opus').innerHTML=table(['布局','程序预算','全静音','合成噪声','固定音调'],
+  [2,3].map(n=>[n+' 声道',fmt(db.aux['opus'+n+'zero'].target,2),
+   ...['zero','noise','tone'].map(kind=>fmt(db.aux['opus'+n+kind].rate,2))]));
+if(db.aux.idle60){
+  const idle=db.aux.idle60;
+  el('idle-note').textContent='最小规则 Mixed 端口空闲时，20 秒窗口内未捕捉到时钟节拍增长。另启动同配置，改用 Linux 进程 CPU 时钟测量约 60 秒，管理服务与内核合计占单核 '+fmt(idle.cpu,3)+'%，其中管理约 '+fmt(idle.manager,3)+'%，内核约 '+fmt(idle.core,3)+'%。';
+}
+el('compile').innerHTML=table(['来源 / 节点 / 规则','输入 / B','耗时 / ms','CPU / ms','子进程 RSS / MiB','备份 / B','备份 CPU / ms'],
+   aux.filter(r=>r.key.startsWith('compile')).map(r=>[[r.sources,r.nodes,r.rules].join(' / '),fmt(r.size,0),fmt(r.wallMs,2),fmt(r.cpuMs,2),fmt(r.peakRss,2),fmt(r.backup,0),fmt(r.backupMs,3)]));
+el('scan').innerHTML=table(['产物文件数','耗时 / ms','CPU / ms','每 10 秒一次折合单核','测试进程峰值 RSS / MiB'],
+  aux.filter(r=>r.key.startsWith('scan')).map(r=>[fmt(r.n,0),fmt(r.wallMs,3),fmt(r.cpuMs,3),fmt(r.cpuMs/100,3)+'%',fmt(r.peakRss,2)]));
+all('nav button').forEach(b=>b.onclick=()=>{
+  all('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  all('section').forEach(s=>s.hidden=s.id!==b.dataset.page);
+  el('export').hidden=b.dataset.page!=='chart';
+});
+el('print').onclick=()=>window.print();
+el('export').onclick=()=>{
+  const head=['应用','工况','说明','平均单核 CPU','中位 PSS MiB','峰值 PSS MiB','峰值 RSS MiB','FD 峰值','进程数','Mixed Mbps','麦克风净荷 Mbps','下载 Mbps','每段文件数','样本 MiB/h','预算 MiB/h','播放声缺失帧','麦克风缺失帧含预留','环境'];
+  const data=seen.map(r=>[r.app,r.title,r.detail,cpu(r.cpu),r.pss,r.peak,r.rss,r.fd,r.n,r.mbps,r.input,r.download,r.files,r.audioRate,r.budgetRate,r.gapSpeaker,r.gapMic,'x86_64 本机约 20 秒']);
+  const csv=[head,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='resource-'+group+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</body>
+</html>

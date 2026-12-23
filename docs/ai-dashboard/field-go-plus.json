@@ -1,0 +1,1185 @@
+{
+  "kind": "redactedSummary",
+  "manifest": "96be6302518f13fb110e4f82dfbb5822c144d855b3c1657d3c639483087336a6",
+  "release": false,
+  "field": [
+    {
+      "name": "trial-1",
+      "before": {
+        "scope": "functional",
+        "schema": 3,
+        "codec": "h264",
+        "input": {
+          "vinFrames": 459,
+          "encodedFrames": 450
+        },
+        "cases": 116,
+        "requests": 116,
+        "windows": 18,
+        "minFreeKiB": 185580,
+        "peakPssKiB": 61335,
+        "peakRssKiB": 75688,
+        "maxGap": 0.63,
+        "minProcesses": {
+          "disabled": 2,
+          "idle": 2,
+          "load1": 3,
+          "load2": 3,
+          "load4": 3,
+          "overlap4": 3
+        },
+        "batches": {
+          "load1": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "load2": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "load4": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "overlap4": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "duration": {
+          "disabled": [
+            0.085,
+            0.025,
+            0.066
+          ],
+          "idle": [
+            0.067,
+            0.117,
+            0.069
+          ],
+          "load1": [
+            0.897,
+            0.705,
+            0.635
+          ],
+          "load2": [
+            0.837,
+            0.931,
+            0.848
+          ],
+          "load4": [
+            1.48,
+            1.458,
+            1.653
+          ],
+          "overlap4": [
+            1.864,
+            2.118,
+            1.943
+          ]
+        },
+        "samples": {
+          "disabled": [
+            3,
+            2,
+            2
+          ],
+          "idle": [
+            2,
+            3,
+            2
+          ],
+          "load1": [
+            4,
+            3,
+            3
+          ],
+          "load2": [
+            4,
+            4,
+            3
+          ],
+          "load4": [
+            4,
+            5,
+            5
+          ],
+          "overlap4": [
+            5,
+            6,
+            5
+          ]
+        },
+        "completed": {
+          "disabled": [
+            0,
+            0,
+            0
+          ],
+          "idle": [
+            0,
+            0,
+            0
+          ],
+          "load1": [
+            1,
+            1,
+            1
+          ],
+          "load2": [
+            2,
+            2,
+            2
+          ],
+          "load4": [
+            4,
+            4,
+            4
+          ],
+          "overlap4": [
+            4,
+            4,
+            4
+          ]
+        },
+        "recovered": true
+      },
+      "oem": {
+        "expected": 73,
+        "matched": 72,
+        "missing": 0,
+        "modeChanges": 0,
+        "manifestEquivalent": true
+      },
+      "archive": "c248a6964e7125cc8d9dcc406b8b0a1614a3b9ed04d8cfb33dfe4d3f8d2d014d",
+      "after": {
+        "scope": "functional",
+        "schema": 3,
+        "codec": "h264",
+        "input": {
+          "vinFrames": 461,
+          "encodedFrames": 427
+        },
+        "cases": 116,
+        "requests": 116,
+        "windows": 18,
+        "minFreeKiB": 185616,
+        "peakPssKiB": 61618,
+        "peakRssKiB": 75968,
+        "maxGap": 0.669,
+        "minProcesses": {
+          "disabled": 2,
+          "idle": 2,
+          "load1": 3,
+          "load2": 3,
+          "load4": 3,
+          "overlap4": 3
+        },
+        "batches": {
+          "load1": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "load2": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "load4": [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "overlap4": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "duration": {
+          "disabled": [
+            0.078,
+            0.105,
+            0.122
+          ],
+          "idle": [
+            0.043,
+            0.112,
+            0.048
+          ],
+          "load1": [
+            0.885,
+            0.59,
+            0.622
+          ],
+          "load2": [
+            0.907,
+            0.843,
+            0.929
+          ],
+          "load4": [
+            1.415,
+            1.375,
+            1.641
+          ],
+          "overlap4": [
+            1.817,
+            1.995,
+            1.911
+          ]
+        },
+        "samples": {
+          "disabled": [
+            2,
+            3,
+            2
+          ],
+          "idle": [
+            2,
+            2,
+            2
+          ],
+          "load1": [
+            4,
+            3,
+            3
+          ],
+          "load2": [
+            4,
+            3,
+            4
+          ],
+          "load4": [
+            4,
+            5,
+            5
+          ],
+          "overlap4": [
+            5,
+            6,
+            5
+          ]
+        },
+        "completed": {
+          "disabled": [
+            0,
+            0,
+            0
+          ],
+          "idle": [
+            0,
+            0,
+            0
+          ],
+          "load1": [
+            1,
+            1,
+            1
+          ],
+          "load2": [
+            2,
+            2,
+            2
+          ],
+          "load4": [
+            4,
+            4,
+            4
+          ],
+          "overlap4": [
+            4,
+            4,
+            4
+          ]
+        },
+        "recovered": true
+      }
+    }
+  ],
+  "campaign": [],
+  "oem": {
+    "open-first": [
+      {
+        "rotation": 0,
+        "coreMs": 16225.78,
+        "tapMs": 96.672
+      },
+      {
+        "rotation": 90,
+        "coreMs": 383.94,
+        "tapMs": 73.361
+      },
+      {
+        "rotation": 180,
+        "coreMs": 395.588,
+        "tapMs": 106.337
+      },
+      {
+        "rotation": 270,
+        "coreMs": 450.768,
+        "tapMs": 125.031
+      }
+    ],
+    "open-second": [
+      {
+        "rotation": 0,
+        "coreMs": 9678.565,
+        "tapMs": 76.096
+      },
+      {
+        "rotation": 90,
+        "coreMs": 358.848,
+        "tapMs": 92.273
+      },
+      {
+        "rotation": 180,
+        "coreMs": 342.366,
+        "tapMs": 83.647
+      },
+      {
+        "rotation": 270,
+        "coreMs": 326.402,
+        "tapMs": 54.396
+      }
+    ],
+    "read-initial": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 0,
+        "verified": 2,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": false,
+        "panelOpen": false,
+        "webPublished": false,
+        "serviceMs": {
+          "imports": 15517.833,
+          "mounts": 15572.089,
+          "providers": 15815.668,
+          "inventory": 16207.816,
+          "webImport": 25630.285,
+          "gateway": 17764.03,
+          "panel": 15645.752,
+          "core": 15656.153,
+          "checks": 30512.964,
+          "settings": 15614.997,
+          "recovery": 15616.516
+        }
+      },
+      "system": {
+        "ip": "verified",
+        "ca": "verified",
+        "sqlite": "verified"
+      },
+      "auto": false,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 0,
+      "groups": 0,
+      "priceCount": 164,
+      "priceSource": "bundled",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "read-port": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 0,
+        "verified": 2,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": false,
+        "panelOpen": false,
+        "webPublished": true,
+        "serviceMs": {
+          "imports": 15517.833,
+          "mounts": 15572.089,
+          "providers": 15815.668,
+          "inventory": 16207.816,
+          "webImport": 25630.285,
+          "gateway": 17764.03,
+          "tls": 60505.21,
+          "panel": 15645.752,
+          "core": 15656.153,
+          "web": 68724.266,
+          "checks": 30512.964,
+          "settings": 15614.997,
+          "recovery": 15616.516
+        }
+      },
+      "system": {
+        "ip": "verified",
+        "ca": "verified",
+        "sqlite": "verified"
+      },
+      "auto": false,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 0,
+      "groups": 0,
+      "priceCount": 164,
+      "priceSource": "official",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "read-after-open": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 1,
+        "verified": 1,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": false,
+        "panelOpen": false,
+        "webPublished": false,
+        "serviceMs": {
+          "imports": 9055.842,
+          "mounts": 9070.599,
+          "providers": 9301.326,
+          "inventory": 9578.256,
+          "webImport": 14281.191,
+          "gateway": 12147.693,
+          "tls": 20206.889,
+          "panel": 9209.319,
+          "core": 9216.779,
+          "checks": 14605.645,
+          "settings": 9085.182,
+          "recovery": 9187.705
+        }
+      },
+      "system": {
+        "ca": "verified",
+        "ip": "verified",
+        "sqlite": "verified"
+      },
+      "auto": true,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 5,
+      "groups": 2,
+      "priceCount": 164,
+      "priceSource": "official",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "read-reopen": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 1,
+        "verified": 1,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": false,
+        "panelOpen": false,
+        "webPublished": true,
+        "serviceMs": {
+          "imports": 9055.842,
+          "mounts": 9070.599,
+          "providers": 9301.326,
+          "inventory": 9578.256,
+          "webImport": 14281.191,
+          "gateway": 12147.693,
+          "tls": 20206.889,
+          "panel": 9209.319,
+          "core": 9216.779,
+          "web": 25507.961,
+          "checks": 14605.645,
+          "settings": 9085.182,
+          "recovery": 9187.705
+        }
+      },
+      "system": {
+        "ca": "verified",
+        "ip": "verified",
+        "sqlite": "verified"
+      },
+      "auto": true,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 5,
+      "groups": 2,
+      "priceCount": 164,
+      "priceSource": "official",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "web-login": {
+      "anonymous": [
+        401,
+        false
+      ],
+      "signedIn": [
+        200,
+        true
+      ],
+      "shortcut": 200
+    },
+    "web-reopen": {
+      "anonymous": [
+        401,
+        false
+      ],
+      "signedIn": [
+        200,
+        true
+      ],
+      "shortcut": 200
+    },
+    "seed-current": {
+      "batch": true,
+      "history": true,
+      "accounts": 5,
+      "models": 6,
+      "groups": 2
+    },
+    "auth-check": {
+      "rejectReplay": true,
+      "survivors": [
+        "invoke",
+        "stats"
+      ],
+      "clean": true
+    },
+    "prices-field": {
+      "invalid": [
+        400,
+        400,
+        400
+      ],
+      "imported": {
+        "ok": true,
+        "match": true,
+        "count": 1,
+        "source": "offline",
+        "auto": false,
+        "paused": true
+      },
+      "rollback": {
+        "ok": true,
+        "match": true,
+        "count": 164,
+        "source": "official",
+        "auto": false,
+        "paused": true
+      }
+    },
+    "price-first": {
+      "automatic": {
+        "configured": true,
+        "attempt": true,
+        "valid": true
+      },
+      "price": {
+        "outcome": "ok",
+        "source": "official",
+        "models": 164,
+        "usable": true
+      }
+    },
+    "browser-field": [
+      {
+        "width": 1366,
+        "tabs": 5,
+        "settings": true,
+        "errors": 0
+      },
+      {
+        "width": 390,
+        "tabs": 5,
+        "settings": true,
+        "errors": 0
+      }
+    ],
+    "ports-1": {
+      "accepted": 3,
+      "journal": true,
+      "instances": 3,
+      "durationsMs": [
+        9902.67,
+        6905.89,
+        8314.68
+      ],
+      "failed": 0
+    },
+    "force-on": {
+      "elapsedMs": 225209.4,
+      "phase": "done",
+      "verified": 2,
+      "cached": 0,
+      "system": {
+        "ip": "verified",
+        "ca": "verified",
+        "sqlite": "verified"
+      }
+    },
+    "force-off": {
+      "elapsedMs": 63102.2,
+      "phase": "done",
+      "verified": 2,
+      "cached": 0,
+      "system": {
+        "ip": "verified",
+        "ca": "verified",
+        "sqlite": "verified"
+      }
+    },
+    "stop-first": {
+      "accepted": true
+    },
+    "stop-second": {
+      "accepted": true
+    },
+    "enableBoot-before": {
+      "auto": true
+    },
+    "read-boot": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 1,
+        "verified": 1,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": true,
+        "panelOpen": false,
+        "webPublished": true,
+        "serviceMs": {
+          "imports": 9825.298,
+          "mounts": 9857.925,
+          "providers": 10537.929,
+          "inventory": 11149.193,
+          "webImport": 15482.502,
+          "gateway": 12801.913,
+          "tls": 20775.045,
+          "panel": 10468.317,
+          "core": 10476.048,
+          "web": 23379.866,
+          "checks": 15488.114,
+          "settings": 9878.431,
+          "recovery": 10457.64
+        }
+      },
+      "system": {
+        "ca": "verified",
+        "ip": "verified",
+        "sqlite": "verified"
+      },
+      "auto": true,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 5,
+      "groups": 2,
+      "priceCount": 164,
+      "priceSource": "official",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "open-hot": [
+      {
+        "rotation": 0,
+        "coreMs": 1161.228,
+        "tapMs": 25.589
+      },
+      {
+        "rotation": 90,
+        "coreMs": 168.129,
+        "tapMs": 32.273
+      },
+      {
+        "rotation": 180,
+        "coreMs": 184.615,
+        "tapMs": 41.834
+      },
+      {
+        "rotation": 270,
+        "coreMs": 167.897,
+        "tapMs": 28.986
+      }
+    ],
+    "read-hot": {
+      "summary": {
+        "stage": "done",
+        "itemCount": 2,
+        "cached": 1,
+        "verified": 1,
+        "missing": 0,
+        "failed": 0,
+        "forced": false,
+        "waiting": false,
+        "panelOpen": false,
+        "webPublished": true,
+        "serviceMs": {
+          "imports": 9825.298,
+          "mounts": 9857.925,
+          "providers": 10537.929,
+          "inventory": 11149.193,
+          "webImport": 15482.502,
+          "gateway": 12801.913,
+          "tls": 20775.045,
+          "panel": 10468.317,
+          "core": 10476.048,
+          "web": 23379.866,
+          "checks": 15488.114,
+          "settings": 9878.431,
+          "recovery": 10457.64
+        }
+      },
+      "system": {
+        "ca": "verified",
+        "ip": "verified",
+        "sqlite": "verified"
+      },
+      "auto": true,
+      "background": true,
+      "external": false,
+      "bound": false,
+      "accounts": 5,
+      "groups": 2,
+      "priceCount": 164,
+      "priceSource": "official",
+      "clock": true,
+      "serviceRestarts": 0,
+      "active": 0
+    },
+    "disableBoot-after": {
+      "auto": false
+    },
+    "touchConfirmation": {
+      "basis": "user",
+      "scope": [
+        "settings",
+        "features",
+        "authenticator",
+        "back",
+        "edgeExit"
+      ],
+      "passed": true
+    },
+    "logout": {
+      "response": 200,
+      "subsequentAccount": 401
+    },
+    "temporaryRemoved": true,
+    "temporaryBytes": 4996256,
+    "changedBoot": true,
+    "afterBootWeb": {
+      "anonymous": [
+        401,
+        false
+      ],
+      "signedIn": [
+        200,
+        true
+      ],
+      "shortcut": 200
+    },
+    "retentionAudit": {
+      "first": {
+        "app": {
+          "cleanupStatus": "residue",
+          "remainingResources": {
+            "loadedSlices": 1,
+            "loadedUnits": 1,
+            "sliceCgroups": 1
+          },
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": false,
+          "stableProcesses": 0,
+          "status": "residue",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "policy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [
+            "addresses",
+            "kvmcomm.service",
+            "listeners-udp",
+            "listeners-udp6",
+            "nanokvm-go.service",
+            "routes"
+          ],
+          "status": "changed",
+          "unverified": []
+        }
+      },
+      "afterVerifiedSliceStop": {
+        "app": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "policy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [
+            "addresses",
+            "kvmcomm.service",
+            "listeners-udp",
+            "listeners-udp6",
+            "nanokvm-go.service",
+            "routes"
+          ],
+          "status": "changed",
+          "unverified": []
+        }
+      }
+    }
+  },
+  "followup": [
+    {
+      "name": "trial-6",
+      "scope": "temporaryOem",
+      "manifest": "1330f121a64c34be5b18a4f0ca2a66cccf9d3f55abb89569885f95c8fa104ecb",
+      "beforeCases": 116,
+      "beforeWindows": 18,
+      "beforeRecovered": true,
+      "admittedForRelease": false,
+      "startupFailed": true,
+      "serviceStopped": true,
+      "temporaryRemoved": true,
+      "audit": {
+        "dashboard": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "system": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      }
+    },
+    {
+      "name": "trial-7",
+      "scope": "temporaryOem",
+      "manifest": "a21f74b85c3309cae926aa1b5cfd42f18955f0ac16164a608f047d23459bcc26",
+      "beforeCases": 116,
+      "beforeWindows": 18,
+      "beforeRecovered": true,
+      "admittedForRelease": false,
+      "temporaryBytes": 4997297,
+      "temporaryRemoved": true,
+      "installed": {
+        "expected": 73,
+        "manifestEquivalent": true,
+        "matched": 72,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "reorderedManifest": 1,
+        "unsafe": 0
+      },
+      "archive": "f31950d67d9047d59adb7bb8f6980db24e0c93c6d300b4d1a28263fbc6e491c2",
+      "readbackTestPassed": false,
+      "screen": [
+        {
+          "rotation": 0,
+          "coreMs": 18316.147,
+          "tapMs": 55.736
+        },
+        {
+          "rotation": 90,
+          "coreMs": 448.443,
+          "tapMs": 78.75
+        },
+        {
+          "rotation": 180,
+          "coreMs": 391.941,
+          "tapMs": 84.723
+        },
+        {
+          "rotation": 270,
+          "coreMs": 402.701,
+          "tapMs": 95.225
+        }
+      ],
+      "summary": {
+        "summary": {
+          "stage": "done",
+          "itemCount": 2,
+          "cached": 0,
+          "verified": 2,
+          "missing": 0,
+          "failed": 0,
+          "forced": false,
+          "waiting": false,
+          "panelOpen": false,
+          "webPublished": true,
+          "serviceMs": {
+            "imports": 14674.127,
+            "mounts": 14706.595,
+            "storageReady": 17742.799,
+            "providers": 18017.749,
+            "inventory": 18362.684,
+            "webImport": 24143.197,
+            "gateway": 19986.603,
+            "tls": 37963.784,
+            "panel": 17904.421,
+            "core": 17907.651,
+            "web": 43715.458,
+            "checks": 26879.27,
+            "settings": 14744.037,
+            "recovery": 17865.783
+          }
+        },
+        "system": {
+          "ip": "verified",
+          "ca": "verified",
+          "sqlite": "verified"
+        },
+        "auto": false,
+        "background": true,
+        "external": false,
+        "bound": false,
+        "accounts": 5,
+        "groups": 2,
+        "priceCount": 164,
+        "priceSource": "bundled",
+        "clock": true,
+        "serviceRestarts": 0,
+        "active": 0
+      },
+      "history": {
+        "accounts": 5,
+        "models": 6,
+        "groups": 2,
+        "externalDisabled": true,
+        "oldGrantsRemoved": true,
+        "pricePausedUntilUserChoice": true,
+        "budgetRequiresApproval": true
+      },
+      "web": {
+        "anonymous": [
+          401,
+          false
+        ],
+        "signedIn": [
+          200,
+          true
+        ],
+        "shortcut": 200
+      },
+      "browser": [
+        {
+          "width": 1366,
+          "tabs": 5,
+          "settings": true,
+          "errors": 0
+        },
+        {
+          "width": 390,
+          "tabs": 5,
+          "settings": true,
+          "errors": 0
+        }
+      ],
+      "auth": {
+        "rejectReplay": true,
+        "survivors": [
+          "invoke",
+          "stats"
+        ],
+        "clean": true
+      },
+      "directRemoval": {
+        "dashboard": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "system": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      }
+    }
+  ]
+}

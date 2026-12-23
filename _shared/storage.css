@@ -1,0 +1,169 @@
+/* Isolated storage & startup-check panels mounted inside unified settings. */
+
+.ui-storage-panel,
+.ui-startup-panel,
+#storageBox {
+  color: var(--ui-ink, #17354b);
+  font: 14px/1.55 system-ui, "Noto Sans CJK SC", sans-serif;
+  min-width: 0;
+}
+
+.ui-storage-panel *,
+.ui-startup-panel *,
+#storageBox * {
+  box-sizing: border-box;
+}
+
+.ui-storage-card,
+.ui-startup-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  margin: 0;
+  background: var(--ui-paper, #f3f7fa);
+  border: 1px solid var(--ui-line, #d6e1e8);
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.ui-storage-head,
+.ui-startup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.ui-storage-head h3,
+.ui-startup-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ui-ink, #17354b);
+}
+
+.ui-storage-head [data-free] {
+  color: var(--ui-muted, #526b80);
+  font-size: 13px;
+}
+
+.ui-storage-alert {
+  color: #754608;
+  background: #fff1c9;
+  border-left: 4px solid #d29a29;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ui-storage-alert[hidden] {
+  display: none !important;
+}
+
+.ui-storage-panel.capacity-full .ui-storage-alert {
+  background: #ffedef;
+  color: #9e2338;
+  border-color: #c33248;
+}
+
+.ui-storage-panel .capacity-body {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: 1fr;
+}
+
+.ui-storage-panel .capacity-meter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid var(--ui-line, #d6e1e8);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ui-storage-panel .capacity-meter span {
+  font-weight: 400;
+  color: var(--ui-muted, #526b80);
+}
+
+.ui-storage-panel progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--ui-accent, #087d82);
+  margin: 2px 0 0;
+}
+
+.ui-storage-panel .capacity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ui-line, #e2ebf0);
+}
+
+.ui-storage-panel .capacity-actions [data-logs] {
+  font-size: 13px;
+  color: var(--ui-muted, #526b80);
+}
+
+.ui-storage-panel button,
+.ui-startup-panel button {
+  margin: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-storage-panel button.ui-clear-logs {
+  border: 1px solid #e3a7b0;
+  background: #fff0f2;
+  color: #a32d42;
+}
+
+.ui-startup-panel .startup-status {
+  margin: 0;
+  color: var(--ui-muted, #38546b);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ui-startup-panel .startup-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.ui-startup-panel .startup-item {
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--ui-line, #d6e1e8);
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ui-startup-panel button.ui-recheck-btn {
+  border: 1px solid var(--ui-accent, #087d82);
+  background: #ffffff;
+  color: var(--ui-accent, #087d82);
+}
+
+.ui-startup-panel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.voice_record",
+  "name": "Voice Record",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "tools",
+  "desc": "多声道后台录音、可选采样率、双格式保存与网页管理",
+  "post_script": "scripts/install.sh"
+}

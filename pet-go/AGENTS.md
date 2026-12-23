@@ -1,0 +1,1 @@
+../docs/pet-go/AGENTS.md

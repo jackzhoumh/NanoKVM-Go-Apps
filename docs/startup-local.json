@@ -1,0 +1,1704 @@
+{
+  "environment": "host-loopback",
+  "physicalTouch": false,
+  "systemd": false,
+  "device": false,
+  "baseline": {
+    "voice-record": [
+      {
+        "app": "voice-record",
+        "mode": "first",
+        "tapMs": 1.518,
+        "ms": {
+          "core": 3833.4,
+          "web": 3883.2
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 4252.58
+      }
+    ],
+    "monitor-go": [
+      {
+        "app": "monitor-go",
+        "mode": "first",
+        "tapMs": 1.15,
+        "ms": {
+          "core": 175.4,
+          "web": 466.5
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 624.42
+      }
+    ],
+    "pet-go": [
+      {
+        "app": "pet-go",
+        "mode": "first",
+        "tapMs": 0.739,
+        "ms": {
+          "core": 134.8,
+          "web": 404.5
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 499.45
+      }
+    ],
+    "clash-go": [
+      {
+        "app": "clash-go",
+        "mode": "first",
+        "tapMs": 10.43,
+        "ms": {
+          "core": 396.8,
+          "web": 400.3
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 525.62
+      }
+    ],
+    "dice-go": [
+      {
+        "app": "dice-go",
+        "mode": "first",
+        "tapMs": 0.74,
+        "ms": {
+          "core": 134.6,
+          "web": 461.9
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 552.97
+      }
+    ],
+    "ai-dashboard": [
+      {
+        "app": "ai-dashboard",
+        "mode": "first",
+        "tapMs": 0.669,
+        "ms": {
+          "core": 134.5,
+          "web": 478.2
+        },
+        "checks": {},
+        "baseline": true,
+        "cpuMs": 564.21
+      }
+    ]
+  },
+  "isolated": {
+    "voice-record": [
+      {
+        "app": "voice-record",
+        "mode": "first",
+        "tapMs": 0.95,
+        "peakPssKiB": 97873,
+        "samples": 31,
+        "ms": {
+          "core": 1676.6,
+          "web": 4429.9,
+          "checks": 6274.9
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "verified",
+            "transport": "verified",
+            "wav-48000": "verified",
+            "flac-48000": "verified",
+            "mp3-48000": "verified",
+            "opus-48000": "verified",
+            "aac-48000": "verified",
+            "alac-48000": "verified",
+            "aiff-48000": "verified",
+            "wv-48000": "verified",
+            "caf-48000": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "m4a-48000": "new",
+            "transport": "new",
+            "wav-48000": "new",
+            "flac-48000": "new",
+            "mp3-48000": "new",
+            "opus-48000": "new",
+            "aac-48000": "new",
+            "alac-48000": "new",
+            "aiff-48000": "new",
+            "wv-48000": "new",
+            "caf-48000": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 3460.0
+      },
+      {
+        "app": "voice-record",
+        "mode": "restart",
+        "tapMs": 0.954,
+        "peakPssKiB": 60203,
+        "samples": 9,
+        "ms": {
+          "core": 702.6,
+          "checks": 743.6,
+          "web": 1686.8
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "cached",
+            "transport": "cached",
+            "wav-48000": "cached",
+            "flac-48000": "cached",
+            "mp3-48000": "cached",
+            "opus-48000": "cached",
+            "aac-48000": "cached",
+            "alac-48000": "cached",
+            "aiff-48000": "cached",
+            "wv-48000": "cached",
+            "caf-48000": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1227.18
+      },
+      {
+        "app": "voice-record",
+        "mode": "restart",
+        "tapMs": 0.987,
+        "peakPssKiB": 62052,
+        "samples": 9,
+        "ms": {
+          "core": 700.7,
+          "checks": 826.3,
+          "web": 1728.6
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "cached",
+            "transport": "cached",
+            "wav-48000": "cached",
+            "flac-48000": "cached",
+            "mp3-48000": "cached",
+            "opus-48000": "cached",
+            "aac-48000": "cached",
+            "alac-48000": "cached",
+            "aiff-48000": "cached",
+            "wv-48000": "cached",
+            "caf-48000": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1226.56
+      },
+      {
+        "app": "voice-record",
+        "mode": "restart",
+        "tapMs": 0.958,
+        "peakPssKiB": 62726,
+        "samples": 9,
+        "ms": {
+          "core": 700.0,
+          "checks": 746.5,
+          "web": 1686.2
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "cached",
+            "transport": "cached",
+            "wav-48000": "cached",
+            "flac-48000": "cached",
+            "mp3-48000": "cached",
+            "opus-48000": "cached",
+            "aac-48000": "cached",
+            "alac-48000": "cached",
+            "aiff-48000": "cached",
+            "wv-48000": "cached",
+            "caf-48000": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1202.29
+      },
+      {
+        "app": "voice-record",
+        "mode": "restart",
+        "tapMs": 0.972,
+        "peakPssKiB": 62718,
+        "samples": 8,
+        "ms": {
+          "core": 701.0,
+          "checks": 745.4,
+          "web": 1657.3
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "cached",
+            "transport": "cached",
+            "wav-48000": "cached",
+            "flac-48000": "cached",
+            "mp3-48000": "cached",
+            "opus-48000": "cached",
+            "aac-48000": "cached",
+            "alac-48000": "cached",
+            "aiff-48000": "cached",
+            "wv-48000": "cached",
+            "caf-48000": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1231.14
+      },
+      {
+        "app": "voice-record",
+        "mode": "restart",
+        "tapMs": 0.97,
+        "peakPssKiB": 62688,
+        "samples": 9,
+        "ms": {
+          "core": 700.4,
+          "checks": 741.2,
+          "web": 1686.0
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "cached",
+            "transport": "cached",
+            "wav-48000": "cached",
+            "flac-48000": "cached",
+            "mp3-48000": "cached",
+            "opus-48000": "cached",
+            "aac-48000": "cached",
+            "alac-48000": "cached",
+            "aiff-48000": "cached",
+            "wv-48000": "cached",
+            "caf-48000": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1202.44
+      }
+    ],
+    "monitor-go": [
+      {
+        "app": "monitor-go",
+        "mode": "first",
+        "tapMs": 1.157,
+        "peakPssKiB": 59586,
+        "samples": 7,
+        "ms": {
+          "core": 174.9,
+          "web": 1032.9,
+          "checks": 1318.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "psutil": "verified",
+            "orjson": "verified",
+            "zstandard": "missing",
+            "prometheus_client": "verified",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "psutil": "new",
+            "orjson": "new",
+            "zstandard": "new",
+            "prometheus_client": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 817.18
+      },
+      {
+        "app": "monitor-go",
+        "mode": "restart",
+        "tapMs": 1.773,
+        "peakPssKiB": 43152,
+        "samples": 9,
+        "ms": {
+          "core": 182.4,
+          "web": 1658.6,
+          "checks": 1741.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "psutil": "cached",
+            "orjson": "cached",
+            "zstandard": "missing",
+            "prometheus_client": "cached",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "zstandard": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 536.52
+      },
+      {
+        "app": "monitor-go",
+        "mode": "restart",
+        "tapMs": 1.164,
+        "peakPssKiB": 38619,
+        "samples": 7,
+        "ms": {
+          "core": 177.4,
+          "web": 955.4,
+          "checks": 1281.9
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "psutil": "cached",
+            "orjson": "cached",
+            "zstandard": "missing",
+            "prometheus_client": "cached",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "zstandard": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 494.06
+      },
+      {
+        "app": "monitor-go",
+        "mode": "restart",
+        "tapMs": 1.8,
+        "peakPssKiB": 46469,
+        "samples": 6,
+        "ms": {
+          "core": 178.6,
+          "checks": 991.2,
+          "web": 1155.9
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "psutil": "cached",
+            "orjson": "cached",
+            "zstandard": "missing",
+            "prometheus_client": "cached",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "zstandard": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 482.83
+      },
+      {
+        "app": "monitor-go",
+        "mode": "restart",
+        "tapMs": 1.227,
+        "peakPssKiB": 34194,
+        "samples": 3,
+        "ms": {
+          "core": 175.2,
+          "checks": 500.4,
+          "web": 587.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "psutil": "cached",
+            "orjson": "cached",
+            "zstandard": "missing",
+            "prometheus_client": "cached",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "zstandard": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 451.35
+      },
+      {
+        "app": "monitor-go",
+        "mode": "restart",
+        "tapMs": 1.174,
+        "peakPssKiB": 43019,
+        "samples": 4,
+        "ms": {
+          "core": 177.0,
+          "web": 549.9,
+          "checks": 671.6
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "psutil": "cached",
+            "orjson": "cached",
+            "zstandard": "missing",
+            "prometheus_client": "cached",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "zstandard": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 454.98
+      }
+    ],
+    "pet-go": [
+      {
+        "app": "pet-go",
+        "mode": "first",
+        "tapMs": 0.731,
+        "peakPssKiB": 47462,
+        "samples": 9,
+        "ms": {
+          "core": 134.7,
+          "web": 1612.6,
+          "checks": 1817.7
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "care": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "care": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 712.54
+      },
+      {
+        "app": "pet-go",
+        "mode": "restart",
+        "tapMs": 1.137,
+        "peakPssKiB": 32905,
+        "samples": 5,
+        "ms": {
+          "core": 140.3,
+          "checks": 140.3,
+          "web": 961.6
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "care": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 369.75
+      },
+      {
+        "app": "pet-go",
+        "mode": "restart",
+        "tapMs": 1.161,
+        "peakPssKiB": 32955,
+        "samples": 5,
+        "ms": {
+          "core": 137.2,
+          "checks": 179.1,
+          "web": 961.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "care": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 372.48
+      },
+      {
+        "app": "pet-go",
+        "mode": "restart",
+        "tapMs": 0.753,
+        "peakPssKiB": 32943,
+        "samples": 5,
+        "ms": {
+          "core": 134.2,
+          "checks": 134.2,
+          "web": 919.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "care": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 336.25
+      },
+      {
+        "app": "pet-go",
+        "mode": "restart",
+        "tapMs": 0.731,
+        "peakPssKiB": 32959,
+        "samples": 5,
+        "ms": {
+          "core": 134.9,
+          "checks": 175.8,
+          "web": 926.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "care": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 347.61
+      },
+      {
+        "app": "pet-go",
+        "mode": "restart",
+        "tapMs": 0.753,
+        "peakPssKiB": 34332,
+        "samples": 5,
+        "ms": {
+          "core": 135.3,
+          "checks": 135.3,
+          "web": 874.7
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "care": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 336.36
+      }
+    ],
+    "clash-go": [
+      {
+        "app": "clash-go",
+        "mode": "first",
+        "tapMs": 11.588,
+        "peakPssKiB": 70405,
+        "samples": 5,
+        "ms": {
+          "core": 359.2,
+          "checks": 1009.9,
+          "web": 1054.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "verified",
+            "freetype": "verified",
+            "tornado": "verified",
+            "cryptography": "verified",
+            "jq": "verified",
+            "curl": "verified",
+            "uvloop": "missing",
+            "orjson": "verified",
+            "ijson": "verified",
+            "core": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "yaml": "new",
+            "freetype": "new",
+            "tornado": "new",
+            "cryptography": "new",
+            "jq": "new",
+            "curl": "new",
+            "uvloop": "new",
+            "orjson": "new",
+            "ijson": "new",
+            "core": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 784.48
+      },
+      {
+        "app": "clash-go",
+        "mode": "restart",
+        "tapMs": 10.443,
+        "peakPssKiB": 69758,
+        "samples": 4,
+        "ms": {
+          "core": 358.0,
+          "web": 684.6,
+          "checks": 684.6
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "cached",
+            "freetype": "cached",
+            "tornado": "cached",
+            "cryptography": "cached",
+            "jq": "cached",
+            "curl": "cached",
+            "uvloop": "missing",
+            "orjson": "cached",
+            "ijson": "cached",
+            "core": "cached"
+          },
+          "late": [],
+          "reasons": {
+            "uvloop": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 577.83
+      },
+      {
+        "app": "clash-go",
+        "mode": "restart",
+        "tapMs": 10.491,
+        "peakPssKiB": 66385,
+        "samples": 4,
+        "ms": {
+          "core": 357.8,
+          "web": 563.5,
+          "checks": 685.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "cached",
+            "freetype": "cached",
+            "tornado": "cached",
+            "cryptography": "cached",
+            "jq": "cached",
+            "curl": "cached",
+            "uvloop": "missing",
+            "orjson": "cached",
+            "ijson": "cached",
+            "core": "cached"
+          },
+          "late": [],
+          "reasons": {
+            "uvloop": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 602.4
+      },
+      {
+        "app": "clash-go",
+        "mode": "restart",
+        "tapMs": 10.5,
+        "peakPssKiB": 65022,
+        "samples": 4,
+        "ms": {
+          "core": 358.5,
+          "web": 441.2,
+          "checks": 766.3
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "cached",
+            "freetype": "cached",
+            "tornado": "cached",
+            "cryptography": "cached",
+            "jq": "cached",
+            "curl": "cached",
+            "uvloop": "missing",
+            "orjson": "cached",
+            "ijson": "cached",
+            "core": "cached"
+          },
+          "late": [],
+          "reasons": {
+            "uvloop": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 608.16
+      },
+      {
+        "app": "clash-go",
+        "mode": "restart",
+        "tapMs": 10.358,
+        "peakPssKiB": 64276,
+        "samples": 4,
+        "ms": {
+          "core": 358.1,
+          "web": 441.0,
+          "checks": 766.2
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "cached",
+            "freetype": "cached",
+            "tornado": "cached",
+            "cryptography": "cached",
+            "jq": "cached",
+            "curl": "cached",
+            "uvloop": "missing",
+            "orjson": "cached",
+            "ijson": "cached",
+            "core": "cached"
+          },
+          "late": [],
+          "reasons": {
+            "uvloop": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 625.92
+      },
+      {
+        "app": "clash-go",
+        "mode": "restart",
+        "tapMs": 10.367,
+        "peakPssKiB": 66065,
+        "samples": 5,
+        "ms": {
+          "core": 357.7,
+          "web": 562.5,
+          "checks": 968.3
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "cached",
+            "freetype": "cached",
+            "tornado": "cached",
+            "cryptography": "cached",
+            "jq": "cached",
+            "curl": "cached",
+            "uvloop": "missing",
+            "orjson": "cached",
+            "ijson": "cached",
+            "core": "cached"
+          },
+          "late": [],
+          "reasons": {
+            "uvloop": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 601.98
+      }
+    ],
+    "dice-go": [
+      {
+        "app": "dice-go",
+        "mode": "first",
+        "tapMs": 0.758,
+        "peakPssKiB": 53608,
+        "samples": 10,
+        "ms": {
+          "core": 134.2,
+          "web": 1664.8,
+          "checks": 2072.8
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "dice": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "dice": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 829.26
+      },
+      {
+        "app": "dice-go",
+        "mode": "restart",
+        "tapMs": 1.142,
+        "peakPssKiB": 32257,
+        "samples": 5,
+        "ms": {
+          "core": 138.2,
+          "checks": 138.2,
+          "web": 965.3
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "dice": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 344.8
+      },
+      {
+        "app": "dice-go",
+        "mode": "restart",
+        "tapMs": 0.765,
+        "peakPssKiB": 31751,
+        "samples": 4,
+        "ms": {
+          "core": 134.4,
+          "checks": 179.2,
+          "web": 836.2
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "dice": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 325.69
+      },
+      {
+        "app": "dice-go",
+        "mode": "restart",
+        "tapMs": 0.917,
+        "peakPssKiB": 33709,
+        "samples": 5,
+        "ms": {
+          "core": 135.3,
+          "checks": 135.3,
+          "web": 875.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "dice": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 322.46
+      },
+      {
+        "app": "dice-go",
+        "mode": "restart",
+        "tapMs": 1.137,
+        "peakPssKiB": 33734,
+        "samples": 5,
+        "ms": {
+          "core": 135.9,
+          "checks": 135.9,
+          "web": 875.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "dice": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 324.96
+      },
+      {
+        "app": "dice-go",
+        "mode": "restart",
+        "tapMs": 1.167,
+        "peakPssKiB": 32261,
+        "samples": 5,
+        "ms": {
+          "core": 137.1,
+          "checks": 177.7,
+          "web": 954.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "dice": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 351.53
+      }
+    ],
+    "ai-dashboard": [
+      {
+        "app": "ai-dashboard",
+        "mode": "first",
+        "tapMs": 0.704,
+        "peakPssKiB": 66419,
+        "samples": 9,
+        "ms": {
+          "core": 134.5,
+          "web": 1615.7,
+          "checks": 1862.0
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "relay": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "relay": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 750.66
+      },
+      {
+        "app": "ai-dashboard",
+        "mode": "restart",
+        "tapMs": 0.712,
+        "peakPssKiB": 50897,
+        "samples": 5,
+        "ms": {
+          "core": 133.3,
+          "checks": 133.3,
+          "web": 962.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "relay": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 370.91
+      },
+      {
+        "app": "ai-dashboard",
+        "mode": "restart",
+        "tapMs": 0.707,
+        "peakPssKiB": 51059,
+        "samples": 5,
+        "ms": {
+          "core": 133.6,
+          "checks": 133.6,
+          "web": 925.8
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "relay": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 391.8
+      },
+      {
+        "app": "ai-dashboard",
+        "mode": "restart",
+        "tapMs": 1.122,
+        "peakPssKiB": 46443,
+        "samples": 5,
+        "ms": {
+          "core": 137.7,
+          "checks": 137.7,
+          "web": 975.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "relay": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 377.82
+      },
+      {
+        "app": "ai-dashboard",
+        "mode": "restart",
+        "tapMs": 0.697,
+        "peakPssKiB": 34329,
+        "samples": 5,
+        "ms": {
+          "core": 134.2,
+          "checks": 134.2,
+          "web": 1008.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "relay": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 373.37
+      },
+      {
+        "app": "ai-dashboard",
+        "mode": "restart",
+        "tapMs": 1.129,
+        "peakPssKiB": 50577,
+        "samples": 5,
+        "ms": {
+          "core": 136.9,
+          "checks": 136.9,
+          "web": 964.9
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "cached",
+            "relay": "cached"
+          },
+          "late": [],
+          "reasons": {},
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 376.46
+      }
+    ]
+  },
+  "concurrent": {
+    "voice-record": [
+      {
+        "app": "voice-record",
+        "mode": "first",
+        "tapMs": 0.959,
+        "peakPssKiB": 91542,
+        "samples": 52,
+        "ms": {
+          "core": 1763.1,
+          "web": 8672.2,
+          "checks": 10513.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "verified",
+            "transport": "verified",
+            "wav-48000": "verified",
+            "flac-48000": "verified",
+            "mp3-48000": "verified",
+            "opus-48000": "verified",
+            "aac-48000": "verified",
+            "alac-48000": "verified",
+            "aiff-48000": "verified",
+            "wv-48000": "verified",
+            "caf-48000": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "m4a-48000": "new",
+            "transport": "new",
+            "wav-48000": "new",
+            "flac-48000": "new",
+            "mp3-48000": "new",
+            "opus-48000": "new",
+            "aac-48000": "new",
+            "alac-48000": "new",
+            "aiff-48000": "new",
+            "wv-48000": "new",
+            "caf-48000": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 3635.53
+      }
+    ],
+    "monitor-go": [
+      {
+        "app": "monitor-go",
+        "mode": "first",
+        "tapMs": 1.796,
+        "peakPssKiB": 51519,
+        "samples": 32,
+        "ms": {
+          "core": 180.2,
+          "web": 5562.6,
+          "checks": 6418.5
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "psutil": "verified",
+            "orjson": "verified",
+            "zstandard": "missing",
+            "prometheus_client": "verified",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "psutil": "new",
+            "orjson": "new",
+            "zstandard": "new",
+            "prometheus_client": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 969.19
+      }
+    ],
+    "pet-go": [
+      {
+        "app": "pet-go",
+        "mode": "first",
+        "tapMs": 0.733,
+        "peakPssKiB": 45332,
+        "samples": 30,
+        "ms": {
+          "core": 159.5,
+          "checks": 5986.0,
+          "web": 6154.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "care": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "care": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 868.96
+      }
+    ],
+    "clash-go": [
+      {
+        "app": "clash-go",
+        "mode": "first",
+        "tapMs": 10.711,
+        "peakPssKiB": 67543,
+        "samples": 24,
+        "ms": {
+          "core": 361.7,
+          "checks": 4216.2,
+          "web": 4789.7
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "verified",
+            "freetype": "verified",
+            "tornado": "verified",
+            "cryptography": "verified",
+            "jq": "verified",
+            "curl": "verified",
+            "uvloop": "missing",
+            "orjson": "verified",
+            "ijson": "verified",
+            "core": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "yaml": "new",
+            "freetype": "new",
+            "tornado": "new",
+            "cryptography": "new",
+            "jq": "new",
+            "curl": "new",
+            "uvloop": "new",
+            "orjson": "new",
+            "ijson": "new",
+            "core": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 875.99
+      }
+    ],
+    "dice-go": [
+      {
+        "app": "dice-go",
+        "mode": "first",
+        "tapMs": 1.169,
+        "peakPssKiB": 53278,
+        "samples": 36,
+        "ms": {
+          "core": 149.5,
+          "web": 6597.1,
+          "checks": 7209.2
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "dice": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "dice": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 922.97
+      }
+    ],
+    "ai-dashboard": [
+      {
+        "app": "ai-dashboard",
+        "mode": "first",
+        "tapMs": 0.71,
+        "peakPssKiB": 63647,
+        "samples": 31,
+        "ms": {
+          "core": 175.4,
+          "web": 4959.1,
+          "checks": 6184.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "relay": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "relay": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 958.84
+      }
+    ]
+  },
+  "forced": {
+    "voice-record": [
+      {
+        "app": "voice-record",
+        "forceMs": 4608.7,
+        "mode": "first",
+        "tapMs": 0.956,
+        "peakPssKiB": 100626,
+        "samples": 32,
+        "ms": {
+          "core": 1719.8,
+          "web": 4496.3,
+          "checks": 6430.1
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "m4a-48000": "verified",
+            "transport": "verified",
+            "wav-48000": "verified",
+            "flac-48000": "verified",
+            "mp3-48000": "verified",
+            "opus-48000": "verified",
+            "aac-48000": "verified",
+            "alac-48000": "verified",
+            "aiff-48000": "verified",
+            "wv-48000": "verified",
+            "caf-48000": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "m4a-48000": "new",
+            "transport": "new",
+            "wav-48000": "new",
+            "flac-48000": "new",
+            "mp3-48000": "new",
+            "opus-48000": "new",
+            "aac-48000": "new",
+            "alac-48000": "new",
+            "aiff-48000": "new",
+            "wv-48000": "new",
+            "caf-48000": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 5978.45
+      }
+    ],
+    "monitor-go": [
+      {
+        "app": "monitor-go",
+        "forceMs": 909.4,
+        "mode": "first",
+        "tapMs": 1.772,
+        "peakPssKiB": 51718,
+        "samples": 8,
+        "ms": {
+          "core": 181.8,
+          "web": 1333.1,
+          "checks": 1659.3
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "psutil": "verified",
+            "orjson": "verified",
+            "zstandard": "missing",
+            "prometheus_client": "verified",
+            "ssh": "verified",
+            "adb": "missing",
+            "fastfetch": "missing",
+            "hardware": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "psutil": "new",
+            "orjson": "new",
+            "zstandard": "new",
+            "prometheus_client": "new",
+            "ssh": "live",
+            "adb": "new",
+            "fastfetch": "new",
+            "hardware": "live"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1385.59
+      }
+    ],
+    "pet-go": [
+      {
+        "app": "pet-go",
+        "forceMs": 760.6,
+        "mode": "first",
+        "tapMs": 0.779,
+        "peakPssKiB": 49021,
+        "samples": 9,
+        "ms": {
+          "core": 136.0,
+          "web": 1665.1,
+          "checks": 1829.9
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "care": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "care": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1109.16
+      }
+    ],
+    "clash-go": [
+      {
+        "app": "clash-go",
+        "forceMs": 655.6,
+        "mode": "first",
+        "tapMs": 10.694,
+        "peakPssKiB": 64001,
+        "samples": 6,
+        "ms": {
+          "core": 362.1,
+          "web": 528.8,
+          "checks": 1138.2
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "yaml": "verified",
+            "freetype": "verified",
+            "tornado": "verified",
+            "cryptography": "verified",
+            "jq": "verified",
+            "curl": "verified",
+            "uvloop": "missing",
+            "orjson": "verified",
+            "ijson": "verified",
+            "core": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "yaml": "new",
+            "freetype": "new",
+            "tornado": "new",
+            "cryptography": "new",
+            "jq": "new",
+            "curl": "new",
+            "uvloop": "new",
+            "orjson": "new",
+            "ijson": "new",
+            "core": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1126.94
+      }
+    ],
+    "dice-go": [
+      {
+        "app": "dice-go",
+        "forceMs": 962.6,
+        "mode": "first",
+        "tapMs": 0.757,
+        "peakPssKiB": 50807,
+        "samples": 10,
+        "ms": {
+          "core": 133.5,
+          "web": 1654.9,
+          "checks": 2023.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "dice": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "dice": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1249.1
+      }
+    ],
+    "ai-dashboard": [
+      {
+        "app": "ai-dashboard",
+        "forceMs": 864.0,
+        "mode": "first",
+        "tapMs": 0.721,
+        "peakPssKiB": 66986,
+        "samples": 10,
+        "ms": {
+          "core": 133.6,
+          "web": 1658.9,
+          "checks": 1948.4
+        },
+        "checks": {
+          "phase": "done",
+          "items": {
+            "web": "verified",
+            "relay": "verified"
+          },
+          "late": [],
+          "reasons": {
+            "web": "new",
+            "relay": "new"
+          },
+          "cacheWriteFailed": false,
+          "forced": false
+        },
+        "baseline": false,
+        "cpuMs": 1229.13
+      }
+    ]
+  },
+  "previousFailure": {
+    "app": "voice-record",
+    "stage": "core",
+    "ms": 5431.5,
+    "boundary": "before selected output priority, service only"
+  }
+}

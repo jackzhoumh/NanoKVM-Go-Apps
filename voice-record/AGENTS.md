@@ -1,0 +1,1 @@
+../docs/voice-record/AGENTS.md

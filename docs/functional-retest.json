@@ -1,0 +1,2025 @@
+{
+  "schema": 1,
+  "device": "Go+",
+  "scope": "shortIsolated",
+  "release": false,
+  "reboot": false,
+  "physicalTouch": false,
+  "appsInstalled": false,
+  "inputs": {
+    "clash-go": {
+      "zip": "e277af9e51a8539b0024b590d59f7f291d539fd871ff11162414f0743745e33a",
+      "entries": 82,
+      "expanded": 1554527
+    },
+    "monitor-go": {
+      "zip": "9485ab6f20471e281720905bb66cdbebafdd7d75acef13b712b59d3d026a5c13",
+      "entries": 64,
+      "expanded": 3999619
+    },
+    "dice-go": {
+      "zip": "896c9513197717ced71ccb5df368d0227835e7f7bc54c28e36378b36a341d9de",
+      "entries": 123,
+      "expanded": 4336115
+    },
+    "voice-record": {
+      "zip": "8c968910309dc113d0d3f8cc1ce8dd1b63e94b903b1ea4130b52d6ddb4d62cce",
+      "entries": 57,
+      "expanded": 722755
+    },
+    "pet-go": {
+      "zip": "b8d8085040137e8613e1ff622d7ff43546d2274379b4c17c3d7fb223442bd855",
+      "entries": 63,
+      "expanded": 4227028
+    },
+    "ai-dashboard": {
+      "manifest": "12f1421470a1e8781ceebad25a05eeb892fb8b3124d2ddfcd485a8ff7e18100d",
+      "entries": 72
+    }
+  },
+  "preflight": {
+    "group": "off",
+    "input": [
+      2560,
+      1440,
+      89
+    ],
+    "intervals": 5,
+    "vin": 456,
+    "lost": 0,
+    "encoded": 0,
+    "minFreeKiB": 245260,
+    "sdkMatches": true,
+    "appsAbsent": true,
+    "workers": 0
+  },
+  "environment": {
+    "armv7": true,
+    "python": "3.13.5",
+    "memKiB": 349436,
+    "packageCount": 390,
+    "nssSystemd": false,
+    "fixedIdentity": false,
+    "packages": {
+      "adb": "1:34.0.5-12",
+      "python3-zstandard": "0.23.0-4",
+      "python3-psutil": "7.0.0-2",
+      "python3-prometheus-client": "0.21.1+ds1-1",
+      "openssh-client": "1:10.0p1-7+deb13u4",
+      "libnss-systemd": null,
+      "libnss-wrapper": null
+    }
+  },
+  "packages": {
+    "installed": 13,
+    "verified": 13,
+    "ok": true
+  },
+  "kernel": {
+    "children": false,
+    "rollup": true
+  },
+  "host": {
+    "clash-go": {
+      "first": {
+        "core": 339.2,
+        "web": 474.8,
+        "checks": 1084.7,
+        "business": 1084.8
+      },
+      "restarts": [
+        {
+          "core": 339.4,
+          "checks": 339.4,
+          "web": 392.6,
+          "business": 392.8
+        },
+        {
+          "core": 341.3,
+          "checks": 382.1,
+          "web": 435.0,
+          "business": 435.4
+        },
+        {
+          "core": 345.6,
+          "checks": 345.6,
+          "web": 398.8,
+          "business": 399.1
+        },
+        {
+          "core": 340.2,
+          "checks": 340.2,
+          "web": 433.2,
+          "business": 433.4
+        },
+        {
+          "core": 340.3,
+          "web": 392.9,
+          "checks": 392.9,
+          "business": 393.2
+        }
+      ],
+      "passed": 6
+    },
+    "monitor-go": {
+      "first": {
+        "core": 176.4,
+        "checks": 872.1,
+        "web": 1048.5,
+        "business": 1049.0
+      },
+      "restarts": [
+        {
+          "core": 218.8,
+          "web": 886.7,
+          "checks": 967.7,
+          "business": 967.9
+        },
+        {
+          "core": 176.9,
+          "checks": 827.6,
+          "web": 881.8,
+          "business": 882.2
+        },
+        {
+          "core": 180.3,
+          "checks": 874.0,
+          "web": 967.7,
+          "business": 968.0
+        },
+        {
+          "core": 180.4,
+          "checks": 791.6,
+          "web": 967.4,
+          "business": 967.9
+        },
+        {
+          "core": 221.3,
+          "web": 806.2,
+          "checks": 806.2,
+          "business": 806.5
+        }
+      ],
+      "passed": 6
+    },
+    "dice-go": {
+      "first": {
+        "core": 134.8,
+        "web": 1226.9,
+        "checks": 1267.7,
+        "business": 1268.2
+      },
+      "restarts": [
+        {
+          "core": 137.0,
+          "web": 849.0,
+          "checks": 849.0,
+          "business": 849.6
+        },
+        {
+          "core": 141.1,
+          "web": 770.6,
+          "checks": 770.6,
+          "business": 771.4
+        },
+        {
+          "core": 136.5,
+          "web": 775.0,
+          "checks": 775.0,
+          "business": 775.5
+        },
+        {
+          "core": 134.7,
+          "checks": 936.2,
+          "web": 993.4,
+          "business": 993.9
+        },
+        {
+          "core": 136.0,
+          "web": 831.0,
+          "checks": 831.0,
+          "business": 831.5
+        }
+      ],
+      "passed": 6
+    },
+    "voice-record": {
+      "first": {
+        "core": 2792.1,
+        "checks": 2792.1,
+        "web": 3049.3,
+        "business": 3049.7
+      },
+      "restarts": [
+        {
+          "core": 700.8,
+          "checks": 700.8,
+          "web": 1768.9,
+          "business": 1769.2
+        },
+        {
+          "core": 701.8,
+          "checks": 701.8,
+          "web": 1724.8,
+          "business": 1725.1
+        },
+        {
+          "core": 747.2,
+          "checks": 747.2,
+          "web": 1790.5,
+          "business": 1790.8
+        },
+        {
+          "core": 700.5,
+          "checks": 700.5,
+          "web": 1770.4,
+          "business": 1770.7
+        },
+        {
+          "core": 702.1,
+          "checks": 702.1,
+          "web": 1733.9,
+          "business": 1734.2
+        }
+      ],
+      "passed": 6
+    },
+    "pet-go": {
+      "first": {
+        "core": 147.3,
+        "web": 779.5,
+        "checks": 779.5,
+        "business": 780.0
+      },
+      "restarts": [
+        {
+          "core": 138.4,
+          "web": 730.7,
+          "checks": 730.7,
+          "business": 731.4
+        },
+        {
+          "core": 141.7,
+          "checks": 843.6,
+          "web": 898.7,
+          "business": 899.3
+        },
+        {
+          "core": 146.5,
+          "web": 737.4,
+          "checks": 737.4,
+          "business": 738.0
+        },
+        {
+          "core": 137.2,
+          "web": 765.7,
+          "checks": 765.7,
+          "business": 766.4
+        },
+        {
+          "core": 139.3,
+          "web": 817.0,
+          "checks": 817.0,
+          "business": 817.5
+        }
+      ],
+      "passed": 6
+    },
+    "ai-dashboard": {
+      "first": {
+        "core": 137.7,
+        "web": 1222.8,
+        "checks": 1469.3,
+        "business": 1469.6
+      },
+      "restarts": [
+        {
+          "core": 180.0,
+          "web": 921.4,
+          "checks": 921.4,
+          "business": 922.1
+        },
+        {
+          "core": 181.2,
+          "checks": 842.8,
+          "web": 902.7,
+          "business": 903.5
+        },
+        {
+          "core": 178.5,
+          "checks": 896.8,
+          "web": 957.1,
+          "business": 958.1
+        },
+        {
+          "core": 180.7,
+          "web": 965.9,
+          "checks": 965.9,
+          "business": 966.9
+        },
+        {
+          "core": 176.9,
+          "web": 959.8,
+          "checks": 959.8,
+          "business": 960.6
+        }
+      ],
+      "passed": 6
+    }
+  },
+  "firstAttempt": {
+    "clash-go": {
+      "changed": [],
+      "elapsed": 76.01,
+      "withinBudget": false,
+      "manifest": "c357f3030f0437e2a6667862ed0a8d6c3da01b59cae10eb83ba0030967036b76",
+      "resources": {
+        "minFreeKiB": 191776,
+        "samples": 351,
+        "maxGapMs": 216,
+        "vin": 6630,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 7169.2,
+            "web": 9104.8,
+            "checks": 41594.7
+          },
+          "tapMs": 124.103,
+          "samples": 168,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "failed",
+            "items": {
+              "uvloop": "deferred",
+              "orjson": "deferred",
+              "ijson": "deferred",
+              "yaml": "verified",
+              "freetype": "failed",
+              "tornado": "verified",
+              "cryptography": "verified",
+              "jq": "verified",
+              "curl": "verified",
+              "core": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "yaml": "new",
+              "freetype": "new",
+              "tornado": "new",
+              "cryptography": "new",
+              "jq": "new",
+              "curl": "new",
+              "core": "new"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 12303.11,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 7183.4,
+            "web": 8254.9,
+            "checks": 28574.9
+          },
+          "tapMs": 124.816,
+          "samples": 116,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "failed",
+            "items": {
+              "uvloop": "deferred",
+              "orjson": "deferred",
+              "ijson": "deferred",
+              "yaml": "cached",
+              "freetype": "failed",
+              "tornado": "cached",
+              "cryptography": "cached",
+              "jq": "cached",
+              "curl": "cached",
+              "core": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "freetype": "new"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 10076.44,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "monitor-go": {
+      "changed": [],
+      "elapsed": 31.04,
+      "withinBudget": false,
+      "manifest": "d81e0e8969e301dbd82b742c73d42ca26e48f1c7a15764583e37ff692b9c69fb",
+      "resources": {
+        "minFreeKiB": 203508,
+        "samples": 123,
+        "maxGapMs": 212,
+        "vin": 2319,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 4386.5,
+            "checks": 9022.4,
+            "web": 11116.2,
+            "business": 11122.4
+          },
+          "tapMs": 94.127,
+          "samples": 44,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "psutil": "deferred",
+              "orjson": "deferred",
+              "zstandard": "deferred",
+              "prometheus_client": "deferred",
+              "ssh": "deferred",
+              "adb": "deferred",
+              "fastfetch": "deferred",
+              "hardware": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live",
+              "hardware": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5571.97,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4298.3,
+            "checks": 8533.6,
+            "web": 10498.7,
+            "business": 10509.9
+          },
+          "tapMs": 29.545,
+          "samples": 43,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "psutil": "deferred",
+              "orjson": "deferred",
+              "zstandard": "deferred",
+              "prometheus_client": "deferred",
+              "ssh": "deferred",
+              "adb": "deferred",
+              "fastfetch": "deferred",
+              "hardware": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live",
+              "hardware": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5520.27,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "dice-go": {
+      "changed": [],
+      "elapsed": 58.1,
+      "withinBudget": false,
+      "manifest": "bf54bfa05dd9de222e90d398e63b40c4bc18d5ec55b303a50834abcbe29e3019",
+      "resources": {
+        "minFreeKiB": 199548,
+        "samples": 262,
+        "maxGapMs": 217,
+        "vin": 4942,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 3295.6,
+            "web": 7978.6,
+            "checks": 43594.9,
+            "business": 43609.7
+          },
+          "tapMs": 56.24,
+          "samples": 186,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "dice": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "dice": "new",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 11656.65,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 3706.0,
+            "checks": 4954.7,
+            "web": 7089.9,
+            "business": 7098.8
+          },
+          "tapMs": 70.711,
+          "samples": 28,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "dice": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 4726.08,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "voice-record": {
+      "changed": [],
+      "elapsed": 93.99,
+      "withinBudget": false,
+      "manifest": "61598caf9d392006d964e4a8263717888ce91ab4b74ed4dea4d0c4da19cf02f8",
+      "resources": {
+        "minFreeKiB": 178892,
+        "samples": 440,
+        "maxGapMs": 217,
+        "vin": 8302,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "web": 18366.3,
+            "core": 76704.3,
+            "checks": 76753.6,
+            "business": 76757.4
+          },
+          "tapMs": 35.642,
+          "samples": 322,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "wav-48000": "deferred",
+              "flac-48000": "deferred",
+              "mp3-48000": "deferred",
+              "opus-48000": "deferred",
+              "aac-48000": "deferred",
+              "alac-48000": "deferred",
+              "aiff-48000": "deferred",
+              "wv-48000": "deferred",
+              "caf-48000": "deferred",
+              "transport": "verified",
+              "m4a-48000": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "transport": "new",
+              "m4a-48000": "new"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [
+            "m4a-48000"
+          ],
+          "cpuMs": 20333.26,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 7578.9,
+            "checks": 7578.9,
+            "web": 11805.9,
+            "business": 11817.8
+          },
+          "tapMs": 45.111,
+          "samples": 47,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "wav-48000": "deferred",
+              "flac-48000": "deferred",
+              "mp3-48000": "deferred",
+              "opus-48000": "deferred",
+              "aac-48000": "deferred",
+              "alac-48000": "deferred",
+              "aiff-48000": "deferred",
+              "wv-48000": "deferred",
+              "caf-48000": "deferred",
+              "transport": "cached",
+              "m4a-48000": "cached"
+            },
+            "scope": "required",
+            "reasons": {},
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [
+            "m4a-48000"
+          ],
+          "cpuMs": 8096.37,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "pet-go": {
+      "changed": [],
+      "elapsed": 24.57,
+      "withinBudget": false,
+      "manifest": "8c850403c8b67c5a3dd0bc40f3bd66183c7b8f0c5d313563018feb36904f0210",
+      "resources": {
+        "minFreeKiB": 204168,
+        "samples": 98,
+        "maxGapMs": 220,
+        "vin": 1838,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 3682.5,
+            "checks": 5673.5,
+            "web": 8192.5,
+            "business": 8201.0
+          },
+          "tapMs": 54.489,
+          "samples": 33,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "care": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "care": "live",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5139.19,
+          "withinBudget": true
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4179.0,
+            "checks": 5265.5,
+            "web": 7671.6,
+            "business": 7679.4
+          },
+          "tapMs": 68.713,
+          "samples": 30,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "care": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "care": "live",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5047.23,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "ai-dashboard": {
+      "changed": [],
+      "elapsed": 66.14,
+      "withinBudget": false,
+      "manifest": "12f1421470a1e8781ceebad25a05eeb892fb8b3124d2ddfcd485a8ff7e18100d",
+      "resources": {
+        "minFreeKiB": 176496,
+        "samples": 304,
+        "maxGapMs": 220,
+        "vin": 5746,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 4231.0,
+            "web": 8491.9,
+            "checks": 39322.5,
+            "business": 39333.4
+          },
+          "tapMs": 52.546,
+          "samples": 173,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "new",
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 13697.45,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4508.8,
+            "checks": 6397.1,
+            "web": 7748.3,
+            "business": 7760.6
+          },
+          "tapMs": 40.54,
+          "samples": 32,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 6123.59,
+          "withinBudget": false
+        },
+        {
+          "mode": "boot",
+          "ms": {
+            "core": 3229.2,
+            "checks": 5655.0,
+            "web": 7723.9,
+            "business": 7736.6
+          },
+          "tapMs": null,
+          "samples": 33,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "waiting": true,
+          "combinedCpuMs": 6711.82,
+          "withinBudget": false
+        },
+        {
+          "mode": "hot",
+          "ms": {
+            "checks": 23.491,
+            "web": 67.587,
+            "core": 3092.409,
+            "business": 3100.72
+          },
+          "tapMs": 47.152,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "sameService": true,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    }
+  },
+  "encoderOff": {
+    "clash-go": {
+      "changed": [],
+      "elapsed": 58.53,
+      "withinBudget": false,
+      "manifest": "c357f3030f0437e2a6667862ed0a8d6c3da01b59cae10eb83ba0030967036b76",
+      "resources": {
+        "minFreeKiB": 190896,
+        "samples": 268,
+        "maxGapMs": 220,
+        "vin": 5063,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 7916.0,
+            "web": 9179.8,
+            "checks": 44049.4,
+            "business": 44055.0
+          },
+          "tapMs": 79.477,
+          "peakPssKiB": 49817,
+          "samples": 179,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "uvloop": "deferred",
+              "orjson": "deferred",
+              "ijson": "deferred",
+              "yaml": "verified",
+              "freetype": "verified",
+              "tornado": "verified",
+              "cryptography": "verified",
+              "jq": "verified",
+              "curl": "verified",
+              "core": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "yaml": "new",
+              "freetype": "new",
+              "tornado": "new",
+              "cryptography": "new",
+              "jq": "new",
+              "curl": "new",
+              "core": "new"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 12398.45,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 7849.0,
+            "checks": 7913.1,
+            "web": 8904.6,
+            "business": 8916.2
+          },
+          "tapMs": 93.357,
+          "peakPssKiB": 50648,
+          "samples": 33,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "uvloop": "deferred",
+              "orjson": "deferred",
+              "ijson": "deferred",
+              "yaml": "cached",
+              "freetype": "cached",
+              "tornado": "cached",
+              "cryptography": "cached",
+              "jq": "cached",
+              "curl": "cached",
+              "core": "cached"
+            },
+            "scope": "required",
+            "reasons": {},
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 6984.32,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "monitor-go": {
+      "changed": [],
+      "elapsed": 28.3,
+      "withinBudget": false,
+      "manifest": "d81e0e8969e301dbd82b742c73d42ca26e48f1c7a15764583e37ff692b9c69fb",
+      "resources": {
+        "minFreeKiB": 202192,
+        "samples": 111,
+        "maxGapMs": 212,
+        "vin": 2088,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 4501.2,
+            "checks": 8945.3,
+            "web": 11025.4,
+            "business": 11033.6
+          },
+          "tapMs": 36.35,
+          "peakPssKiB": 31854,
+          "samples": 47,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "psutil": "deferred",
+              "orjson": "deferred",
+              "zstandard": "deferred",
+              "prometheus_client": "deferred",
+              "ssh": "deferred",
+              "adb": "deferred",
+              "fastfetch": "deferred",
+              "hardware": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live",
+              "hardware": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5580.92,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4465.4,
+            "checks": 7580.9,
+            "web": 7929.9,
+            "business": 7942.2
+          },
+          "tapMs": 63.268,
+          "peakPssKiB": 32738,
+          "samples": 32,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "psutil": "deferred",
+              "orjson": "deferred",
+              "zstandard": "deferred",
+              "prometheus_client": "deferred",
+              "ssh": "deferred",
+              "adb": "deferred",
+              "fastfetch": "deferred",
+              "hardware": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live",
+              "hardware": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5021.5,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "dice-go": {
+      "changed": [],
+      "elapsed": 59.11,
+      "withinBudget": false,
+      "manifest": "bf54bfa05dd9de222e90d398e63b40c4bc18d5ec55b303a50834abcbe29e3019",
+      "resources": {
+        "minFreeKiB": 200564,
+        "samples": 265,
+        "maxGapMs": 230,
+        "vin": 5009,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 3596.9,
+            "web": 10342.7,
+            "checks": 42770.1,
+            "business": 42775.7
+          },
+          "tapMs": 57.979,
+          "peakPssKiB": 35708,
+          "samples": 180,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "dice": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "dice": "new",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 11238.36,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4038.9,
+            "checks": 7808.8,
+            "web": 8182.7,
+            "business": 8190.1
+          },
+          "tapMs": 58.026,
+          "peakPssKiB": 28740,
+          "samples": 34,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "dice": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 4637.0,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "voice-record": {
+      "changed": [],
+      "elapsed": 111.37,
+      "withinBudget": false,
+      "manifest": "61598caf9d392006d964e4a8263717888ce91ab4b74ed4dea4d0c4da19cf02f8",
+      "resources": {
+        "minFreeKiB": 178236,
+        "samples": 523,
+        "maxGapMs": 220,
+        "vin": 9875,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "web": 20750.6,
+            "core": 93818.6,
+            "checks": 93886.2,
+            "business": 93890.6
+          },
+          "tapMs": 27.821,
+          "peakPssKiB": 74085,
+          "samples": 386,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "wav-48000": "deferred",
+              "flac-48000": "deferred",
+              "mp3-48000": "deferred",
+              "opus-48000": "deferred",
+              "aac-48000": "deferred",
+              "alac-48000": "deferred",
+              "aiff-48000": "deferred",
+              "wv-48000": "deferred",
+              "caf-48000": "deferred",
+              "transport": "verified",
+              "m4a-48000": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "transport": "new",
+              "m4a-48000": "new"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [
+            "m4a-48000"
+          ],
+          "cpuMs": 21283.88,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 7678.8,
+            "checks": 7678.9,
+            "web": 12014.9,
+            "business": 12023.8
+          },
+          "tapMs": 37.58,
+          "peakPssKiB": 49542,
+          "samples": 48,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "wav-48000": "deferred",
+              "flac-48000": "deferred",
+              "mp3-48000": "deferred",
+              "opus-48000": "deferred",
+              "aac-48000": "deferred",
+              "alac-48000": "deferred",
+              "aiff-48000": "deferred",
+              "wv-48000": "deferred",
+              "caf-48000": "deferred",
+              "transport": "cached",
+              "m4a-48000": "cached"
+            },
+            "scope": "required",
+            "reasons": {},
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [
+            "m4a-48000"
+          ],
+          "cpuMs": 7985.0,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "pet-go": {
+      "changed": [],
+      "elapsed": 24.6,
+      "withinBudget": false,
+      "manifest": "8c850403c8b67c5a3dd0bc40f3bd66183c7b8f0c5d313563018feb36904f0210",
+      "resources": {
+        "minFreeKiB": 201648,
+        "samples": 97,
+        "maxGapMs": 215,
+        "vin": 1834,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 4055.2,
+            "checks": 5944.6,
+            "web": 8283.4,
+            "business": 8290.3
+          },
+          "tapMs": 65.118,
+          "peakPssKiB": 29618,
+          "samples": 32,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "care": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "care": "live",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 5073.6,
+          "withinBudget": true
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4583.1,
+            "checks": 5814.7,
+            "web": 7943.6,
+            "business": 7952.2
+          },
+          "tapMs": 43.77,
+          "peakPssKiB": 30343,
+          "samples": 32,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "web": "verified",
+              "care": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "care": "live",
+              "web": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 4969.42,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    },
+    "ai-dashboard": {
+      "changed": [],
+      "elapsed": 75.8,
+      "withinBudget": false,
+      "manifest": "12f1421470a1e8781ceebad25a05eeb892fb8b3124d2ddfcd485a8ff7e18100d",
+      "resources": {
+        "minFreeKiB": 180340,
+        "samples": 352,
+        "maxGapMs": 219,
+        "vin": 6639,
+        "lost": 0,
+        "encoded": 0
+      },
+      "trials": [
+        {
+          "mode": "first",
+          "ms": {
+            "core": 4521.2,
+            "web": 9126.8,
+            "checks": 46607.2,
+            "business": 46616.9
+          },
+          "tapMs": 32.534,
+          "peakPssKiB": 56913,
+          "samples": 197,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "verified"
+            },
+            "scope": "required",
+            "reasons": {
+              "web": "new",
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 14356.61,
+          "withinBudget": false
+        },
+        {
+          "mode": "restart",
+          "ms": {
+            "core": 4773.7,
+            "checks": 8626.1,
+            "web": 10574.1,
+            "business": 10587.4
+          },
+          "tapMs": 58.568,
+          "peakPssKiB": 37890,
+          "samples": 43,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "cpuMs": 6636.47,
+          "withinBudget": false
+        },
+        {
+          "mode": "boot",
+          "ms": {
+            "core": 3295.6,
+            "checks": 5670.9,
+            "web": 7445.9,
+            "business": 7461.8
+          },
+          "tapMs": null,
+          "peakPssKiB": 36237,
+          "samples": 31,
+          "connectionRetries": 0,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "waiting": true,
+          "combinedCpuMs": 6596.48,
+          "withinBudget": false
+        },
+        {
+          "mode": "hot",
+          "ms": {
+            "checks": 24.201,
+            "web": 89.103,
+            "core": 3086.885,
+            "business": 3093.676
+          },
+          "tapMs": 30.889,
+          "checks": {
+            "phase": "done",
+            "items": {
+              "relay": "verified",
+              "web": "cached"
+            },
+            "scope": "required",
+            "reasons": {
+              "relay": "live"
+            },
+            "cacheWriteFailed": false,
+            "forced": false
+          },
+          "selectedChecks": [],
+          "sameService": true,
+          "withinBudget": false
+        }
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        }
+      ]
+    }
+  },
+  "monitor": {
+    "identityProbe": {
+      "exit": 0,
+      "resolved": false,
+      "dynamicRange": true,
+      "executable": true,
+      "status": "unresolvedIdentity",
+      "versionRecognized": false,
+      "unloaded": true,
+      "systemIdentitiesUnchanged": true,
+      "appsAbsent": true
+    },
+    "off": {
+      "archive": "9485ab6f20471e281720905bb66cdbebafdd7d75acef13b712b59d3d026a5c13",
+      "manifest": "c5834e784b33e23d2013e19d3aed405ddc5c244e549192ed7e66f725874efb44",
+      "changed": [],
+      "isolation": {
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ],
+        "loopback": true,
+        "limitMiB": 56
+      },
+      "runs": [
+        {
+          "privateEntry": false,
+          "seconds": 4.26,
+          "result": {
+            "uidResolved": false,
+            "ssh": "unresolvedIdentity",
+            "openssh": false,
+            "importMs": 1588.8,
+            "lockMs": 2072.1,
+            "noWrite": true,
+            "released": true
+          },
+          "error": null
+        },
+        {
+          "privateEntry": false,
+          "seconds": 4.65,
+          "result": {
+            "uidResolved": false,
+            "ssh": "unresolvedIdentity",
+            "openssh": false,
+            "importMs": 1971.7,
+            "lockMs": 2072.5,
+            "noWrite": true,
+            "released": true
+          },
+          "error": null
+        },
+        {
+          "privateEntry": true,
+          "seconds": 4.659,
+          "result": {
+            "uidResolved": true,
+            "ssh": "verified",
+            "openssh": true,
+            "importMs": 1996.2,
+            "lockMs": 2073.3,
+            "noWrite": true,
+            "released": true
+          },
+          "error": null
+        },
+        {
+          "privateEntry": true,
+          "seconds": 4.241,
+          "result": {
+            "uidResolved": true,
+            "ssh": "verified",
+            "openssh": true,
+            "importMs": 1498.9,
+            "lockMs": 2076.9,
+            "noWrite": true,
+            "released": true
+          },
+          "error": null
+        }
+      ]
+    }
+  },
+  "dice": {
+    "off": {
+      "runs": [
+        {
+          "archive": "896c9513197717ced71ccb5df368d0227835e7f7bc54c28e36378b36a341d9de",
+          "runtime": "523cd215992272bcb68453d83b656f90117f422e9b563e175c2cab9f674dc2ef",
+          "payload": "2c69ca75b9150fefb3871c8eb8a7280bfe81d836840704cb905eedce3fcb6146",
+          "scope": "previewTiming",
+          "counterDelta": {
+            "vin": 3110,
+            "encoded": 0,
+            "lost": 0
+          },
+          "resourcesStable": true,
+          "passed": true,
+          "video": "off",
+          "changed": [],
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          },
+          "minFreeKiB": 220956,
+          "resourceSamples": 118,
+          "seconds": 25.029,
+          "outcomes": 1296,
+          "bins": 16,
+          "trials": [
+            {
+              "wallMs": 2686.393,
+              "cpuMs": 1804.604,
+              "result": "exact",
+              "inputAndImportUs": 1838586,
+              "distributionAndPointsUs": 27443
+            },
+            {
+              "wallMs": 2356.953,
+              "cpuMs": 1806.234,
+              "result": "exact",
+              "inputAndImportUs": 1399893,
+              "distributionAndPointsUs": 23334
+            },
+            {
+              "wallMs": 2323.689,
+              "cpuMs": 1756.529,
+              "result": "exact",
+              "inputAndImportUs": 1576252,
+              "distributionAndPointsUs": 47205
+            },
+            {
+              "wallMs": 2437.633,
+              "cpuMs": 1847.856,
+              "result": "exact",
+              "inputAndImportUs": 1601032,
+              "distributionAndPointsUs": 38728
+            },
+            {
+              "wallMs": 2612.031,
+              "cpuMs": 1790.256,
+              "result": "exact",
+              "inputAndImportUs": 1630488,
+              "distributionAndPointsUs": 25971
+            },
+            {
+              "wallMs": 2440.039,
+              "cpuMs": 1762.54,
+              "result": "exact",
+              "inputAndImportUs": 1663849,
+              "distributionAndPointsUs": 44670
+            },
+            {
+              "wallMs": 2499.731,
+              "cpuMs": 1793.511,
+              "result": "exact",
+              "inputAndImportUs": 1640929,
+              "distributionAndPointsUs": 34672
+            },
+            {
+              "wallMs": 2234.617,
+              "cpuMs": 1807.98,
+              "result": "exact",
+              "inputAndImportUs": 1528322,
+              "distributionAndPointsUs": 26186
+            },
+            {
+              "wallMs": 2457.629,
+              "cpuMs": 1796.842,
+              "result": "exact",
+              "inputAndImportUs": 1699293,
+              "distributionAndPointsUs": 40663
+            },
+            {
+              "wallMs": 2360.777,
+              "cpuMs": 1818.529,
+              "result": "exact",
+              "inputAndImportUs": 1602599,
+              "distributionAndPointsUs": 25137
+            }
+          ]
+        },
+        {
+          "archive": "896c9513197717ced71ccb5df368d0227835e7f7bc54c28e36378b36a341d9de",
+          "runtime": "523cd215992272bcb68453d83b656f90117f422e9b563e175c2cab9f674dc2ef",
+          "payload": "2c69ca75b9150fefb3871c8eb8a7280bfe81d836840704cb905eedce3fcb6146",
+          "scope": "previewTiming",
+          "counterDelta": {
+            "vin": 3134,
+            "encoded": 0,
+            "lost": 0
+          },
+          "resourcesStable": true,
+          "passed": true,
+          "video": "off",
+          "changed": [],
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          },
+          "minFreeKiB": 223456,
+          "resourceSamples": 121,
+          "seconds": 25.608,
+          "outcomes": 1296,
+          "bins": 16,
+          "trials": [
+            {
+              "wallMs": 2880.801,
+              "cpuMs": 1833.091,
+              "result": "exact",
+              "inputAndImportUs": 1969156,
+              "distributionAndPointsUs": 27312
+            },
+            {
+              "wallMs": 2523.675,
+              "cpuMs": 1837.955,
+              "result": "exact",
+              "inputAndImportUs": 1543448,
+              "distributionAndPointsUs": 23686
+            },
+            {
+              "wallMs": 2535.218,
+              "cpuMs": 1775.503,
+              "result": "exact",
+              "inputAndImportUs": 1583422,
+              "distributionAndPointsUs": 30794
+            },
+            {
+              "wallMs": 2308.51,
+              "cpuMs": 1824.788,
+              "result": "exact",
+              "inputAndImportUs": 1564513,
+              "distributionAndPointsUs": 26295
+            },
+            {
+              "wallMs": 2609.496,
+              "cpuMs": 1797.062,
+              "result": "exact",
+              "inputAndImportUs": 1731876,
+              "distributionAndPointsUs": 40856
+            },
+            {
+              "wallMs": 2293.32,
+              "cpuMs": 1804.005,
+              "result": "exact",
+              "inputAndImportUs": 1545222,
+              "distributionAndPointsUs": 25164
+            },
+            {
+              "wallMs": 2546.238,
+              "cpuMs": 1777.777,
+              "result": "exact",
+              "inputAndImportUs": 1762702,
+              "distributionAndPointsUs": 37875
+            },
+            {
+              "wallMs": 2373.803,
+              "cpuMs": 1808.612,
+              "result": "exact",
+              "inputAndImportUs": 1619191,
+              "distributionAndPointsUs": 24771
+            },
+            {
+              "wallMs": 2546.105,
+              "cpuMs": 1801.534,
+              "result": "exact",
+              "inputAndImportUs": 1639056,
+              "distributionAndPointsUs": 39353
+            },
+            {
+              "wallMs": 2339.2,
+              "cpuMs": 1796.506,
+              "result": "exact",
+              "inputAndImportUs": 1584803,
+              "distributionAndPointsUs": 24251
+            }
+          ]
+        }
+      ],
+      "results": {
+        "exact": 20
+      },
+      "summary": {
+        "wallMs": {
+          "min": 2234.617,
+          "median": 2448.834,
+          "max": 2880.801,
+          "samples": 20
+        },
+        "cpuMs": {
+          "min": 1756.529,
+          "median": 1802.77,
+          "max": 1847.856,
+          "samples": 20
+        },
+        "inputAndImportUs": {
+          "min": 1399893,
+          "median": 1610895.0,
+          "max": 1969156,
+          "samples": 20
+        },
+        "distributionAndPointsUs": {
+          "min": 23334,
+          "median": 27377.5,
+          "max": 47205,
+          "samples": 20
+        }
+      }
+    }
+  },
+  "encoderOn": {
+    "tested": false,
+    "reason": "oemLoginDialogTimedOut",
+    "sessionOpened": false
+  },
+  "finalClean": {
+    "audits": 2,
+    "passed": true,
+    "policy": {
+      "status": "passed",
+      "counterOnly": [
+        "iptables"
+      ],
+      "differences": [],
+      "unverified": []
+    },
+    "counts": {
+      "monitor-go": {
+        "webPortTimeout": 3
+      }
+    },
+    "oemServiceIdentitiesMatch": true,
+    "packageVersionsUnchanged": true,
+    "appsAbsent": true,
+    "activeWorkers": 0,
+    "videoRestored": true
+  },
+  "packageAfter": {
+    "installed": 13,
+    "verified": 13,
+    "ok": true
+  },
+  "end": {
+    "group": "off",
+    "input": [
+      2560,
+      1440,
+      89
+    ],
+    "intervals": 5,
+    "vin": 455,
+    "lost": 0,
+    "encoded": 0,
+    "minFreeKiB": 246780,
+    "sdkMatches": true,
+    "appsAbsent": true,
+    "workers": 0
+  },
+  "localSuites": {
+    "_shared": 145,
+    "_tools": 233,
+    "clash-go": 202,
+    "monitor-go": 55,
+    "dice-go": 53,
+    "voice-record": 126,
+    "pet-go": 43,
+    "ai-dashboard": 131
+  },
+  "localBrowserChecks": {
+    "verifiedZips": 5,
+    "dashboard": true
+  }
+}

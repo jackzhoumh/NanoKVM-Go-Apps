@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor · 浏览器采集</title><link rel="stylesheet" href="/style.css">
+<script defer src="/report.js"></script>
+</head><body>
+<section class="report">
+<h1>Monitor</h1><h3>浏览器采集</h3>
+<p>配对后将向本机所连接的 Monitor 上报浏览器、屏幕、网络和可用的硬件信息。锁屏或系统冻结网页可能中断上报。</p>
+<form><label>一次性配对码<input required pattern="[0-9]{8}" inputmode="numeric" autocomplete="off"></label>
+<button class="primary">同意并连接</button></form>
+<output role="status">未连接</output>
+<button hidden id="stop">停止上报</button>
+</section></body></html>

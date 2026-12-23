@@ -1,0 +1,111 @@
+"""Builds the reproducible, audited single-application Voice Record archive."""
+
+import hashlib
+import io
+import os
+import tempfile
+import zipfile
+from pathlib import Path
+
+if __package__:
+    from _tools import app_archive, privacy_rules, shared_archive
+else:
+    import app_archive
+    import privacy_rules
+    import shared_archive
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "voice-record"
+SCRIPT = "scripts/install.sh"
+FILES = (
+    "app.json",
+    "main.py",
+    "assets/OFL",
+    "assets/glyphs.json",
+    "assets/web/app.js",
+    "assets/web/index.html",
+    "assets/web/mic.js",
+    "assets/web/style.css",
+    "voice/__init__.py",
+    "voice/audio.py",
+    "voice/bootstrap.py",
+    "voice/engine.py",
+    "voice/firmware.py",
+    "voice/install.py",
+    "voice/library.py",
+    "voice/media.py",
+    "voice/packages.py",
+    "voice/probe.py",
+    "voice/routing.py",
+    "voice/sinks.py",
+    "voice/screen.py",
+    "voice/server.py",
+    "voice/setup.py",
+    "voice/web.py",
+    SCRIPT,
+) + shared_archive.FILES + shared_archive.SCHEDULE
+
+
+def build() -> tuple[str, bytes]:
+    """Returns the checked package name and bytes, rejecting untrusted input."""
+    manifest, issues = privacy_rules.manifest_issues(
+        (APP / "app.json").read_bytes(), APP.name
+    )
+    if (
+        issues
+        or manifest.get("post_script") != SCRIPT
+        or manifest.get("name") != "Voice Record"
+        or manifest.get("category") != "tools"
+        or manifest.get("version") != "1.0.0"
+        or "env" in manifest
+    ):
+        raise ValueError("录音清单与交付规范不符")
+    name = f"{APP.name}-{manifest['version']}.zip"
+    raw = io.BytesIO()
+    expanded = 0
+    with zipfile.ZipFile(raw, "w") as archive:
+        for leaf in sorted(FILES):
+            path = shared_archive.source(APP, leaf)
+            if path.resolve() != path or not path.is_file():
+                raise ValueError("运行文件缺失或存在链接")
+            data = path.read_bytes()
+            expanded += len(data)
+            if expanded > 64 << 20:
+                raise ValueError("展开大小超限")
+            info = zipfile.ZipInfo(f"{APP.name}/{leaf}")
+            info.create_system = 3
+            info.external_attr = (
+                0o100755 if leaf == SCRIPT else 0o100644
+            ) << 16
+            archive.writestr(info, data, zipfile.ZIP_DEFLATED, compresslevel=9)
+    raw.seek(0)
+    shared_archive.verify(raw, APP)
+    problems = app_archive.check(raw, name)
+    if problems or len(raw.getvalue()) > 64 << 20:
+        raise ValueError(sorted(problems) or "ZIP 超限")
+    return name, raw.getvalue()
+
+
+def main() -> None:
+    """Publishes only the verified local ZIP to the ignored dist directory."""
+    name, data = build()
+    out = ROOT / "dist"
+    out.mkdir(exist_ok=True)
+    if out.resolve() != out:
+        raise ValueError("发布目录不能为软链接")
+    with tempfile.NamedTemporaryFile(dir=out, delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.replace(temp, out / name)
+        finally:
+            temp.unlink(missing_ok=True)
+    shared_archive.report(out, APP, name)
+    print(f"dist/{name} · {len(FILES)} 项 · ZIP {len(data)} B")
+    print("SHA-256", hashlib.sha256(data).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

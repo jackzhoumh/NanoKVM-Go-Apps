@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>AI Dashboard · 设备与网页评审图</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #132f42;
+      --sea: #056862;
+      --paper: #f2f6f6;
+      --muted: #506879;
+      --rule: #d6e2e6;
+      --amber: #f2b65a;
+      --mono: "DejaVu Sans Mono", monospace;
+      font: 15px/1.6 "Noto Sans CJK SC", "Microsoft Yahei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0 }
+    h1, h2, h3 { line-height: 1.35 }
+    ul, ol { list-style: none; padding: 0 }
+    b, strong { font-weight: 700 }
+    small, .sub { font-size: 13px; color: var(--muted) }
+    a { color: inherit; text-underline-offset: .24em }
+    a:focus-visible { outline: 3px solid #986508; outline-offset: 3px }
+    .anchor { position: absolute; top: 0 }
+    header, main, footer { max-width: 1280px; margin: auto; padding: 0 32px }
+    header { padding-top: 32px }
+    h1 { font-size: clamp(21px, 3vw, 32px); letter-spacing: -.03em }
+    header p, footer { color: var(--muted); margin: 10px 0 }
+    footer { margin: 24px auto }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; margin: 22px 0 }
+    nav a { text-decoration: none; padding: 8px 15px; border-radius: 6px }
+    nav a:hover { background: #dfe9e9 }
+    body:not(:has(:target)) nav a:first-child,
+    #touch:target ~ header [href="#touch"],
+    #web:target ~ header [href="#web"],
+    #narrow:target ~ header [href="#narrow"],
+    #settings:target ~ header [href="#settings"] {
+      color: white; background: var(--sea);
+    }
+    #web:target ~ main .touch, #narrow:target ~ main .touch,
+    #settings:target ~ main .touch, .browser, .settings { display: none }
+    #web:target ~ main .overview, #narrow:target ~ main .overview,
+    #settings:target ~ main .settings { display: block }
+    #narrow:target ~ main .overview { max-width: 390px; border-radius: 0 }
+    .touch { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px }
+    .sample { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px;
+      background: #e4ebee; padding: 26px 20px; border-radius: 12px }
+    .panel { width: 270px; height: 240px; background: #102c40; color: white;
+      padding: 13px 14px 12px; display: flex; flex-direction: column;
+      justify-content: space-between; font-size: 14px; line-height: 1.35 }
+    .split { display: flex; justify-content: space-between; gap: 8px; align-items: center }
+    .panel .label { color: #abd0df; font-size: 13px }
+    .panel .split:first-child { border-bottom: 1px solid #365265; padding-bottom: 8px }
+    .panel .split:first-child strong { font-size: 16px }
+    .mint { color: #75e1ca }
+    .gold { color: #ffcc80 }
+    .amount { font: bold 29px/1 var(--mono); letter-spacing: -.07em }
+    .actions { display: flex; justify-content: center; gap: 9px }
+    .actions span { display: block; text-align: center; background: #284960;
+      min-width: 92px; padding: 10px 9px; border-radius: 5px }
+    .actions span:last-child { color: #102c40; background: #8be1ce; font-weight: bold }
+    .meter { position: relative; height: 10px; border-radius: 2px;
+      background: #e3ecee; margin: 12px 0 }
+    .panel .meter { margin: 3px 0; background: #426073 }
+    .meter i { display: block; height: 100%; width: 84%; border-radius: 2px;
+      background: var(--amber) }
+    .meter::after { position: absolute; content: ""; left: 80%; top: -4px;
+      width: 2px; height: 18px; background: var(--ink); box-shadow: 0 0 0 1px white }
+    .panel .meter::after { background: white; box-shadow: 0 0 0 1px var(--ink) }
+    .touch .caption { max-width: 898px; text-align: left; width: 100% }
+    .caption strong { font-size: 16px }
+    .caption p { margin-top: 6px; color: var(--muted) }
+    .browser { container-type: inline-size; margin: 0 auto;
+      border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 3px 15px #17354412 }
+    .mast { background: var(--ink); display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; padding: 16px 26px; color: white; gap: 14px }
+    .brand { font-size: 17px; font-weight: bold; display: flex; align-items: center; gap: 10px }
+    .mark { display: inline-flex; align-items: end; height: 22px; gap: 3px }
+    .mark i { width: 5px; background: #8be1ce; border-radius: 2px; height: 11px }
+    .mark i:nth-child(2) { height: 21px }
+    .mark i:nth-child(3) { height: 16px; background: var(--amber) }
+    .mast ul { display: flex; gap: 24px; font-size: 14px; color: #c2d7e5 }
+    .mast b { color: white; border-bottom: 3px solid #8be1ce; padding-bottom: 6px }
+    .body { padding: 28px; display: grid; gap: 22px }
+    .intro { display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px }
+    .intro h2 { font-size: 24px; margin-bottom: 5px }
+    .tag { color: var(--sea); background: #e4f6f0; padding: 3px 9px;
+      border-radius: 4px; font-size: 13px; white-space: nowrap }
+    .hint { background: #fff1d9; color: #825008 }
+    .layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px }
+    .box { border: 1px solid var(--rule); border-radius: 9px; padding: 18px 21px }
+    h3 { font-size: 17px }
+    .route { background: #eff7f5; border-left: 4px solid var(--sea);
+      padding: 18px 20px; border-radius: 0 8px 8px 0 }
+    .route ol { display: grid; grid-template-columns: 1fr 86px 1fr; align-items: center;
+      margin: 18px 0; gap: 10px }
+    .route li:not(.track) { padding: 11px 14px; border: 1px solid var(--rule);
+      border-radius: 6px; background: white }
+    .route li:last-child { outline: 2px solid var(--sea) }
+    .route .track { font: 13px var(--mono); color: var(--sea); text-align: center;
+      border-bottom: 2px dashed var(--sea); position: relative; padding-bottom: 7px }
+    .track::after { content: ""; width: 9px; height: 9px;
+      border: solid var(--sea); border-width: 2px 2px 0 0; position: absolute;
+      right: 0; bottom: -6px; transform: rotate(45deg) }
+    .digit { font: bold 29px/1.15 var(--mono); letter-spacing: -.05em }
+    .budget { display: flex; flex-direction: column; justify-content: space-between; gap: 14px }
+    .ledger .split { flex-wrap: wrap }
+    .rows { margin-top: 14px }
+    .rows li { display: grid; grid-template-columns: 1.35fr 1.2fr 1.05fr 1.3fr;
+      align-items: center; gap: 8px; border-bottom: 1px solid var(--rule); padding: 13px 8px;
+      font-size: 14px }
+    .rows .head { color: var(--muted); font-size: 13px; background: var(--paper); padding: 8px }
+    .rows li :last-child { justify-self: start }
+    .ledger p { margin-top: 12px }
+    .ok { color: var(--sea) }
+    .summary { display: flex; gap: 8px 34px; flex-wrap: wrap; font-size: 14px }
+    .summary span { color: var(--muted) }
+    .summary b { font: bold 16px var(--mono); color: var(--ink); margin-left: 7px }
+    .settings dl { margin-top: 8px }
+    .settings dl div { display: flex; justify-content: space-between;
+      gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule) }
+    .settings dd { text-align: right; font-weight: bold }
+    .settings .aside { background: #fff5e5; padding: 22px; border-radius: 8px;
+      border-top: 4px solid var(--amber) }
+    .aside p { margin-top: 14px }
+    .aside h3 { color: #845208 }
+    .settings .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px }
+    .buttons span { background: white; border: 1px solid var(--rule); padding: 7px 11px;
+      border-radius: 5px; font-size: 14px }
+    .buttons b { background: var(--sea); color: white; padding: 7px 11px; border-radius: 5px }
+    @container (max-width: 830px) {
+      .layout { grid-template-columns: 1fr; gap: 16px }
+      .mast ul { order: 3; width: 100%; gap: 21px }
+      .mast { padding: 14px 16px; gap: 12px 4px }
+      .body { padding: 16px; gap: 16px }
+      .rows li { grid-template-columns: 1fr 1fr; padding: 13px 0; gap: 4px 8px }
+      .rows li :nth-child(2), .rows li :last-child { justify-self: end; text-align: right }
+      .rows .head { display: none }
+      .rows { border-top: 1px solid var(--rule) }
+      .intro h2 { font-size: 21px }
+      .box, .route { padding: 14px }
+    }
+    @container (max-width: 505px) {
+      .mast ul { justify-content: space-between; gap: 7px; font-size: 13px }
+      .brand { font-size: 15px }
+      .mast > span { font-size: 12px }
+      .route ol { grid-template-columns: 1fr; gap: 6px }
+      .route .track { border-bottom: 0; padding: 3px 0 3px 27px; text-align: left }
+      .track::after { left: 8px; top: 2px; transform: rotate(135deg) }
+      .route li:not(.track) { display: flex; flex-wrap: wrap; gap: 0 10px;
+        align-items: center; justify-content: space-between }
+      .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+      .summary b { display: block; margin: 4px 0 0 }
+      .rows li { font-size: 13px }
+      .split { flex-wrap: wrap }
+    }
+    @media (max-width: 680px) {
+      header, footer { padding-inline: 16px }
+      main { padding-inline: 0 }
+      .browser { border-radius: 0 }
+      .sample { padding-inline: 8px; gap: 14px }
+      .caption { padding: 0 16px }
+      nav a { padding: 8px }
+    }
+  </style>
+</head>
+<body>
+  <span id="touch" class="anchor"></span>
+  <span id="web" class="anchor"></span>
+  <span id="narrow" class="anchor"></span>
+  <span id="settings" class="anchor"></span>
+  <header>
+    <h1>AI Dashboard · 界面评审</h1>
+    <p>选择视图核对同一组数据。下方均为静态示意，图内控件不会发起请求或修改设备。</p>
+    <nav aria-label="评审视图">
+      <a href="#touch">触屏三页</a>
+      <a href="#web">网页总览</a>
+      <a href="#narrow">窄屏总览</a>
+      <a href="#settings">修改配置</a>
+    </nav>
+  </header>
+  <main>
+    <section class="touch" aria-label="触屏示意">
+      <div class="sample">
+        <div class="panel">
+          <div class="split"><strong>设备总览</strong><span class="label">示意 · 1 / 3</span></div>
+          <div class="split"><span>推理组 · 自动</span><b class="mint">乙 正在使用</b></div>
+          <div class="split"><span class="label">本机月预算 · 已用</span><b class="amount gold">84%</b></div>
+          <div class="meter"><i></i></div>
+          <div class="split"><span>8.40 / 10.00 USD</span><span class="gold">已提醒</span></div>
+          <div class="actions"><span>查看账号</span><span>路由详情</span></div>
+        </div>
+        <div class="panel">
+          <div class="split"><strong>订阅详情</strong><span class="label">示意 · 2 / 3</span></div>
+          <div class="split"><b>Claude</b><span class="label">个人订阅</span></div>
+          <div class="split"><span>剩余额度</span><b class="gold">未取得</b></div>
+          <p class="label">本机缺少获准的读取途径。<br>开发者项目用量单独显示。</p>
+          <div class="actions"><span>返回</span><span>查看原因</span></div>
+        </div>
+        <div class="panel">
+          <div class="split"><strong>推理组</strong><span class="label">示意 · 3 / 3</span></div>
+          <div class="split"><span>自动 · 同模型</span><span class="mint">已生效</span></div>
+          <div class="split"><b>1　甲 · 首选</b><span class="gold">限流冷却中</span></div>
+          <div class="split"><b>2　乙 · 备用</b><span class="mint">正在使用</span></div>
+          <p class="label">新请求走乙，在途请求保持原归属。</p>
+          <div class="actions"><span>切换记录</span><span>修改模式</span></div>
+        </div>
+      </div>
+      <div class="caption">
+        <strong>三页分别回答预算、额度和路由问题</strong>
+        <p>示例中 80% 是本机提醒线。推理组使用乙的原因是甲被限流，与本机提醒和 Claude 订阅读数无关。</p>
+      </div>
+    </section>
+    <section class="browser overview" aria-label="总览静态示意">
+      <div class="mast">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          AI Dashboard
+        </div>
+        <ul><li><b>总览</b></li><li>账号</li><li>用量</li><li>路由</li><li>API</li><li>设置</li></ul>
+        <span class="mint">示意图 · 合成数据</span>
+      </div>
+      <div class="body">
+        <div class="intro">
+          <div><h2>设备总览</h2><p class="sub">4 个 API 项目 · 订阅单独显示 · 最近刷新于 2 分钟前</p></div>
+          <span class="tag">后台运行中</span>
+        </div>
+        <div class="layout">
+          <div class="route">
+            <div class="split"><h3>推理组</h3><small>自动切换 · 同模型</small></div>
+            <ol>
+              <li><strong>甲 · 首选</strong><div class="sub">限流冷却中</div></li>
+              <li class="track">新请求</li>
+              <li><strong>乙 · 备用</strong><div class="ok">正在使用</div></li>
+            </ol>
+            <p class="sub">两项均为授权的 OpenAI API 项目。在途请求保持原归属。</p>
+          </div>
+          <div class="box budget">
+            <div class="split"><h3>本机月预算</h3><span class="tag hint">已提醒</span></div>
+            <div>
+              <div class="split"><b class="digit">84%</b><span>8.40 / 10.00 USD</span></div>
+              <div class="meter"><i></i></div>
+              <div class="split sub"><span>按本机用量估算</span><span>提醒线 80%</span></div>
+            </div>
+            <p class="sub">提醒不触发切换。官方账单需单独核对。</p>
+          </div>
+        </div>
+        <div class="ledger">
+          <div class="split"><h3>各来源最近读数</h3><small>按授权范围显示，不跨来源相加</small></div>
+          <ul class="rows">
+            <li class="head"><span>平台</span><span>数据范围</span><span>最近读数</span><span>状态</span></li>
+            <li><b>ChatGPT / Codex</b><span>订阅窗口</span><span>未取得</span><span>授权条件待核</span></li>
+            <li><b>OpenAI</b><span>API 项目甲、乙</span><span>68 次</span><span class="ok">本机今日请求</span></li>
+            <li><b>Claude</b><span>个人订阅</span><span>未取得</span><span>无可用读取途径</span></li>
+            <li><b>Antigravity</b><span>官方客户端额度</span><span>未取得</span><span>运行环境待核</span></li>
+            <li><b>Gemini</b><span>API 项目丙</span><span>22 次</span><span class="ok">本机今日请求</span></li>
+            <li><b>Grok Build</b><span>个人订阅</span><span>未取得</span><span>仅有官方入口</span></li>
+            <li><b>Grok</b><span>API 项目丁</span><span>10 次</span><span class="ok">本机今日请求</span></li>
+          </ul>
+          <p class="sub">未取得的窗口不计为零。项目请求数包含失败，仅统计本机收到的调用。</p>
+        </div>
+        <div class="summary">
+          <span>今日请求<b>100</b></span>
+          <span>成功率<b>96%</b></span>
+          <span>失败<b>4</b></span>
+          <span>已知输出<b>26,400 Token</b></span>
+        </div>
+      </div>
+    </section>
+    <section class="browser settings" aria-label="配置冲突静态示意">
+      <div class="mast">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          AI Dashboard
+        </div>
+        <ul><li>总览</li><li>账号</li><li>用量</li><li>路由</li><li>API</li><li><b>设置</b></li></ul>
+        <span class="mint">示意图 · 合成数据</span>
+      </div>
+      <div class="body">
+        <div class="intro">
+          <div><h2>推理组设置</h2><p class="sub">触屏已更新提醒线。网页草稿仍在，尚未提交。</p></div>
+          <span class="tag hint">需要复核</span>
+        </div>
+        <div class="layout">
+          <div class="box">
+            <h3>网页草稿</h3>
+            <dl>
+              <div><dt>策略</dt><dd>自动 · 同模型</dd></div>
+              <div><dt>优先顺序</dt><dd>甲 → 乙</dd></div>
+              <div><dt>跨供应商</dt><dd>未授权</dd></div>
+              <div><dt>订阅转付费</dt><dd>禁止</dd></div>
+              <div><dt>本机月预算</dt><dd>10.00 USD</dd></div>
+              <div><dt>提醒线</dt><dd>90%</dd></div>
+            </dl>
+          </div>
+          <div class="aside">
+            <h3>设备当前提醒线为 80%</h3>
+            <p>网页打开时为 75%。编辑期间，触屏已将它改为 80%。</p>
+            <p>当前用量为 84%。如改为 90%，本次用量会低于提醒线。预算金额和路由优先级不变。</p>
+            <p class="sub">对照最新设置后，再决定保留设备值或重新提交草稿。</p>
+            <div class="buttons"><span>保留设备值</span><b>复核差异</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>规划中 · 仅供界面评审 · 离线查看，无账号连接</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "python": "3.13.15",
+  "aiortc": "1.17.2",
+  "av": "19.1.0",
+  "format": "wav",
+  "secondary": "flac",
+  "rateHz": 44100,
+  "widths": "1",
+  "mode": "stereo",
+  "warmupSeconds": 2,
+  "seconds": 20,
+  "samples": [
+    {
+      "cpuPercent": 4.465,
+      "medianPssKiB": 103705,
+      "peakPssKiB": 103785,
+      "peakRssKiB": 178224,
+      "sampledBacklogTicks": 2,
+      "firstWriteSeconds": 0.642,
+      "maxWriteMs": 222.553,
+      "mediaSessions": 1,
+      "audioBytes": 6829789,
+      "ticks": 1108,
+      "gaps": 2,
+      "interiorFrames": 0
+    },
+    {
+      "cpuPercent": 4.404,
+      "medianPssKiB": 105600,
+      "peakPssKiB": 105634,
+      "peakRssKiB": 177096,
+      "sampledBacklogTicks": 7,
+      "firstWriteSeconds": 0.642,
+      "maxWriteMs": 453.967,
+      "mediaSessions": 1,
+      "audioBytes": 6829789,
+      "ticks": 1108,
+      "gaps": 2,
+      "interiorFrames": 0
+    },
+    {
+      "cpuPercent": 4.464,
+      "medianPssKiB": 105720,
+      "peakPssKiB": 105774,
+      "peakRssKiB": 177856,
+      "sampledBacklogTicks": 2,
+      "firstWriteSeconds": 1.389,
+      "maxWriteMs": 424.403,
+      "mediaSessions": 1,
+      "audioBytes": 6841861,
+      "ticks": 1110,
+      "gaps": 2,
+      "interiorFrames": 0
+    }
+  ]
+}

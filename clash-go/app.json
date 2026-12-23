@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.clash_go",
+  "name": "Clash",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "network",
+  "desc": "管理共享代理、订阅、网关和网络恢复",
+  "post_script": "scripts/install.sh"
+}

@@ -1,0 +1,5910 @@
+{
+  "scope": "incompleteFieldTrials",
+  "release": false,
+  "trials": [
+    {
+      "name": "trial-2",
+      "stage": "before",
+      "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+      "completedCases": 116,
+      "failure": "dualStreamOverlap",
+      "videoPreflight": {
+        "vinFrames": 460,
+        "encodedFrames": 449
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.067,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48856,
+                42529,
+                200924
+              ]
+            ],
+            "maxGap": 0.067,
+            "minFreeKiB": 200648,
+            "peakRssKiB": 48860,
+            "peakPssKiB": 42533,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.076,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48868,
+                42541,
+                200348
+              ]
+            ],
+            "maxGap": 0.069,
+            "minFreeKiB": 199996,
+            "peakRssKiB": 48868,
+            "peakPssKiB": 42541,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.063,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48868,
+                42541,
+                199096
+              ]
+            ],
+            "maxGap": 0.063,
+            "minFreeKiB": 199096,
+            "peakRssKiB": 48868,
+            "peakPssKiB": 42541,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.042,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48888,
+                42560,
+                198732
+              ]
+            ],
+            "maxGap": 0.042,
+            "minFreeKiB": 198732,
+            "peakRssKiB": 51620,
+            "peakPssKiB": 43359,
+            "cpuSeconds": 0.0,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.136,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53440,
+                44191,
+                198784
+              ]
+            ],
+            "maxGap": 0.081,
+            "minFreeKiB": 197708,
+            "peakRssKiB": 54600,
+            "peakPssKiB": 44850,
+            "cpuSeconds": 0.07,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.075,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                54744,
+                44975,
+                197032
+              ]
+            ],
+            "maxGap": 0.075,
+            "minFreeKiB": 197032,
+            "peakRssKiB": 55416,
+            "peakPssKiB": 45459,
+            "cpuSeconds": 0.05,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.936,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74156,
+                59660,
+                186564
+              ]
+            ],
+            "maxGap": 0.731,
+            "minFreeKiB": 184004,
+            "peakRssKiB": 74440,
+            "peakPssKiB": 59931,
+            "cpuSeconds": 0.56,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -123.6135,
+                "reserved": -22.4864,
+                "dispatch": -21.1073,
+                "read": 5.7156,
+                "flushed": 13.1506,
+                "start": -438.6885,
+                "client": 8.8083,
+                "upstream": 0.0,
+                "last": 155.5935
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.713,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74440,
+                59933,
+                183780
+              ]
+            ],
+            "maxGap": 0.422,
+            "minFreeKiB": 183780,
+            "peakRssKiB": 74452,
+            "peakPssKiB": 59942,
+            "cpuSeconds": 0.39,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -194.9468,
+                "reserved": -117.4572,
+                "dispatch": -70.1725,
+                "read": 9.7031,
+                "flushed": 11.8132,
+                "start": -410.8208,
+                "client": 15.6279,
+                "upstream": 0.0,
+                "last": 158.557
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.798,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74452,
+                59941,
+                184768
+              ]
+            ],
+            "maxGap": 0.57,
+            "minFreeKiB": 183836,
+            "peakRssKiB": 74556,
+            "peakPssKiB": 60045,
+            "cpuSeconds": 0.4,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -206.5151,
+                "reserved": -127.4195,
+                "dispatch": -81.8412,
+                "read": 29.8473,
+                "flushed": 40.4887,
+                "start": -423.6345,
+                "client": 35.4185,
+                "upstream": 0.0,
+                "last": 156.5021
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 1.092,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74556,
+                60042,
+                184520
+              ]
+            ],
+            "maxGap": 0.576,
+            "minFreeKiB": 183640,
+            "peakRssKiB": 74640,
+            "peakPssKiB": 60128,
+            "cpuSeconds": 0.67,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -187.8715,
+                "reserved": -129.3718,
+                "dispatch": -127.3101,
+                "read": 25.4611,
+                "flushed": 43.7006,
+                "start": -561.8239,
+                "client": 45.1647,
+                "upstream": 0.0,
+                "last": 161.612
+              },
+              {
+                "writerStart": -102.3691,
+                "reserved": -22.9399,
+                "dispatch": -15.6911,
+                "read": 19.0707,
+                "flushed": 23.3766,
+                "start": -399.2716,
+                "client": 21.9342,
+                "upstream": 0.0,
+                "last": 168.8323
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.679,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74664,
+                60152,
+                183900
+              ]
+            ],
+            "maxGap": 0.518,
+            "minFreeKiB": 183900,
+            "peakRssKiB": 74668,
+            "peakPssKiB": 60158,
+            "cpuSeconds": 0.53,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -132.7772,
+                "reserved": -43.7723,
+                "dispatch": -28.8946,
+                "read": 26.0726,
+                "flushed": 38.9881,
+                "start": -418.4046,
+                "client": 34.8051,
+                "upstream": 0.0,
+                "last": 173.6697
+              },
+              {
+                "writerStart": -147.1343,
+                "reserved": -50.6414,
+                "dispatch": -34.3564,
+                "read": 4.4975,
+                "flushed": 13.1602,
+                "start": -518.4853,
+                "client": 11.1184,
+                "upstream": 0.0,
+                "last": 169.3278
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.918,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74668,
+                60154,
+                183868
+              ]
+            ],
+            "maxGap": 0.484,
+            "minFreeKiB": 183756,
+            "peakRssKiB": 74808,
+            "peakPssKiB": 60296,
+            "cpuSeconds": 0.64,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -124.9726,
+                "reserved": -47.7989,
+                "dispatch": -31.6718,
+                "read": 36.656,
+                "flushed": 48.4956,
+                "start": -469.2793,
+                "client": 41.84,
+                "upstream": 0.0,
+                "last": 154.292
+              },
+              {
+                "writerStart": -125.5544,
+                "reserved": -46.4581,
+                "dispatch": -20.3573,
+                "read": 12.2664,
+                "flushed": 18.8743,
+                "start": -387.9855,
+                "client": 16.9168,
+                "upstream": 0.0,
+                "last": 153.0528
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.399,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74828,
+                60315,
+                184064
+              ]
+            ],
+            "maxGap": 0.6,
+            "minFreeKiB": 184064,
+            "peakRssKiB": 74920,
+            "peakPssKiB": 60420,
+            "cpuSeconds": 1.0,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -187.8927,
+                "reserved": -87.3658,
+                "dispatch": -37.4782,
+                "read": 13.8767,
+                "flushed": 35.4192,
+                "start": -526.4768,
+                "client": 34.8339,
+                "upstream": 0.0,
+                "last": 154.0555
+              },
+              {
+                "writerStart": -132.0216,
+                "reserved": -32.8404,
+                "dispatch": -18.2634,
+                "read": 18.1498,
+                "flushed": 19.355,
+                "start": -763.7657,
+                "client": 22.2724,
+                "upstream": 0.0,
+                "last": 154.4941
+              },
+              {
+                "writerStart": -170.6087,
+                "reserved": -91.4671,
+                "dispatch": -88.6098,
+                "read": 11.2286,
+                "flushed": 30.3743,
+                "start": -884.0143,
+                "client": 15.7276,
+                "upstream": 0.0,
+                "last": 155.8748
+              },
+              {
+                "writerStart": -204.0201,
+                "reserved": -51.0246,
+                "dispatch": -43.8695,
+                "read": 13.1691,
+                "flushed": 18.5428,
+                "start": -671.3996,
+                "client": 17.4324,
+                "upstream": 0.0,
+                "last": 211.8534
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.707,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74928,
+                60429,
+                185224
+              ]
+            ],
+            "maxGap": 0.67,
+            "minFreeKiB": 184032,
+            "peakRssKiB": 75052,
+            "peakPssKiB": 60543,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -147.9197,
+                "reserved": -62.8048,
+                "dispatch": -39.6785,
+                "read": 77.9913,
+                "flushed": 93.3064,
+                "start": -728.4977,
+                "client": 85.6246,
+                "upstream": 0.0,
+                "last": 169.8016
+              },
+              {
+                "writerStart": -141.5182,
+                "reserved": -62.3835,
+                "dispatch": -60.6116,
+                "read": 51.7587,
+                "flushed": 53.6471,
+                "start": -626.3146,
+                "client": 63.9861,
+                "upstream": 0.0,
+                "last": 183.5208
+              },
+              {
+                "writerStart": -118.5495,
+                "reserved": -44.8391,
+                "dispatch": -31.6114,
+                "read": 13.5034,
+                "flushed": 14.4676,
+                "start": -461.9856,
+                "client": 19.2568,
+                "upstream": 0.0,
+                "last": 159.7208
+              },
+              {
+                "writerStart": -115.4952,
+                "reserved": -39.8148,
+                "dispatch": -24.5542,
+                "read": 3.8381,
+                "flushed": 6.0216,
+                "start": -530.087,
+                "client": 7.0309,
+                "upstream": 0.0,
+                "last": 159.5284
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.284,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75052,
+                60542,
+                183560
+              ]
+            ],
+            "maxGap": 0.613,
+            "minFreeKiB": 183224,
+            "peakRssKiB": 75272,
+            "peakPssKiB": 60760,
+            "cpuSeconds": 1.08,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -274.6719,
+                "reserved": -223.5141,
+                "dispatch": -192.2659,
+                "read": 74.6726,
+                "flushed": 75.8718,
+                "start": -778.6313,
+                "client": 79.8284,
+                "upstream": 0.0,
+                "last": 153.5069
+              },
+              {
+                "writerStart": -167.8336,
+                "reserved": -65.4364,
+                "dispatch": -47.4784,
+                "read": 45.6978,
+                "flushed": 52.8912,
+                "start": -532.8929,
+                "client": 48.7155,
+                "upstream": 0.0,
+                "last": 162.9373
+              },
+              {
+                "writerStart": -303.6615,
+                "reserved": -234.0025,
+                "dispatch": -218.182,
+                "read": 27.6932,
+                "flushed": 28.9258,
+                "start": -856.0911,
+                "client": 33.5656,
+                "upstream": 0.0,
+                "last": 153.4988
+              },
+              {
+                "writerStart": -291.0319,
+                "reserved": -251.6729,
+                "dispatch": -228.6045,
+                "read": 13.5308,
+                "flushed": 21.3744,
+                "start": -757.9387,
+                "client": 17.0194,
+                "upstream": 0.0,
+                "last": 170.9118
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.062,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75268,
+                60755,
+                183088
+              ]
+            ],
+            "maxGap": 0.593,
+            "minFreeKiB": 182692,
+            "peakRssKiB": 75368,
+            "peakPssKiB": 60858,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -437.2519,
+                "reserved": -263.4865,
+                "dispatch": -211.6662,
+                "read": 5.4506,
+                "flushed": 6.652,
+                "start": -989.6256,
+                "client": 11.1844,
+                "upstream": 0.0,
+                "last": 1003.8037
+              },
+              {
+                "writerStart": -115.5194,
+                "reserved": -27.1309,
+                "dispatch": -23.072,
+                "read": 4.8151,
+                "flushed": 9.8416,
+                "start": -442.0577,
+                "client": 8.7844,
+                "upstream": 0.0,
+                "last": 1004.9913
+              },
+              {
+                "writerStart": -111.9551,
+                "reserved": -32.6648,
+                "dispatch": -31.3131,
+                "read": 8.4337,
+                "flushed": 14.2442,
+                "start": -532.8469,
+                "client": 11.8705,
+                "upstream": 0.0,
+                "last": 1024.8356
+              },
+              {
+                "writerStart": -246.8335,
+                "reserved": -200.3239,
+                "dispatch": -196.3595,
+                "read": 15.1965,
+                "flushed": 26.4154,
+                "start": -756.1028,
+                "client": 18.8966,
+                "upstream": 0.0,
+                "last": 1032.3259
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.111,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75368,
+                60855,
+                183064
+              ]
+            ],
+            "maxGap": 0.646,
+            "minFreeKiB": 182872,
+            "peakRssKiB": 75424,
+            "peakPssKiB": 60922,
+            "cpuSeconds": 1.02,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -119.5106,
+                "reserved": -22.2123,
+                "dispatch": -18.7192,
+                "read": 21.1364,
+                "flushed": 23.7432,
+                "start": -643.3319,
+                "client": 24.3851,
+                "upstream": 0.0,
+                "last": 1008.5569
+              },
+              {
+                "writerStart": -272.348,
+                "reserved": -201.4983,
+                "dispatch": -199.0787,
+                "read": 8.9767,
+                "flushed": 10.4726,
+                "start": -898.1704,
+                "client": 12.7188,
+                "upstream": 0.0,
+                "last": 1003.7342
+              },
+              {
+                "writerStart": -216.0393,
+                "reserved": -65.7234,
+                "dispatch": -61.6048,
+                "read": 9.1679,
+                "flushed": 16.2685,
+                "start": -593.5652,
+                "client": 12.0138,
+                "upstream": 0.0,
+                "last": 1008.0254
+              },
+              {
+                "writerStart": -252.2442,
+                "reserved": -184.6709,
+                "dispatch": -183.4408,
+                "read": 12.5522,
+                "flushed": 13.7119,
+                "start": -940.3062,
+                "client": 15.8045,
+                "upstream": 0.0,
+                "last": 1021.5942
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.837,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75412,
+                60899,
+                183312
+              ]
+            ],
+            "maxGap": 0.71,
+            "minFreeKiB": 182424,
+            "peakRssKiB": 75440,
+            "peakPssKiB": 60928,
+            "cpuSeconds": 0.93,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -97.1988,
+                "reserved": -56.0326,
+                "dispatch": -54.4491,
+                "read": 11.5035,
+                "flushed": 12.599,
+                "start": -452.007,
+                "client": 17.553,
+                "upstream": 0.0,
+                "last": 1007.5821
+              },
+              {
+                "writerStart": -123.4893,
+                "reserved": -99.5399,
+                "dispatch": -97.8102,
+                "read": 13.7524,
+                "flushed": 14.719,
+                "start": -454.7101,
+                "client": 20.227,
+                "upstream": 0.0,
+                "last": 1020.0608
+              },
+              {
+                "writerStart": -307.3756,
+                "reserved": -265.4043,
+                "dispatch": -263.8887,
+                "read": 4.4499,
+                "flushed": 10.8456,
+                "start": -797.1848,
+                "client": 10.0094,
+                "upstream": 0.0,
+                "last": 1011.0363
+              },
+              {
+                "writerStart": -257.1826,
+                "reserved": -182.077,
+                "dispatch": -180.7645,
+                "read": 4.8496,
+                "flushed": 6.8862,
+                "start": -664.3763,
+                "client": 7.9816,
+                "upstream": 0.0,
+                "last": 1073.9931
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-3",
+      "stage": "before",
+      "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+      "completedCases": 116,
+      "failure": {
+        "category": "ValueError",
+        "reason": "short workload incomplete"
+      },
+      "videoPreflight": {
+        "vinFrames": 460,
+        "encodedFrames": 539
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.195,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48868,
+                42537,
+                199716
+              ]
+            ],
+            "maxGap": 0.109,
+            "minFreeKiB": 199020,
+            "peakRssKiB": 48880,
+            "peakPssKiB": 42550,
+            "cpuSeconds": 0.05,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.089,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48880,
+                42550,
+                199188
+              ]
+            ],
+            "maxGap": 0.089,
+            "minFreeKiB": 199032,
+            "peakRssKiB": 48880,
+            "peakPssKiB": 42550,
+            "cpuSeconds": 0.03,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.067,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48880,
+                42550,
+                199080
+              ]
+            ],
+            "maxGap": 0.067,
+            "minFreeKiB": 199080,
+            "peakRssKiB": 48880,
+            "peakPssKiB": 42551,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.121,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48900,
+                42568,
+                198688
+              ]
+            ],
+            "maxGap": 0.073,
+            "minFreeKiB": 198148,
+            "peakRssKiB": 53276,
+            "peakPssKiB": 44063,
+            "cpuSeconds": 0.04,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.064,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53644,
+                44241,
+                197952
+              ]
+            ],
+            "maxGap": 0.064,
+            "minFreeKiB": 197876,
+            "peakRssKiB": 54000,
+            "peakPssKiB": 44452,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.083,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                54636,
+                44844,
+                197640
+              ]
+            ],
+            "maxGap": 0.083,
+            "minFreeKiB": 197196,
+            "peakRssKiB": 54900,
+            "peakPssKiB": 45128,
+            "cpuSeconds": 0.04,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.848,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74076,
+                59559,
+                185092
+              ]
+            ],
+            "maxGap": 0.728,
+            "minFreeKiB": 184764,
+            "peakRssKiB": 74268,
+            "peakPssKiB": 59752,
+            "cpuSeconds": 0.49,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -179.7057,
+                "reserved": -84.8718,
+                "dispatch": -38.4824,
+                "read": 10.5189,
+                "flushed": 41.334,
+                "start": -520.6677,
+                "client": 15.7876,
+                "upstream": 0.0,
+                "last": 163.3703
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.815,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74268,
+                59751,
+                184764
+              ]
+            ],
+            "maxGap": 0.424,
+            "minFreeKiB": 184156,
+            "peakRssKiB": 74268,
+            "peakPssKiB": 59754,
+            "cpuSeconds": 0.46,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -134.979,
+                "reserved": -78.9905,
+                "dispatch": -67.1613,
+                "read": 42.2745,
+                "flushed": 47.4731,
+                "start": -398.7914,
+                "client": 45.1904,
+                "upstream": 0.0,
+                "last": 190.0364
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.788,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74268,
+                59751,
+                184440
+              ]
+            ],
+            "maxGap": 0.58,
+            "minFreeKiB": 184412,
+            "peakRssKiB": 74364,
+            "peakPssKiB": 59844,
+            "cpuSeconds": 0.44,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -146.9743,
+                "reserved": -69.9882,
+                "dispatch": -42.165,
+                "read": 14.8286,
+                "flushed": 49.0032,
+                "start": -386.6384,
+                "client": 21.446,
+                "upstream": 0.0,
+                "last": 167.6935
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 1.002,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74396,
+                59878,
+                184296
+              ]
+            ],
+            "maxGap": 0.63,
+            "minFreeKiB": 184164,
+            "peakRssKiB": 74428,
+            "peakPssKiB": 59912,
+            "cpuSeconds": 0.61,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -193.3828,
+                "reserved": -114.9152,
+                "dispatch": -112.8483,
+                "read": 3.415,
+                "flushed": 21.6976,
+                "start": -648.2814,
+                "client": 7.5761,
+                "upstream": 0.0,
+                "last": 156.7236
+              },
+              {
+                "writerStart": -101.4402,
+                "reserved": -18.422,
+                "dispatch": -16.5245,
+                "read": 9.6954,
+                "flushed": 39.04,
+                "start": -443.5454,
+                "client": 12.8453,
+                "upstream": 0.0,
+                "last": 165.438
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.96,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74444,
+                59920,
+                184120
+              ]
+            ],
+            "maxGap": 0.537,
+            "minFreeKiB": 184120,
+            "peakRssKiB": 74560,
+            "peakPssKiB": 60058,
+            "cpuSeconds": 0.63,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -263.116,
+                "reserved": -156.3833,
+                "dispatch": -146.0916,
+                "read": 42.4854,
+                "flushed": 59.5199,
+                "start": -745.0423,
+                "client": 47.0917,
+                "upstream": 0.0,
+                "last": 168.7897
+              },
+              {
+                "writerStart": -217.0561,
+                "reserved": -60.5601,
+                "dispatch": -51.6533,
+                "read": 31.1678,
+                "flushed": 32.858,
+                "start": -526.5636,
+                "client": 34.4365,
+                "upstream": 0.0,
+                "last": 167.4823
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 1.002,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74560,
+                60058,
+                185992
+              ]
+            ],
+            "maxGap": 0.613,
+            "minFreeKiB": 185756,
+            "peakRssKiB": 74708,
+            "peakPssKiB": 60193,
+            "cpuSeconds": 0.71,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -152.5705,
+                "reserved": -39.7934,
+                "dispatch": -36.5615,
+                "read": 10.4051,
+                "flushed": 15.3823,
+                "start": -559.4624,
+                "client": 14.1446,
+                "upstream": 0.0,
+                "last": 160.3179
+              },
+              {
+                "writerStart": -218.9582,
+                "reserved": -102.0889,
+                "dispatch": -81.4622,
+                "read": 12.6801,
+                "flushed": 14.9139,
+                "start": -477.0019,
+                "client": 16.6557,
+                "upstream": 0.0,
+                "last": 171.3042
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.687,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74708,
+                60198,
+                185696
+              ]
+            ],
+            "maxGap": 0.708,
+            "minFreeKiB": 183872,
+            "peakRssKiB": 74908,
+            "peakPssKiB": 60391,
+            "cpuSeconds": 1.05,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -153.9237,
+                "reserved": -65.2444,
+                "dispatch": -59.3199,
+                "read": 35.1637,
+                "flushed": 65.9529,
+                "start": -873.0947,
+                "client": 37.7945,
+                "upstream": 0.0,
+                "last": 158.9081
+              },
+              {
+                "writerStart": -120.033,
+                "reserved": -53.567,
+                "dispatch": -41.3566,
+                "read": 25.0248,
+                "flushed": 31.7585,
+                "start": -626.8313,
+                "client": 29.5079,
+                "upstream": 0.0,
+                "last": 173.1985
+              },
+              {
+                "writerStart": -232.8905,
+                "reserved": -125.5736,
+                "dispatch": -97.4215,
+                "read": 39.911,
+                "flushed": 62.5531,
+                "start": -1020.6503,
+                "client": 44.7734,
+                "upstream": 0.0,
+                "last": 191.4865
+              },
+              {
+                "writerStart": -155.1804,
+                "reserved": -51.6506,
+                "dispatch": -45.0122,
+                "read": 3.4063,
+                "flushed": 6.2698,
+                "start": -768.5181,
+                "client": 8.969,
+                "upstream": 0.0,
+                "last": 167.1746
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.414,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74908,
+                60391,
+                183892
+              ]
+            ],
+            "maxGap": 0.591,
+            "minFreeKiB": 183008,
+            "peakRssKiB": 74972,
+            "peakPssKiB": 60455,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -169.6331,
+                "reserved": -106.5961,
+                "dispatch": -91.2184,
+                "read": 94.6037,
+                "flushed": 99.3178,
+                "start": -744.6174,
+                "client": 98.2723,
+                "upstream": 0.0,
+                "last": 157.3101
+              },
+              {
+                "writerStart": -252.7296,
+                "reserved": -174.0682,
+                "dispatch": -172.9877,
+                "read": 85.9441,
+                "flushed": 86.9962,
+                "start": -748.3106,
+                "client": 90.5104,
+                "upstream": 0.0,
+                "last": 194.8279
+              },
+              {
+                "writerStart": -63.3572,
+                "reserved": -31.6268,
+                "dispatch": -29.5686,
+                "read": 23.3201,
+                "flushed": 24.4118,
+                "start": -520.0581,
+                "client": 28.2516,
+                "upstream": 0.0,
+                "last": 166.3905
+              },
+              {
+                "writerStart": -178.4664,
+                "reserved": -89.5404,
+                "dispatch": -84.1782,
+                "read": 6.8521,
+                "flushed": 11.0701,
+                "start": -540.681,
+                "client": 9.2501,
+                "upstream": 0.0,
+                "last": 203.1998
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.351,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74968,
+                60451,
+                183724
+              ]
+            ],
+            "maxGap": 0.644,
+            "minFreeKiB": 183452,
+            "peakRssKiB": 75064,
+            "peakPssKiB": 60547,
+            "cpuSeconds": 1.06,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -148.9247,
+                "reserved": -85.9056,
+                "dispatch": -54.1095,
+                "read": 32.2552,
+                "flushed": 44.0551,
+                "start": -522.4677,
+                "client": 37.5544,
+                "upstream": 0.0,
+                "last": 155.8224
+              },
+              {
+                "writerStart": -199.6207,
+                "reserved": -157.9538,
+                "dispatch": -156.7573,
+                "read": 17.9912,
+                "flushed": 25.3773,
+                "start": -803.6633,
+                "client": 22.7878,
+                "upstream": 0.0,
+                "last": 155.7695
+              },
+              {
+                "writerStart": -114.5905,
+                "reserved": -33.6483,
+                "dispatch": -29.5003,
+                "read": 14.4149,
+                "flushed": 23.8911,
+                "start": -549.2552,
+                "client": 16.6628,
+                "upstream": 0.0,
+                "last": 154.9749
+              },
+              {
+                "writerStart": -250.2389,
+                "reserved": -176.4991,
+                "dispatch": -173.882,
+                "read": 2.202,
+                "flushed": 3.488,
+                "start": -773.2101,
+                "client": 6.2386,
+                "upstream": 0.0,
+                "last": 190.7494
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.041,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75052,
+                60533,
+                183348
+              ]
+            ],
+            "maxGap": 0.62,
+            "minFreeKiB": 183032,
+            "peakRssKiB": 75072,
+            "peakPssKiB": 60570,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -251.9613,
+                "reserved": -176.3655,
+                "dispatch": -174.229,
+                "read": 8.9936,
+                "flushed": 20.9313,
+                "start": -782.0477,
+                "client": 17.7965,
+                "upstream": 0.0,
+                "last": 1005.92
+              },
+              {
+                "writerStart": -111.1677,
+                "reserved": -51.1432,
+                "dispatch": -50.076,
+                "read": 18.689,
+                "flushed": 24.8695,
+                "start": -464.9936,
+                "client": 23.2991,
+                "upstream": 0.0,
+                "last": 1012.1782
+              },
+              {
+                "writerStart": -121.2076,
+                "reserved": -26.7526,
+                "dispatch": -24.5326,
+                "read": 6.8983,
+                "flushed": 10.7966,
+                "start": -544.5213,
+                "client": 11.6537,
+                "upstream": 0.0,
+                "last": 1009.0613
+              },
+              {
+                "writerStart": -390.6294,
+                "reserved": -259.0956,
+                "dispatch": -256.2928,
+                "read": 5.636,
+                "flushed": 14.7808,
+                "start": -1014.2418,
+                "client": 11.0485,
+                "upstream": 0.0,
+                "last": 1011.9889
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.101,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75068,
+                60553,
+                185168
+              ]
+            ],
+            "maxGap": 0.729,
+            "minFreeKiB": 183068,
+            "peakRssKiB": 75264,
+            "peakPssKiB": 60746,
+            "cpuSeconds": 1.13,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -92.2703,
+                "reserved": -43.6866,
+                "dispatch": -41.1886,
+                "read": 41.0529,
+                "flushed": 42.2631,
+                "start": -512.3038,
+                "client": 43.6273,
+                "upstream": 0.0,
+                "last": 1011.6823
+              },
+              {
+                "writerStart": -378.0007,
+                "reserved": -257.3586,
+                "dispatch": -194.0092,
+                "read": 8.8227,
+                "flushed": 10.4066,
+                "start": -969.646,
+                "client": 13.4582,
+                "upstream": 0.0,
+                "last": 1003.3334
+              },
+              {
+                "writerStart": -112.219,
+                "reserved": -56.9182,
+                "dispatch": -47.8482,
+                "read": 7.1336,
+                "flushed": 30.7411,
+                "start": -584.4258,
+                "client": 11.141,
+                "upstream": 0.0,
+                "last": 1006.5125
+              },
+              {
+                "writerStart": -323.3079,
+                "reserved": -254.3053,
+                "dispatch": -223.5605,
+                "read": 28.006,
+                "flushed": 29.7893,
+                "start": -852.2589,
+                "client": 31.3137,
+                "upstream": 0.0,
+                "last": 1044.9681
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.956,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75264,
+                60744,
+                183268
+              ]
+            ],
+            "maxGap": 0.65,
+            "minFreeKiB": 182668,
+            "peakRssKiB": 75388,
+            "peakPssKiB": 60870,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -225.8075,
+                "reserved": -175.3758,
+                "dispatch": -140.9827,
+                "read": 35.6631,
+                "flushed": 42.8902,
+                "start": -763.3036,
+                "client": 39.4478,
+                "upstream": 0.0,
+                "last": 1006.6476
+              },
+              {
+                "writerStart": -177.5433,
+                "reserved": -41.8253,
+                "dispatch": -27.9669,
+                "read": 27.7507,
+                "flushed": 35.5131,
+                "start": -577.3766,
+                "client": 33.1841,
+                "upstream": 0.0,
+                "last": 1012.1333
+              },
+              {
+                "writerStart": -262.185,
+                "reserved": -215.6205,
+                "dispatch": -188.1329,
+                "read": 12.0167,
+                "flushed": 25.3841,
+                "start": -848.3321,
+                "client": 18.4707,
+                "upstream": 0.0,
+                "last": 1011.4926
+              },
+              {
+                "writerStart": -125.2839,
+                "reserved": -60.4302,
+                "dispatch": -22.6783,
+                "read": 12.0566,
+                "flushed": 13.0322,
+                "start": -455.8765,
+                "client": 15.5184,
+                "upstream": 0.0,
+                "last": 1009.9539
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-4",
+      "stage": "before",
+      "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+      "completedCases": 116,
+      "failure": "dualStreamOverlap",
+      "videoPreflight": {
+        "vinFrames": 458,
+        "encodedFrames": 450
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.056,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48040,
+                41709,
+                199820
+              ]
+            ],
+            "maxGap": 0.056,
+            "minFreeKiB": 199820,
+            "peakRssKiB": 48048,
+            "peakPssKiB": 41709,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.079,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48048,
+                41719,
+                199808
+              ]
+            ],
+            "maxGap": 0.079,
+            "minFreeKiB": 199808,
+            "peakRssKiB": 48048,
+            "peakPssKiB": 41719,
+            "cpuSeconds": 0.03,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.09,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48052,
+                41728,
+                200104
+              ]
+            ],
+            "maxGap": 0.046,
+            "minFreeKiB": 200104,
+            "peakRssKiB": 48056,
+            "peakPssKiB": 41728,
+            "cpuSeconds": 0.05,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.054,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48072,
+                41742,
+                199948
+              ]
+            ],
+            "maxGap": 0.054,
+            "minFreeKiB": 199920,
+            "peakRssKiB": 51784,
+            "peakPssKiB": 43012,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.112,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                52900,
+                43461,
+                198940
+              ]
+            ],
+            "maxGap": 0.13,
+            "minFreeKiB": 197996,
+            "peakRssKiB": 53576,
+            "peakPssKiB": 43912,
+            "cpuSeconds": 0.05,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.086,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53872,
+                44099,
+                197792
+              ]
+            ],
+            "maxGap": 0.086,
+            "minFreeKiB": 197580,
+            "peakRssKiB": 53928,
+            "peakPssKiB": 44156,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 1.011,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74208,
+                59688,
+                184700
+              ]
+            ],
+            "maxGap": 0.421,
+            "minFreeKiB": 184300,
+            "peakRssKiB": 74428,
+            "peakPssKiB": 59930,
+            "cpuSeconds": 0.56,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -118.2031,
+                "reserved": -55.7473,
+                "dispatch": -46.3364,
+                "read": 28.5791,
+                "flushed": 33.5693,
+                "start": -338.0681,
+                "client": 32.5515,
+                "upstream": 0.0,
+                "last": 208.6269
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.511,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74428,
+                59926,
+                186376
+              ]
+            ],
+            "maxGap": 0.468,
+            "minFreeKiB": 186296,
+            "peakRssKiB": 74496,
+            "peakPssKiB": 59988,
+            "cpuSeconds": 0.47,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -74.5834,
+                "reserved": -33.7579,
+                "dispatch": -29.1786,
+                "read": 24.4057,
+                "flushed": 41.8956,
+                "start": -364.2271,
+                "client": 32.0055,
+                "upstream": 0.0,
+                "last": 167.4425
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.513,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74512,
+                60006,
+                185912
+              ]
+            ],
+            "maxGap": 0.471,
+            "minFreeKiB": 184096,
+            "peakRssKiB": 74760,
+            "peakPssKiB": 60242,
+            "cpuSeconds": 0.46,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -80.1521,
+                "reserved": -14.7375,
+                "dispatch": -12.9689,
+                "read": 6.0063,
+                "flushed": 13.189,
+                "start": -247.8948,
+                "client": 8.9398,
+                "upstream": 0.0,
+                "last": 160.1274
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.868,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74776,
+                60258,
+                183804
+              ]
+            ],
+            "maxGap": 0.515,
+            "minFreeKiB": 183540,
+            "peakRssKiB": 74852,
+            "peakPssKiB": 60336,
+            "cpuSeconds": 0.56,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -127.8705,
+                "reserved": -47.1615,
+                "dispatch": -45.4351,
+                "read": 90.5972,
+                "flushed": 92.285,
+                "start": -322.1635,
+                "client": 94.2962,
+                "upstream": 0.0,
+                "last": 184.7541
+              },
+              {
+                "writerStart": -198.9417,
+                "reserved": -121.7223,
+                "dispatch": -80.4827,
+                "read": 6.7309,
+                "flushed": 7.7738,
+                "start": -504.0114,
+                "client": 10.6124,
+                "upstream": 0.0,
+                "last": 160.8314
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.963,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74860,
+                60345,
+                182992
+              ]
+            ],
+            "maxGap": 0.581,
+            "minFreeKiB": 182992,
+            "peakRssKiB": 74872,
+            "peakPssKiB": 60354,
+            "cpuSeconds": 0.58,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -181.993,
+                "reserved": -74.5995,
+                "dispatch": -70.6451,
+                "read": 32.494,
+                "flushed": 54.3888,
+                "start": -456.4659,
+                "client": 48.9607,
+                "upstream": 0.0,
+                "last": 164.3107
+              },
+              {
+                "writerStart": -144.8821,
+                "reserved": -112.0686,
+                "dispatch": -62.9106,
+                "read": 6.9525,
+                "flushed": 14.3112,
+                "start": -526.2875,
+                "client": 13.9315,
+                "upstream": 0.0,
+                "last": 169.8073
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.951,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74872,
+                60353,
+                183748
+              ]
+            ],
+            "maxGap": 0.605,
+            "minFreeKiB": 183540,
+            "peakRssKiB": 74988,
+            "peakPssKiB": 60477,
+            "cpuSeconds": 0.66,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -187.2504,
+                "reserved": -94.0562,
+                "dispatch": -37.6123,
+                "read": 9.2109,
+                "flushed": 10.8839,
+                "start": -468.609,
+                "client": 15.094,
+                "upstream": 0.0,
+                "last": 155.7241
+              },
+              {
+                "writerStart": -261.9569,
+                "reserved": -154.3874,
+                "dispatch": -152.9276,
+                "read": 21.1621,
+                "flushed": 24.8736,
+                "start": -637.561,
+                "client": 23.3749,
+                "upstream": 0.0,
+                "last": 168.6187
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.596,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75008,
+                60491,
+                183940
+              ]
+            ],
+            "maxGap": 0.612,
+            "minFreeKiB": 183416,
+            "peakRssKiB": 75108,
+            "peakPssKiB": 60591,
+            "cpuSeconds": 1.11,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -285.1607,
+                "reserved": -199.2993,
+                "dispatch": -195.9049,
+                "read": 36.1921,
+                "flushed": 37.5166,
+                "start": -979.3079,
+                "client": 39.2609,
+                "upstream": 0.0,
+                "last": 167.3328
+              },
+              {
+                "writerStart": -202.6577,
+                "reserved": -72.9711,
+                "dispatch": -44.3614,
+                "read": 14.1953,
+                "flushed": 40.5899,
+                "start": -701.4653,
+                "client": 23.947,
+                "upstream": 0.0,
+                "last": 157.8081
+              },
+              {
+                "writerStart": -361.3042,
+                "reserved": -285.1141,
+                "dispatch": -247.3093,
+                "read": 24.2534,
+                "flushed": 29.8537,
+                "start": -990.585,
+                "client": 27.693,
+                "upstream": 0.0,
+                "last": 168.4605
+              },
+              {
+                "writerStart": -290.5253,
+                "reserved": -248.763,
+                "dispatch": -238.118,
+                "read": 7.2225,
+                "flushed": 9.5211,
+                "start": -1052.1573,
+                "client": 11.1767,
+                "upstream": 0.0,
+                "last": 161.8611
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.484,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75108,
+                60589,
+                183376
+              ]
+            ],
+            "maxGap": 0.69,
+            "minFreeKiB": 183376,
+            "peakRssKiB": 75140,
+            "peakPssKiB": 60646,
+            "cpuSeconds": 1.1,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -231.652,
+                "reserved": -181.7277,
+                "dispatch": -158.1089,
+                "read": 38.6256,
+                "flushed": 39.9976,
+                "start": -778.8276,
+                "client": 52.2152,
+                "upstream": 0.0,
+                "last": 161.367
+              },
+              {
+                "writerStart": -217.7463,
+                "reserved": -144.6102,
+                "dispatch": -125.52,
+                "read": 23.5887,
+                "flushed": 53.045,
+                "start": -811.1359,
+                "client": 26.5547,
+                "upstream": 0.0,
+                "last": 181.4466
+              },
+              {
+                "writerStart": -130.9719,
+                "reserved": -75.7865,
+                "dispatch": -73.896,
+                "read": 7.6376,
+                "flushed": 13.4771,
+                "start": -620.1755,
+                "client": 11.9016,
+                "upstream": 0.0,
+                "last": 167.0124
+              },
+              {
+                "writerStart": -159.906,
+                "reserved": -91.8475,
+                "dispatch": -90.7785,
+                "read": 19.4096,
+                "flushed": 20.86,
+                "start": -574.3152,
+                "client": 22.9563,
+                "upstream": 0.0,
+                "last": 203.8715
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.983,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75136,
+                60626,
+                185256
+              ]
+            ],
+            "maxGap": 0.62,
+            "minFreeKiB": 183408,
+            "peakRssKiB": 75156,
+            "peakPssKiB": 60639,
+            "cpuSeconds": 1.18,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -207.6374,
+                "reserved": -117.8202,
+                "dispatch": -114.1596,
+                "read": 46.0,
+                "flushed": 50.7915,
+                "start": -812.7602,
+                "client": 49.6775,
+                "upstream": 0.0,
+                "last": 151.8834
+              },
+              {
+                "writerStart": -209.2213,
+                "reserved": -58.8306,
+                "dispatch": -20.854,
+                "read": 23.5566,
+                "flushed": 31.9187,
+                "start": -1023.3662,
+                "client": 27.5226,
+                "upstream": 0.0,
+                "last": 159.5622
+              },
+              {
+                "writerStart": -211.8216,
+                "reserved": -87.8991,
+                "dispatch": -84.376,
+                "read": 3.9258,
+                "flushed": 5.0738,
+                "start": -902.295,
+                "client": 7.7614,
+                "upstream": 0.0,
+                "last": 166.0107
+              },
+              {
+                "writerStart": -167.3136,
+                "reserved": -60.4715,
+                "dispatch": -44.7333,
+                "read": 2.6257,
+                "flushed": 3.6811,
+                "start": -670.6104,
+                "client": 6.9123,
+                "upstream": 0.0,
+                "last": 189.5557
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.118,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75156,
+                60646,
+                183528
+              ]
+            ],
+            "maxGap": 0.67,
+            "minFreeKiB": 182680,
+            "peakRssKiB": 75184,
+            "peakPssKiB": 60668,
+            "cpuSeconds": 1.06,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -96.101,
+                "reserved": -45.4382,
+                "dispatch": -40.8256,
+                "read": 65.2867,
+                "flushed": 66.4076,
+                "start": -574.1344,
+                "client": 68.6078,
+                "upstream": 0.0,
+                "last": 1012.2854
+              },
+              {
+                "writerStart": -250.3082,
+                "reserved": -197.003,
+                "dispatch": -194.0163,
+                "read": 23.3972,
+                "flushed": 25.9307,
+                "start": -788.182,
+                "client": 29.8456,
+                "upstream": 0.0,
+                "last": 1008.4623
+              },
+              {
+                "writerStart": -167.5827,
+                "reserved": -75.839,
+                "dispatch": -38.2034,
+                "read": 12.8956,
+                "flushed": 21.6785,
+                "start": -559.5992,
+                "client": 16.3664,
+                "upstream": 0.0,
+                "last": 1011.2162
+              },
+              {
+                "writerStart": -273.2107,
+                "reserved": -195.351,
+                "dispatch": -194.2331,
+                "read": 11.1624,
+                "flushed": 12.2096,
+                "start": -868.0677,
+                "client": 14.8186,
+                "upstream": 0.0,
+                "last": 1021.7688
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.061,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75176,
+                60657,
+                183232
+              ]
+            ],
+            "maxGap": 0.614,
+            "minFreeKiB": 183008,
+            "peakRssKiB": 75192,
+            "peakPssKiB": 60690,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -184.176,
+                "reserved": -112.716,
+                "dispatch": -79.3584,
+                "read": 16.9482,
+                "flushed": 36.4165,
+                "start": -587.4055,
+                "client": 29.9664,
+                "upstream": 0.0,
+                "last": 1012.6937
+              },
+              {
+                "writerStart": -331.365,
+                "reserved": -226.8756,
+                "dispatch": -200.9671,
+                "read": 7.4011,
+                "flushed": 13.0834,
+                "start": -873.0776,
+                "client": 10.5893,
+                "upstream": 0.0,
+                "last": 1012.9739
+              },
+              {
+                "writerStart": -327.9739,
+                "reserved": -240.1154,
+                "dispatch": -180.5365,
+                "read": 3.4318,
+                "flushed": 11.0744,
+                "start": -971.4694,
+                "client": 6.5434,
+                "upstream": 0.0,
+                "last": 1018.3552
+              },
+              {
+                "writerStart": -155.2835,
+                "reserved": -84.137,
+                "dispatch": -53.0813,
+                "read": 3.308,
+                "flushed": 7.5217,
+                "start": -629.5679,
+                "client": 5.636,
+                "upstream": 0.0,
+                "last": 1019.9311
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.165,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75184,
+                60679,
+                185280
+              ]
+            ],
+            "maxGap": 0.6,
+            "minFreeKiB": 182836,
+            "peakRssKiB": 75196,
+            "peakPssKiB": 60681,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -167.6055,
+                "reserved": -57.3031,
+                "dispatch": -34.621,
+                "read": 17.6443,
+                "flushed": 19.1094,
+                "start": -605.1865,
+                "client": 20.6245,
+                "upstream": 0.0,
+                "last": 1009.3574
+              },
+              {
+                "writerStart": -279.1167,
+                "reserved": -217.9276,
+                "dispatch": -216.2611,
+                "read": 9.9744,
+                "flushed": 12.7601,
+                "start": -998.081,
+                "client": 23.97,
+                "upstream": 0.0,
+                "last": 1017.4575
+              },
+              {
+                "writerStart": -199.0461,
+                "reserved": -141.7771,
+                "dispatch": -123.6771,
+                "read": 3.8906,
+                "flushed": 6.1326,
+                "start": -871.1368,
+                "client": 12.4538,
+                "upstream": 0.0,
+                "last": 1010.1758
+              },
+              {
+                "writerStart": -161.0044,
+                "reserved": -40.5574,
+                "dispatch": -15.053,
+                "read": 8.5891,
+                "flushed": 33.2105,
+                "start": -714.2036,
+                "client": 13.2191,
+                "upstream": 0.0,
+                "last": 1017.1156
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-5",
+      "stage": "before",
+      "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+      "completedCases": 116,
+      "failure": "dualStreamOverlap",
+      "videoPreflight": {
+        "vinFrames": 460,
+        "encodedFrames": 425
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.067,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48272,
+                41941,
+                199976
+              ]
+            ],
+            "maxGap": 0.067,
+            "minFreeKiB": 199976,
+            "peakRssKiB": 48276,
+            "peakPssKiB": 41947,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.037,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48280,
+                41944,
+                200100
+              ]
+            ],
+            "maxGap": 0.037,
+            "minFreeKiB": 200100,
+            "peakRssKiB": 48280,
+            "peakPssKiB": 41951,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.068,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48280,
+                41951,
+                200300
+              ]
+            ],
+            "maxGap": 0.044,
+            "minFreeKiB": 200084,
+            "peakRssKiB": 48280,
+            "peakPssKiB": 41951,
+            "cpuSeconds": 0.04,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.031,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48304,
+                41974,
+                200120
+              ]
+            ],
+            "maxGap": 0.031,
+            "minFreeKiB": 200112,
+            "peakRssKiB": 48304,
+            "peakPssKiB": 41974,
+            "cpuSeconds": 0.0,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.071,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                51936,
+                43176,
+                200084
+              ]
+            ],
+            "maxGap": 0.071,
+            "minFreeKiB": 199380,
+            "peakRssKiB": 53168,
+            "peakPssKiB": 43695,
+            "cpuSeconds": 0.04,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.069,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53556,
+                43950,
+                199044
+              ]
+            ],
+            "maxGap": 0.069,
+            "minFreeKiB": 198344,
+            "peakRssKiB": 53776,
+            "peakPssKiB": 44109,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.729,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                73936,
+                59429,
+                186684
+              ]
+            ],
+            "maxGap": 0.599,
+            "minFreeKiB": 184504,
+            "peakRssKiB": 74136,
+            "peakPssKiB": 59620,
+            "cpuSeconds": 0.47,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -127.6098,
+                "reserved": -56.2999,
+                "dispatch": -55.1626,
+                "read": 11.8737,
+                "flushed": 15.5953,
+                "start": -319.6116,
+                "client": 14.0885,
+                "upstream": 0.0,
+                "last": 188.356
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.572,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74136,
+                59622,
+                185160
+              ]
+            ],
+            "maxGap": 0.304,
+            "minFreeKiB": 184552,
+            "peakRssKiB": 74136,
+            "peakPssKiB": 59622,
+            "cpuSeconds": 0.37,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -106.3408,
+                "reserved": -46.0412,
+                "dispatch": -41.7747,
+                "read": 5.5617,
+                "flushed": 6.9244,
+                "start": -333.8507,
+                "client": 9.8213,
+                "upstream": 0.0,
+                "last": 164.5511
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.641,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74136,
+                59623,
+                184996
+              ]
+            ],
+            "maxGap": 0.398,
+            "minFreeKiB": 184308,
+            "peakRssKiB": 74224,
+            "peakPssKiB": 59707,
+            "cpuSeconds": 0.39,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -182.9535,
+                "reserved": -62.494,
+                "dispatch": -34.1734,
+                "read": 7.9011,
+                "flushed": 31.1067,
+                "start": -356.2184,
+                "client": 23.0842,
+                "upstream": 0.0,
+                "last": 155.7574
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.921,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74256,
+                59739,
+                185044
+              ]
+            ],
+            "maxGap": 0.619,
+            "minFreeKiB": 184772,
+            "peakRssKiB": 74280,
+            "peakPssKiB": 59763,
+            "cpuSeconds": 0.6,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -193.7978,
+                "reserved": -136.1601,
+                "dispatch": -109.006,
+                "read": 75.1064,
+                "flushed": 85.6887,
+                "start": -563.2665,
+                "client": 78.3298,
+                "upstream": 0.0,
+                "last": 158.6009
+              },
+              {
+                "writerStart": -112.6485,
+                "reserved": -32.3536,
+                "dispatch": -30.3702,
+                "read": 8.5992,
+                "flushed": 10.6675,
+                "start": -396.551,
+                "client": 11.969,
+                "upstream": 0.0,
+                "last": 165.8612
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.897,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74288,
+                59772,
+                184908
+              ]
+            ],
+            "maxGap": 0.554,
+            "minFreeKiB": 184260,
+            "peakRssKiB": 74300,
+            "peakPssKiB": 59785,
+            "cpuSeconds": 0.61,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -105.7827,
+                "reserved": -60.0957,
+                "dispatch": -39.3842,
+                "read": 15.4538,
+                "flushed": 26.5496,
+                "start": -342.6506,
+                "client": 28.3551,
+                "upstream": 0.0,
+                "last": 157.8848
+              },
+              {
+                "writerStart": -153.25,
+                "reserved": -52.1572,
+                "dispatch": -49.0524,
+                "read": 5.0613,
+                "flushed": 9.2663,
+                "start": -433.3493,
+                "client": 8.144,
+                "upstream": 0.0,
+                "last": 189.3166
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.753,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74296,
+                59785,
+                184112
+              ]
+            ],
+            "maxGap": 0.504,
+            "minFreeKiB": 184112,
+            "peakRssKiB": 74444,
+            "peakPssKiB": 59929,
+            "cpuSeconds": 0.57,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -82.1758,
+                "reserved": -45.4773,
+                "dispatch": -42.8478,
+                "read": 53.1365,
+                "flushed": 59.2711,
+                "start": -423.3825,
+                "client": 58.0672,
+                "upstream": 0.0,
+                "last": 181.0581
+              },
+              {
+                "writerStart": -123.0202,
+                "reserved": -81.1919,
+                "dispatch": -23.5176,
+                "read": 19.7169,
+                "flushed": 21.1781,
+                "start": -506.7628,
+                "client": 24.4944,
+                "upstream": 0.0,
+                "last": 163.3395
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.177,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74468,
+                59966,
+                184968
+              ]
+            ],
+            "maxGap": 0.59,
+            "minFreeKiB": 184968,
+            "peakRssKiB": 74840,
+            "peakPssKiB": 60338,
+            "cpuSeconds": 1.07,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -206.9766,
+                "reserved": -149.3499,
+                "dispatch": -148.0608,
+                "read": 30.8102,
+                "flushed": 34.637,
+                "start": -616.8602,
+                "client": 35.8797,
+                "upstream": 0.0,
+                "last": 156.1358
+              },
+              {
+                "writerStart": -233.2582,
+                "reserved": -185.6647,
+                "dispatch": -172.1147,
+                "read": 13.9286,
+                "flushed": 17.7426,
+                "start": -740.1125,
+                "client": 19.2978,
+                "upstream": 0.0,
+                "last": 169.1018
+              },
+              {
+                "writerStart": -85.8408,
+                "reserved": -49.7001,
+                "dispatch": -32.2384,
+                "read": 4.9698,
+                "flushed": 6.8513,
+                "start": -471.5998,
+                "client": 10.7016,
+                "upstream": 0.0,
+                "last": 161.001
+              },
+              {
+                "writerStart": -251.6722,
+                "reserved": -209.1852,
+                "dispatch": -198.9141,
+                "read": 15.4228,
+                "flushed": 16.8468,
+                "start": -740.1605,
+                "client": 17.9493,
+                "upstream": 0.0,
+                "last": 168.6265
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.425,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74848,
+                60337,
+                185320
+              ]
+            ],
+            "maxGap": 0.72,
+            "minFreeKiB": 183572,
+            "peakRssKiB": 75124,
+            "peakPssKiB": 60607,
+            "cpuSeconds": 1.06,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -166.2795,
+                "reserved": -73.9887,
+                "dispatch": -72.8105,
+                "read": 38.0173,
+                "flushed": 43.9569,
+                "start": -799.3852,
+                "client": 42.5741,
+                "upstream": 0.0,
+                "last": 164.966
+              },
+              {
+                "writerStart": -102.396,
+                "reserved": -33.5721,
+                "dispatch": -30.9567,
+                "read": 14.7056,
+                "flushed": 35.1414,
+                "start": -554.184,
+                "client": 25.3849,
+                "upstream": 0.0,
+                "last": 163.7272
+              },
+              {
+                "writerStart": -98.8336,
+                "reserved": -49.3645,
+                "dispatch": -46.7538,
+                "read": 20.0808,
+                "flushed": 25.0401,
+                "start": -675.6,
+                "client": 26.5158,
+                "upstream": 0.0,
+                "last": 166.7099
+              },
+              {
+                "writerStart": -119.4495,
+                "reserved": -51.2881,
+                "dispatch": -48.0923,
+                "read": 4.3325,
+                "flushed": 11.0426,
+                "start": -488.7341,
+                "client": 9.278,
+                "upstream": 0.0,
+                "last": 164.2815
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.52,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75124,
+                60607,
+                184140
+              ]
+            ],
+            "maxGap": 0.614,
+            "minFreeKiB": 183244,
+            "peakRssKiB": 75264,
+            "peakPssKiB": 60747,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -167.3524,
+                "reserved": -100.9379,
+                "dispatch": -96.1949,
+                "read": 57.738,
+                "flushed": 59.871,
+                "start": -650.4736,
+                "client": 61.3594,
+                "upstream": 0.0,
+                "last": 161.2044
+              },
+              {
+                "writerStart": -131.0519,
+                "reserved": -56.4433,
+                "dispatch": -54.665,
+                "read": 20.7718,
+                "flushed": 28.5798,
+                "start": -690.8316,
+                "client": 25.2421,
+                "upstream": 0.0,
+                "last": 155.0577
+              },
+              {
+                "writerStart": -152.2043,
+                "reserved": -71.2202,
+                "dispatch": -58.9881,
+                "read": 9.1824,
+                "flushed": 10.4671,
+                "start": -470.5553,
+                "client": 12.319,
+                "upstream": 0.0,
+                "last": 157.0499
+              },
+              {
+                "writerStart": -115.4693,
+                "reserved": -42.5232,
+                "dispatch": -41.0396,
+                "read": 14.7861,
+                "flushed": 15.891,
+                "start": -508.6573,
+                "client": 19.2188,
+                "upstream": 0.0,
+                "last": 182.1741
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.1,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75264,
+                60747,
+                183896
+              ]
+            ],
+            "maxGap": 0.69,
+            "minFreeKiB": 183520,
+            "peakRssKiB": 75320,
+            "peakPssKiB": 60810,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -273.2746,
+                "reserved": -200.1339,
+                "dispatch": -180.7646,
+                "read": 22.8363,
+                "flushed": 33.8534,
+                "start": -888.4288,
+                "client": 29.4154,
+                "upstream": 0.0,
+                "last": 1011.5615
+              },
+              {
+                "writerStart": -136.7639,
+                "reserved": -58.3814,
+                "dispatch": -34.7016,
+                "read": 22.8102,
+                "flushed": 32.3215,
+                "start": -495.7944,
+                "client": 25.6594,
+                "upstream": 0.0,
+                "last": 1009.7528
+              },
+              {
+                "writerStart": -143.8959,
+                "reserved": -56.3345,
+                "dispatch": -51.9634,
+                "read": 6.3564,
+                "flushed": 8.9048,
+                "start": -576.281,
+                "client": 11.0764,
+                "upstream": 0.0,
+                "last": 1018.8095
+              },
+              {
+                "writerStart": -273.9626,
+                "reserved": -186.7565,
+                "dispatch": -175.8857,
+                "read": 8.2306,
+                "flushed": 15.3995,
+                "start": -800.9715,
+                "client": 12.425,
+                "upstream": 0.0,
+                "last": 1043.9742
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.168,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75312,
+                60810,
+                185404
+              ]
+            ],
+            "maxGap": 0.65,
+            "minFreeKiB": 183832,
+            "peakRssKiB": 75364,
+            "peakPssKiB": 60855,
+            "cpuSeconds": 1.12,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -172.8626,
+                "reserved": -92.3642,
+                "dispatch": -66.2498,
+                "read": 12.7043,
+                "flushed": 18.639,
+                "start": -533.3357,
+                "client": 15.7853,
+                "upstream": 0.0,
+                "last": 1006.1535
+              },
+              {
+                "writerStart": -216.074,
+                "reserved": -143.5639,
+                "dispatch": -108.8833,
+                "read": 8.1209,
+                "flushed": 15.3139,
+                "start": -702.2526,
+                "client": 11.3693,
+                "upstream": 0.0,
+                "last": 1012.1169
+              },
+              {
+                "writerStart": -152.8984,
+                "reserved": -70.1127,
+                "dispatch": -44.4085,
+                "read": 6.0388,
+                "flushed": 8.6723,
+                "start": -420.6947,
+                "client": 9.6155,
+                "upstream": 0.0,
+                "last": 1015.1395
+              },
+              {
+                "writerStart": -253.6284,
+                "reserved": -204.3427,
+                "dispatch": -174.6938,
+                "read": 3.1919,
+                "flushed": 18.24,
+                "start": -688.7709,
+                "client": 9.4511,
+                "upstream": 0.0,
+                "last": 1033.3669
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.855,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75356,
+                60837,
+                183500
+              ]
+            ],
+            "maxGap": 0.641,
+            "minFreeKiB": 183296,
+            "peakRssKiB": 75368,
+            "peakPssKiB": 60851,
+            "cpuSeconds": 0.96,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -178.5728,
+                "reserved": -56.7122,
+                "dispatch": -55.3038,
+                "read": 21.0207,
+                "flushed": 26.236,
+                "start": -546.8915,
+                "client": 24.8406,
+                "upstream": 0.0,
+                "last": 1007.7526
+              },
+              {
+                "writerStart": -135.1293,
+                "reserved": -26.9371,
+                "dispatch": -25.0965,
+                "read": 26.4242,
+                "flushed": 29.4112,
+                "start": -638.4583,
+                "client": 30.9389,
+                "upstream": 0.0,
+                "last": 1016.7217
+              },
+              {
+                "writerStart": -224.4637,
+                "reserved": -159.4791,
+                "dispatch": -157.141,
+                "read": 15.6447,
+                "flushed": 16.8433,
+                "start": -849.2038,
+                "client": 21.0072,
+                "upstream": 0.0,
+                "last": 1017.1936
+              },
+              {
+                "writerStart": -231.0,
+                "reserved": -195.1822,
+                "dispatch": -186.3278,
+                "read": 15.4713,
+                "flushed": 21.4599,
+                "start": -935.4476,
+                "client": 20.4185,
+                "upstream": 0.0,
+                "last": 1019.4832
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-7",
+      "stage": "after",
+      "manifest": "a21f74b85c3309cae926aa1b5cfd42f18955f0ac16164a608f047d23459bcc26",
+      "completedCases": 116,
+      "failure": {
+        "category": "WorkloadError",
+        "reason": "short workload incomplete",
+        "counts": {
+          "archiveGaps": 0,
+          "handler": 1,
+          "idleCloses": 1,
+          "resetBeforeNext": 0
+        }
+      },
+      "videoPreflight": {
+        "vinFrames": 460,
+        "encodedFrames": 424
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.059,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48632,
+                42297,
+                198384
+              ]
+            ],
+            "maxGap": 0.059,
+            "minFreeKiB": 198384,
+            "peakRssKiB": 48636,
+            "peakPssKiB": 42302,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.064,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48644,
+                42310,
+                198476
+              ]
+            ],
+            "maxGap": 0.064,
+            "minFreeKiB": 198348,
+            "peakRssKiB": 48644,
+            "peakPssKiB": 42310,
+            "cpuSeconds": 0.03,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.1,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48644,
+                42309,
+                198288
+              ]
+            ],
+            "maxGap": 0.071,
+            "minFreeKiB": 198152,
+            "peakRssKiB": 48644,
+            "peakPssKiB": 42311,
+            "cpuSeconds": 0.04,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.053,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48672,
+                42334,
+                198400
+              ]
+            ],
+            "maxGap": 0.053,
+            "minFreeKiB": 197976,
+            "peakRssKiB": 52388,
+            "peakPssKiB": 43580,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.071,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53536,
+                44077,
+                197304
+              ]
+            ],
+            "maxGap": 0.071,
+            "minFreeKiB": 196968,
+            "peakRssKiB": 53772,
+            "peakPssKiB": 44210,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.063,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                54192,
+                44523,
+                196704
+              ]
+            ],
+            "maxGap": 0.063,
+            "minFreeKiB": 196448,
+            "peakRssKiB": 54480,
+            "peakPssKiB": 44704,
+            "cpuSeconds": 0.03,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.833,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74328,
+                59802,
+                185920
+              ]
+            ],
+            "maxGap": 0.574,
+            "minFreeKiB": 185724,
+            "peakRssKiB": 74612,
+            "peakPssKiB": 60084,
+            "cpuSeconds": 0.49,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -198.7986,
+                "reserved": -103.2852,
+                "dispatch": -73.1776,
+                "read": 5.1055,
+                "flushed": 13.9968,
+                "start": -462.7397,
+                "client": 8.127,
+                "upstream": 0.0,
+                "last": 157.5684
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.6,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74612,
+                60084,
+                185316
+              ]
+            ],
+            "maxGap": 0.509,
+            "minFreeKiB": 185316,
+            "peakRssKiB": 74624,
+            "peakPssKiB": 60098,
+            "cpuSeconds": 0.39,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -146.9097,
+                "reserved": -107.1941,
+                "dispatch": -26.3288,
+                "read": 68.4274,
+                "flushed": 81.5524,
+                "start": -365.3902,
+                "client": 72.2211,
+                "upstream": 0.0,
+                "last": 157.9011
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.629,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74624,
+                60096,
+                185340
+              ]
+            ],
+            "maxGap": 0.41,
+            "minFreeKiB": 185340,
+            "peakRssKiB": 74712,
+            "peakPssKiB": 60183,
+            "cpuSeconds": 0.39,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -172.6773,
+                "reserved": -107.6699,
+                "dispatch": -46.8405,
+                "read": 31.475,
+                "flushed": 36.8281,
+                "start": -435.6998,
+                "client": 35.1703,
+                "upstream": 0.0,
+                "last": 157.3968
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.833,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74744,
+                60215,
+                185364
+              ]
+            ],
+            "maxGap": 0.621,
+            "minFreeKiB": 185108,
+            "peakRssKiB": 74816,
+            "peakPssKiB": 60288,
+            "cpuSeconds": 0.62,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -184.9153,
+                "reserved": -78.5098,
+                "dispatch": -65.7526,
+                "read": 77.9967,
+                "flushed": 79.3803,
+                "start": -391.1422,
+                "client": 80.707,
+                "upstream": 0.0,
+                "last": 194.4802
+              },
+              {
+                "writerStart": -383.2293,
+                "reserved": -276.8238,
+                "dispatch": -243.1505,
+                "read": 7.0883,
+                "flushed": 17.136,
+                "start": -602.1381,
+                "client": 12.4268,
+                "upstream": 0.0,
+                "last": 171.7425
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.843,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74816,
+                60294,
+                185576
+              ]
+            ],
+            "maxGap": 0.453,
+            "minFreeKiB": 185576,
+            "peakRssKiB": 74840,
+            "peakPssKiB": 60328,
+            "cpuSeconds": 0.57,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -130.7088,
+                "reserved": -66.9781,
+                "dispatch": -60.3951,
+                "read": 77.5457,
+                "flushed": 81.4872,
+                "start": -403.6704,
+                "client": 82.8748,
+                "upstream": 0.0,
+                "last": 166.8166
+              },
+              {
+                "writerStart": -228.2866,
+                "reserved": -71.2403,
+                "dispatch": -59.3548,
+                "read": 42.9673,
+                "flushed": 46.2184,
+                "start": -588.4387,
+                "client": 48.9916,
+                "upstream": 0.0,
+                "last": 166.5419
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.998,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74840,
+                60328,
+                187752
+              ]
+            ],
+            "maxGap": 0.58,
+            "minFreeKiB": 185664,
+            "peakRssKiB": 74996,
+            "peakPssKiB": 60465,
+            "cpuSeconds": 0.68,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -178.404,
+                "reserved": -84.1878,
+                "dispatch": -79.0284,
+                "read": 31.8249,
+                "flushed": 35.9961,
+                "start": -416.845,
+                "client": 35.2083,
+                "upstream": 0.0,
+                "last": 167.387
+              },
+              {
+                "writerStart": -150.684,
+                "reserved": -56.4678,
+                "dispatch": -53.2244,
+                "read": 17.838,
+                "flushed": 25.428,
+                "start": -384.7395,
+                "client": 22.2467,
+                "upstream": 0.0,
+                "last": 159.1968
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.204,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74996,
+                60476,
+                185376
+              ]
+            ],
+            "maxGap": 0.589,
+            "minFreeKiB": 185376,
+            "peakRssKiB": 75104,
+            "peakPssKiB": 60579,
+            "cpuSeconds": 0.99,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -332.1322,
+                "reserved": -268.7002,
+                "dispatch": -262.616,
+                "read": 54.5295,
+                "flushed": 58.4597,
+                "start": -708.2438,
+                "client": 57.2904,
+                "upstream": 0.0,
+                "last": 154.2657
+              },
+              {
+                "writerStart": -264.3737,
+                "reserved": -200.9417,
+                "dispatch": -192.788,
+                "read": 72.0473,
+                "flushed": 108.0703,
+                "start": -604.963,
+                "client": 74.2138,
+                "upstream": 0.0,
+                "last": 174.7587
+              },
+              {
+                "writerStart": -93.6816,
+                "reserved": -30.2496,
+                "dispatch": -26.7578,
+                "read": 27.3443,
+                "flushed": 42.0702,
+                "start": -472.6698,
+                "client": 35.1759,
+                "upstream": 0.0,
+                "last": 159.5267
+              },
+              {
+                "writerStart": -149.5952,
+                "reserved": -86.1631,
+                "dispatch": -67.5438,
+                "read": 12.8159,
+                "flushed": 17.182,
+                "start": -483.3114,
+                "client": 14.9297,
+                "upstream": 0.0,
+                "last": 181.612
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.456,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75104,
+                60575,
+                185588
+              ]
+            ],
+            "maxGap": 0.68,
+            "minFreeKiB": 184860,
+            "peakRssKiB": 75136,
+            "peakPssKiB": 60608,
+            "cpuSeconds": 1.04,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -402.5348,
+                "reserved": -315.3823,
+                "dispatch": -276.3569,
+                "read": 47.3841,
+                "flushed": 50.8959,
+                "start": -792.3525,
+                "client": 50.0975,
+                "upstream": 0.0,
+                "last": 152.2338
+              },
+              {
+                "writerStart": -379.0267,
+                "reserved": -291.8743,
+                "dispatch": -246.4955,
+                "read": 62.7354,
+                "flushed": 70.4561,
+                "start": -766.8314,
+                "client": 67.3933,
+                "upstream": 0.0,
+                "last": 171.0399
+              },
+              {
+                "writerStart": -379.9822,
+                "reserved": -292.8297,
+                "dispatch": -249.3729,
+                "read": 32.8296,
+                "flushed": 54.3054,
+                "start": -763.1647,
+                "client": 38.6133,
+                "upstream": 0.0,
+                "last": 158.7621
+              },
+              {
+                "writerStart": -155.8701,
+                "reserved": -68.7176,
+                "dispatch": -35.0163,
+                "read": 19.448,
+                "flushed": 24.4755,
+                "start": -549.1721,
+                "client": 21.573,
+                "upstream": 0.0,
+                "last": 204.4213
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.246,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75128,
+                60599,
+                185368
+              ]
+            ],
+            "maxGap": 0.641,
+            "minFreeKiB": 185024,
+            "peakRssKiB": 75136,
+            "peakPssKiB": 60608,
+            "cpuSeconds": 1.03,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -354.972,
+                "reserved": -262.0095,
+                "dispatch": -227.7802,
+                "read": 69.0258,
+                "flushed": 77.8314,
+                "start": -618.0226,
+                "client": 73.8216,
+                "upstream": 0.0,
+                "last": 154.7601
+              },
+              {
+                "writerStart": -193.9859,
+                "reserved": -101.0234,
+                "dispatch": -54.4561,
+                "read": 62.9431,
+                "flushed": 64.6715,
+                "start": -462.623,
+                "client": 66.1532,
+                "upstream": 0.0,
+                "last": 163.161
+              },
+              {
+                "writerStart": -479.8725,
+                "reserved": -386.91,
+                "dispatch": -333.5579,
+                "read": 31.0805,
+                "flushed": 32.6105,
+                "start": -743.6479,
+                "client": 34.031,
+                "upstream": 0.0,
+                "last": 156.8914
+              },
+              {
+                "writerStart": -429.73,
+                "reserved": -336.7675,
+                "dispatch": -288.5861,
+                "read": 7.9371,
+                "flushed": 14.1771,
+                "start": -697.2546,
+                "client": 15.6753,
+                "upstream": 0.0,
+                "last": 161.063
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.057,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75136,
+                60608,
+                185316
+              ]
+            ],
+            "maxGap": 0.651,
+            "minFreeKiB": 184528,
+            "peakRssKiB": 75224,
+            "peakPssKiB": 60712,
+            "cpuSeconds": 1.03,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -112.2861,
+                "reserved": -47.9476,
+                "dispatch": -43.7215,
+                "read": 39.1763,
+                "flushed": 43.5595,
+                "start": -562.7504,
+                "client": 45.8756,
+                "upstream": 0.0,
+                "last": 1022.7255
+              },
+              {
+                "writerStart": -360.0995,
+                "reserved": -272.1585,
+                "dispatch": -223.1161,
+                "read": 14.1025,
+                "flushed": 32.4596,
+                "start": -890.6629,
+                "client": 34.0503,
+                "upstream": 0.0,
+                "last": 1015.6
+              },
+              {
+                "writerStart": -111.5156,
+                "reserved": -47.1772,
+                "dispatch": -44.0274,
+                "read": 24.175,
+                "flushed": 32.1584,
+                "start": -565.0094,
+                "client": 26.3477,
+                "upstream": 0.0,
+                "last": 1024.4681
+              },
+              {
+                "writerStart": -329.3226,
+                "reserved": -241.3816,
+                "dispatch": -219.3301,
+                "read": 4.3102,
+                "flushed": 5.6075,
+                "start": -851.0379,
+                "client": 8.8599,
+                "upstream": 0.0,
+                "last": 1016.8085
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.977,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75220,
+                60707,
+                187176
+              ]
+            ],
+            "maxGap": 0.669,
+            "minFreeKiB": 184728,
+            "peakRssKiB": 75456,
+            "peakPssKiB": 60930,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -201.0248,
+                "reserved": -125.3784,
+                "dispatch": -75.8697,
+                "read": 54.38,
+                "flushed": 80.3153,
+                "start": -585.154,
+                "client": 58.4634,
+                "upstream": 0.0,
+                "last": 1010.5803
+              },
+              {
+                "writerStart": -452.6682,
+                "reserved": -377.0218,
+                "dispatch": -315.9283,
+                "read": 28.8743,
+                "flushed": 30.3069,
+                "start": -833.1437,
+                "client": 32.175,
+                "upstream": 0.0,
+                "last": 1012.0582
+              },
+              {
+                "writerStart": -201.7749,
+                "reserved": -126.1285,
+                "dispatch": -89.1599,
+                "read": 3.829,
+                "flushed": 25.5249,
+                "start": -594.1343,
+                "client": 23.4613,
+                "upstream": 0.0,
+                "last": 1016.5959
+              },
+              {
+                "writerStart": -371.5584,
+                "reserved": -318.4144,
+                "dispatch": -277.3483,
+                "read": 13.155,
+                "flushed": 15.9002,
+                "start": -821.0319,
+                "client": 16.9077,
+                "upstream": 0.0,
+                "last": 1010.7212
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.906,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75452,
+                60924,
+                185216
+              ]
+            ],
+            "maxGap": 0.64,
+            "minFreeKiB": 184596,
+            "peakRssKiB": 75640,
+            "peakPssKiB": 61111,
+            "cpuSeconds": 0.95,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -121.1313,
+                "reserved": -72.6941,
+                "dispatch": -48.0836,
+                "read": 59.1591,
+                "flushed": 62.4748,
+                "start": -457.8386,
+                "client": 66.2351,
+                "upstream": 0.0,
+                "last": 1004.2457
+              },
+              {
+                "writerStart": -115.0668,
+                "reserved": -66.6296,
+                "dispatch": -55.9498,
+                "read": 59.0948,
+                "flushed": 63.9267,
+                "start": -461.9255,
+                "client": 65.7806,
+                "upstream": 0.0,
+                "last": 1008.5359
+              },
+              {
+                "writerStart": -332.3564,
+                "reserved": -251.1278,
+                "dispatch": -228.3818,
+                "read": 8.301,
+                "flushed": 10.0075,
+                "start": -719.7097,
+                "client": 12.325,
+                "upstream": 0.0,
+                "last": 1002.9493
+              },
+              {
+                "writerStart": -360.7149,
+                "reserved": -312.2777,
+                "dispatch": -290.569,
+                "read": 7.1077,
+                "flushed": 8.6757,
+                "start": -703.4742,
+                "client": 10.252,
+                "upstream": 0.0,
+                "last": 1002.4414
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-8",
+      "stage": "before",
+      "manifest": "a21f74b85c3309cae926aa1b5cfd42f18955f0ac16164a608f047d23459bcc26",
+      "completedCases": 116,
+      "failure": "dualStreamOverlap",
+      "videoPreflight": {
+        "vinFrames": 460,
+        "encodedFrames": 426
+      },
+      "windows": [
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.094,
+            "samples": 3,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48568,
+                42240,
+                201384
+              ]
+            ],
+            "maxGap": 0.092,
+            "minFreeKiB": 201384,
+            "peakRssKiB": 48576,
+            "peakPssKiB": 42241,
+            "cpuSeconds": 0.03,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.109,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48576,
+                42243,
+                202616
+              ]
+            ],
+            "maxGap": 0.109,
+            "minFreeKiB": 202296,
+            "peakRssKiB": 48576,
+            "peakPssKiB": 42243,
+            "cpuSeconds": 0.05,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "disabled",
+          "metrics": {
+            "duration": 0.059,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48584,
+                42251,
+                202176
+              ]
+            ],
+            "maxGap": 0.059,
+            "minFreeKiB": 201936,
+            "peakRssKiB": 48584,
+            "peakPssKiB": 42251,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.031,
+            "samples": 2,
+            "minProcesses": 2,
+            "trend": [
+              [
+                0.0,
+                48604,
+                42270,
+                201184
+              ]
+            ],
+            "maxGap": 0.031,
+            "minFreeKiB": 201120,
+            "peakRssKiB": 48608,
+            "peakPssKiB": 42270,
+            "cpuSeconds": 0.01,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.071,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                53252,
+                43911,
+                200068
+              ]
+            ],
+            "maxGap": 0.071,
+            "minFreeKiB": 199956,
+            "peakRssKiB": 53600,
+            "peakPssKiB": 44090,
+            "cpuSeconds": 0.02,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "idle",
+          "metrics": {
+            "duration": 0.173,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                54104,
+                44434,
+                199536
+              ]
+            ],
+            "maxGap": 0.164,
+            "minFreeKiB": 199024,
+            "peakRssKiB": 54460,
+            "peakPssKiB": 44689,
+            "cpuSeconds": 0.06,
+            "video": true,
+            "errors": 0,
+            "completed": 0,
+            "concurrency": 0,
+            "batches": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "observations": 0,
+            "closest": []
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.781,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                74820,
+                60308,
+                186000
+              ]
+            ],
+            "maxGap": 0.662,
+            "minFreeKiB": 186000,
+            "peakRssKiB": 75024,
+            "peakPssKiB": 60512,
+            "cpuSeconds": 0.52,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -96.4827,
+                "reserved": -32.6667,
+                "dispatch": -30.4496,
+                "read": 11.2523,
+                "flushed": 13.0249,
+                "start": -383.8877,
+                "client": 16.3469,
+                "upstream": 0.0,
+                "last": 156.4422
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.415,
+            "samples": 2,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75028,
+                60516,
+                187392
+              ]
+            ],
+            "maxGap": 0.415,
+            "minFreeKiB": 187296,
+            "peakRssKiB": 75040,
+            "peakPssKiB": 60516,
+            "cpuSeconds": 0.34,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -104.8319,
+                "reserved": -30.2299,
+                "dispatch": -11.5368,
+                "read": 11.8415,
+                "flushed": 13.9366,
+                "start": -265.6408,
+                "client": 15.392,
+                "upstream": 0.0,
+                "last": 160.2633
+              }
+            ]
+          }
+        },
+        {
+          "window": "load1",
+          "metrics": {
+            "duration": 0.71,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75040,
+                60515,
+                187084
+              ]
+            ],
+            "maxGap": 0.603,
+            "minFreeKiB": 185556,
+            "peakRssKiB": 75140,
+            "peakPssKiB": 60610,
+            "cpuSeconds": 0.44,
+            "video": true,
+            "errors": 0,
+            "completed": 1,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 1,
+            "closest": [
+              {
+                "writerStart": -158.289,
+                "reserved": -94.4434,
+                "dispatch": -51.4188,
+                "read": 6.5272,
+                "flushed": 13.8077,
+                "start": -358.3811,
+                "client": 10.0302,
+                "upstream": 0.0,
+                "last": 166.6547
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.916,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75172,
+                60647,
+                186936
+              ]
+            ],
+            "maxGap": 0.57,
+            "minFreeKiB": 184416,
+            "peakRssKiB": 75312,
+            "peakPssKiB": 60784,
+            "cpuSeconds": 0.65,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -244.7453,
+                "reserved": -190.2009,
+                "dispatch": -166.5066,
+                "read": 13.2206,
+                "flushed": 16.3351,
+                "start": -606.0099,
+                "client": 20.3502,
+                "upstream": 0.0,
+                "last": 162.6039
+              },
+              {
+                "writerStart": -125.6077,
+                "reserved": -30.9386,
+                "dispatch": -26.2786,
+                "read": 5.6879,
+                "flushed": 12.1482,
+                "start": -413.8921,
+                "client": 10.6285,
+                "upstream": 0.0,
+                "last": 165.885
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 1.018,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75320,
+                60794,
+                184756
+              ]
+            ],
+            "maxGap": 0.603,
+            "minFreeKiB": 184756,
+            "peakRssKiB": 75420,
+            "peakPssKiB": 60892,
+            "cpuSeconds": 0.73,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -112.7591,
+                "reserved": -72.8765,
+                "dispatch": -51.8626,
+                "read": 20.7884,
+                "flushed": 25.6887,
+                "start": -378.9017,
+                "client": 24.3851,
+                "upstream": 0.0,
+                "last": 160.7304
+              },
+              {
+                "writerStart": -276.4063,
+                "reserved": -174.0376,
+                "dispatch": -91.156,
+                "read": 5.5893,
+                "flushed": 24.6455,
+                "start": -611.4744,
+                "client": 8.4771,
+                "upstream": 0.0,
+                "last": 153.4347
+              }
+            ]
+          }
+        },
+        {
+          "window": "load2",
+          "metrics": {
+            "duration": 0.729,
+            "samples": 3,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75420,
+                60892,
+                185056
+              ]
+            ],
+            "maxGap": 0.517,
+            "minFreeKiB": 184736,
+            "peakRssKiB": 75652,
+            "peakPssKiB": 61125,
+            "cpuSeconds": 0.6,
+            "video": true,
+            "errors": 0,
+            "completed": 2,
+            "concurrency": 1,
+            "batches": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "observations": 2,
+            "closest": [
+              {
+                "writerStart": -308.0614,
+                "reserved": -268.4377,
+                "dispatch": -258.7514,
+                "read": 14.0883,
+                "flushed": 23.1819,
+                "start": -543.6034,
+                "client": 19.7048,
+                "upstream": 0.0,
+                "last": 159.3228
+              },
+              {
+                "writerStart": -80.0901,
+                "reserved": -40.4664,
+                "dispatch": -33.396,
+                "read": 20.6353,
+                "flushed": 21.7336,
+                "start": -316.4498,
+                "client": 24.5872,
+                "upstream": 0.0,
+                "last": 190.4646
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.533,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75652,
+                61123,
+                184748
+              ]
+            ],
+            "maxGap": 0.641,
+            "minFreeKiB": 184200,
+            "peakRssKiB": 75760,
+            "peakPssKiB": 61248,
+            "cpuSeconds": 1.19,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 2,
+            "batches": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -264.9416,
+                "reserved": -181.3583,
+                "dispatch": -179.6921,
+                "read": 62.7058,
+                "flushed": 67.3516,
+                "start": -745.1964,
+                "client": 70.2956,
+                "upstream": 0.0,
+                "last": 156.044
+              },
+              {
+                "writerStart": -130.7336,
+                "reserved": -58.842,
+                "dispatch": -54.5116,
+                "read": 68.3331,
+                "flushed": 69.8258,
+                "start": -529.5419,
+                "client": 71.6355,
+                "upstream": 0.0,
+                "last": 165.2865
+              },
+              {
+                "writerStart": -308.2074,
+                "reserved": -236.3158,
+                "dispatch": -233.0646,
+                "read": 47.8819,
+                "flushed": 55.9448,
+                "start": -716.8833,
+                "client": 54.7767,
+                "upstream": 0.0,
+                "last": 172.1153
+              },
+              {
+                "writerStart": -87.5306,
+                "reserved": -15.639,
+                "dispatch": -13.6862,
+                "read": 36.1149,
+                "flushed": 37.5133,
+                "start": -496.96,
+                "client": 39.2469,
+                "upstream": 0.0,
+                "last": 164.9624
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.073,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75760,
+                61248,
+                186332
+              ]
+            ],
+            "maxGap": 0.516,
+            "minFreeKiB": 185768,
+            "peakRssKiB": 75816,
+            "peakPssKiB": 61304,
+            "cpuSeconds": 0.92,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -385.3094,
+                "reserved": -319.7768,
+                "dispatch": -295.7321,
+                "read": 47.6916,
+                "flushed": 48.9476,
+                "start": -759.3886,
+                "client": 50.1376,
+                "upstream": 0.0,
+                "last": 159.7714
+              },
+              {
+                "writerStart": -383.5447,
+                "reserved": -318.0122,
+                "dispatch": -291.6516,
+                "read": 31.4718,
+                "flushed": 49.0736,
+                "start": -761.3733,
+                "client": 36.1053,
+                "upstream": 0.0,
+                "last": 155.8325
+              },
+              {
+                "writerStart": -109.1206,
+                "reserved": -43.588,
+                "dispatch": -38.2923,
+                "read": 10.02,
+                "flushed": 11.586,
+                "start": -489.1079,
+                "client": 13.8172,
+                "upstream": 0.0,
+                "last": 173.2947
+              },
+              {
+                "writerStart": -156.0345,
+                "reserved": -90.502,
+                "dispatch": -69.7939,
+                "read": 39.9176,
+                "flushed": 44.8996,
+                "start": -527.2606,
+                "client": 43.5306,
+                "upstream": 0.0,
+                "last": 206.0746
+              }
+            ]
+          }
+        },
+        {
+          "window": "load4",
+          "metrics": {
+            "duration": 1.34,
+            "samples": 4,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75808,
+                61282,
+                185900
+              ]
+            ],
+            "maxGap": 0.616,
+            "minFreeKiB": 184216,
+            "peakRssKiB": 75832,
+            "peakPssKiB": 61306,
+            "cpuSeconds": 0.97,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 3,
+            "batches": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -243.1702,
+                "reserved": -151.8626,
+                "dispatch": -147.9165,
+                "read": 55.2282,
+                "flushed": 60.2399,
+                "start": -823.6528,
+                "client": 58.2031,
+                "upstream": 0.0,
+                "last": 163.5745
+              },
+              {
+                "writerStart": -153.4236,
+                "reserved": -57.7308,
+                "dispatch": -48.8642,
+                "read": 8.302,
+                "flushed": 18.1415,
+                "start": -629.4576,
+                "client": 14.1423,
+                "upstream": 0.0,
+                "last": 161.483
+              },
+              {
+                "writerStart": -341.0784,
+                "reserved": -245.3856,
+                "dispatch": -242.4155,
+                "read": 18.9863,
+                "flushed": 44.3028,
+                "start": -829.892,
+                "client": 45.4514,
+                "upstream": 0.0,
+                "last": 193.337
+              },
+              {
+                "writerStart": -157.4258,
+                "reserved": -61.733,
+                "dispatch": -56.1996,
+                "read": 28.4074,
+                "flushed": 29.8586,
+                "start": -636.7931,
+                "client": 33.3081,
+                "upstream": 0.0,
+                "last": 196.4191
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.226,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75832,
+                61304,
+                184456
+              ]
+            ],
+            "maxGap": 0.581,
+            "minFreeKiB": 183888,
+            "peakRssKiB": 75852,
+            "peakPssKiB": 61324,
+            "cpuSeconds": 1.01,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -431.3225,
+                "reserved": -298.016,
+                "dispatch": -245.0934,
+                "read": 54.4661,
+                "flushed": 64.7681,
+                "start": -913.4741,
+                "client": 56.893,
+                "upstream": 0.0,
+                "last": 1004.0874
+              },
+              {
+                "writerStart": -487.5713,
+                "reserved": -354.2648,
+                "dispatch": -323.9992,
+                "read": 15.4064,
+                "flushed": 23.6444,
+                "start": -964.9747,
+                "client": 25.9224,
+                "upstream": 0.0,
+                "last": 1010.1137
+              },
+              {
+                "writerStart": -475.4187,
+                "reserved": -342.1122,
+                "dispatch": -316.2497,
+                "read": 21.9171,
+                "flushed": 26.4353,
+                "start": -958.6837,
+                "client": 26.5467,
+                "upstream": 0.0,
+                "last": 1012.755
+              },
+              {
+                "writerStart": -273.5406,
+                "reserved": -140.2341,
+                "dispatch": -116.1341,
+                "read": 12.5128,
+                "flushed": 17.533,
+                "start": -754.8687,
+                "client": 16.8133,
+                "upstream": 0.0,
+                "last": 1011.4567
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 2.056,
+            "samples": 6,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75840,
+                61309,
+                183904
+              ]
+            ],
+            "maxGap": 0.64,
+            "minFreeKiB": 183904,
+            "peakRssKiB": 75852,
+            "peakPssKiB": 61336,
+            "cpuSeconds": 1.05,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -187.7007,
+                "reserved": -99.8424,
+                "dispatch": -83.0806,
+                "read": 12.5635,
+                "flushed": 26.1362,
+                "start": -590.9768,
+                "client": 16.0963,
+                "upstream": 0.0,
+                "last": 1005.974
+              },
+              {
+                "writerStart": -199.1162,
+                "reserved": -111.2579,
+                "dispatch": -74.9,
+                "read": 16.6545,
+                "flushed": 34.0335,
+                "start": -601.6348,
+                "client": 25.2285,
+                "upstream": 0.0,
+                "last": 1016.9973
+              },
+              {
+                "writerStart": -370.2921,
+                "reserved": -211.3761,
+                "dispatch": -202.6635,
+                "read": 6.136,
+                "flushed": 10.4205,
+                "start": -862.4886,
+                "client": 11.9129,
+                "upstream": 0.0,
+                "last": 1007.8255
+              },
+              {
+                "writerStart": -307.1022,
+                "reserved": -148.1862,
+                "dispatch": -144.4116,
+                "read": 6.1326,
+                "flushed": 10.9947,
+                "start": -797.421,
+                "client": 9.7498,
+                "upstream": 0.0,
+                "last": 1009.4827
+              }
+            ]
+          }
+        },
+        {
+          "window": "overlap4",
+          "metrics": {
+            "duration": 1.95,
+            "samples": 5,
+            "minProcesses": 3,
+            "trend": [
+              [
+                0.0,
+                75840,
+                61322,
+                185776
+              ]
+            ],
+            "maxGap": 0.64,
+            "minFreeKiB": 184064,
+            "peakRssKiB": 75852,
+            "peakPssKiB": 61327,
+            "cpuSeconds": 0.91,
+            "video": true,
+            "errors": 0,
+            "completed": 4,
+            "concurrency": 4,
+            "batches": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "observations": 4,
+            "closest": [
+              {
+                "writerStart": -135.5524,
+                "reserved": -49.8873,
+                "dispatch": -47.5825,
+                "read": 42.503,
+                "flushed": 43.9567,
+                "start": -659.1201,
+                "client": 44.9966,
+                "upstream": 0.0,
+                "last": 1005.7817
+              },
+              {
+                "writerStart": -325.8607,
+                "reserved": -240.1955,
+                "dispatch": -235.7377,
+                "read": 11.0631,
+                "flushed": 29.1035,
+                "start": -844.7477,
+                "client": 17.3749,
+                "upstream": 0.0,
+                "last": 1009.6095
+              },
+              {
+                "writerStart": -249.0331,
+                "reserved": -163.368,
+                "dispatch": -155.6128,
+                "read": 5.8523,
+                "flushed": 12.5329,
+                "start": -773.443,
+                "client": 8.7345,
+                "upstream": 0.0,
+                "last": 1004.1526
+              },
+              {
+                "writerStart": -125.1477,
+                "reserved": -38.7298,
+                "dispatch": -36.4469,
+                "read": 3.2155,
+                "flushed": 6.7673,
+                "start": -552.0971,
+                "client": 10.2241,
+                "upstream": 0.0,
+                "last": 1008.584
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

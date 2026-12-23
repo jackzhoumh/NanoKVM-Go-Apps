@@ -1,0 +1,247 @@
+{
+  "scope": "verifiedCampaignSummary",
+  "internalCandidate": true,
+  "publicRelease": false,
+  "device": "Go+",
+  "arch": "armv7l",
+  "manifest": "179acdafa1999b0d1fdf674f8cb70222d560452cc5c5c03c0700a4562d39f341",
+  "archive": "ai-dashboard-1.0.0.zip",
+  "archiveSha256": "b15a9db1a755f9c85ff9ee5cc0b83116f73a0a0d1db63fe13c2be1da0aeeb129",
+  "archiveBytes": 4997302,
+  "fileCount": 73,
+  "expandedBytes": 13345498,
+  "rebuildMatch": true,
+  "extractedQemuSmoke": true,
+  "receiptSha256": "c6f8a0ab95c0ea8c3a4196ddcb788166a60ec8f5c60d640049842eafd3042b9d",
+  "journalSha256": "ece1b9904b415a224b17c8b4b94399c0821501a34dccee374a432bb601a86658",
+  "toolDigest": "d9d73258603396615da64a25b48f926267ed5f3ab2ccb54d02111bc2d20c4a59",
+  "deviceSchema": 3,
+  "recovered": true,
+  "entryVerified": true,
+  "codec": "h264",
+  "videoPreflight": {
+    "vinFrames": 460,
+    "encodedFrames": 426
+  },
+  "caseGroups": 116,
+  "completedCases": 3480,
+  "windowsCompleted": 22,
+  "windowSeconds": 13329.599,
+  "samples": 23358,
+  "mixedRequests": 5687,
+  "idleCloses": 57,
+  "stages": [
+    {
+      "name": "baseline",
+      "periods": 3,
+      "seconds": 1800.158,
+      "samples": 3372,
+      "minFreeKiB": 216652,
+      "maxGapSec": 0.637,
+      "peakPssKiB": 13020,
+      "peakRssKiB": 16924,
+      "cpuSeconds": 117.73,
+      "minProcesses": 1,
+      "completed": 0,
+      "errors": 0
+    },
+    {
+      "name": "disabled",
+      "periods": 3,
+      "seconds": 1800.519,
+      "samples": 3238,
+      "minFreeKiB": 190012,
+      "maxGapSec": 0.66,
+      "peakPssKiB": 42646,
+      "peakRssKiB": 48964,
+      "cpuSeconds": 22.57,
+      "minProcesses": 2,
+      "completed": 0,
+      "errors": 0
+    },
+    {
+      "name": "idle",
+      "periods": 3,
+      "seconds": 1800.436,
+      "samples": 3232,
+      "minFreeKiB": 189960,
+      "maxGapSec": 0.66,
+      "peakPssKiB": 44056,
+      "peakRssKiB": 53184,
+      "cpuSeconds": 21.29,
+      "minProcesses": 2,
+      "completed": 0,
+      "errors": 0
+    },
+    {
+      "name": "load1",
+      "periods": 3,
+      "seconds": 180.558,
+      "samples": 306,
+      "minFreeKiB": 170540,
+      "maxGapSec": 0.721,
+      "peakPssKiB": 63777,
+      "peakRssKiB": 78304,
+      "cpuSeconds": 112.19,
+      "minProcesses": 3,
+      "completed": 238,
+      "errors": 0,
+      "batches": [
+        238,
+        0,
+        0,
+        0
+      ],
+      "peaks": [
+        1,
+        1,
+        1
+      ],
+      "observations": 238,
+      "minMarginMs": 55.3303
+    },
+    {
+      "name": "load2",
+      "periods": 3,
+      "seconds": 182.352,
+      "samples": 307,
+      "minFreeKiB": 169848,
+      "maxGapSec": 0.72,
+      "peakPssKiB": 63788,
+      "peakRssKiB": 78300,
+      "cpuSeconds": 118.2,
+      "minProcesses": 3,
+      "completed": 378,
+      "errors": 0,
+      "batches": [
+        3,
+        186,
+        0,
+        0
+      ],
+      "peaks": [
+        2,
+        2,
+        2
+      ],
+      "observations": 378,
+      "minMarginMs": 14.6215
+    },
+    {
+      "name": "load4",
+      "periods": 3,
+      "seconds": 182.629,
+      "samples": 304,
+      "minFreeKiB": 169688,
+      "maxGapSec": 0.76,
+      "peakPssKiB": 64244,
+      "peakRssKiB": 78756,
+      "cpuSeconds": 121.24,
+      "minProcesses": 3,
+      "completed": 528,
+      "errors": 0,
+      "batches": [
+        0,
+        1,
+        2,
+        129
+      ],
+      "peaks": [
+        4,
+        4,
+        4
+      ],
+      "observations": 528,
+      "minMarginMs": 27.0965
+    },
+    {
+      "name": "overlap4",
+      "periods": 3,
+      "seconds": 181.943,
+      "samples": 311,
+      "minFreeKiB": 170464,
+      "maxGapSec": 0.76,
+      "peakPssKiB": 64254,
+      "peakRssKiB": 78760,
+      "cpuSeconds": 80.83,
+      "minProcesses": 3,
+      "completed": 356,
+      "errors": 0,
+      "batches": [
+        0,
+        0,
+        0,
+        89
+      ],
+      "peaks": [
+        4,
+        4,
+        4
+      ],
+      "observations": 356,
+      "minMarginMs": 911.8724
+    },
+    {
+      "name": "soak",
+      "periods": 1,
+      "seconds": 7201.004,
+      "samples": 12288,
+      "minFreeKiB": 169332,
+      "maxGapSec": 0.751,
+      "peakPssKiB": 65060,
+      "peakRssKiB": 79572,
+      "cpuSeconds": 2010.37,
+      "minProcesses": 3,
+      "completed": 4187,
+      "errors": 0,
+      "batches": [
+        4187,
+        0,
+        0,
+        0
+      ],
+      "peaks": [
+        1
+      ],
+      "observations": 4187,
+      "minMarginMs": 39.7453
+    }
+  ],
+  "postStop": {
+    "servicesOk": true,
+    "sdk": true,
+    "mountedNamespaces": 0,
+    "workers": 0,
+    "hosts": 0,
+    "installed": false,
+    "retainedSettings": true,
+    "videoPreviewClosed": true,
+    "hdmiActive": true,
+    "adminLogout": 200,
+    "previousSessionHttp": 401,
+    "sshClosed": true,
+    "additionalSegfaults": 0,
+    "policy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    },
+    "cleanup": {
+      "cleanupStatus": "passed",
+      "remainingResources": {},
+      "retentionStatus": "passed",
+      "retentionVerified": true,
+      "softwareRemoved": true,
+      "stableProcesses": 0,
+      "status": "unverified",
+      "stopWarnings": {},
+      "unverified": [
+        "systemChanges"
+      ]
+    }
+  }
+}

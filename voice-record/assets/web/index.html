@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voice Record · 录音管理</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/storage.css">
+    <link rel="stylesheet" href="/schedule.css">
+    <link rel="stylesheet" href="/web-port.css">
+    <link rel="stylesheet" href="/settings-ui.css">
+    <script src="/settings-ui.js"></script>
+    <script src="/storage.js" data-app="voice"></script>
+    <script src="/schedule.js"></script>
+    <script src="/web-port.js"></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="rail">
+        <h1><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" rx="11" fill="#163450"/>
+          <path d="M9 17v4m5-10v16m5-20v24m5-18v12m5-9v6"
+                fill="none" stroke="#7ee1d6" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>Voice Record</h1>
+        <span class="device">NanoKVM Go</span>
+        <span id="connection" class="badge">正在连接</span>
+        <button id="settingsBtn" class="ui-settings-trigger" type="button" hidden>设置</button>
+      </div>
+    </header>
+    <main>
+      <section id="login" class="card" hidden>
+        <h2>登录 NanoKVM Go</h2>
+        <p>在同一浏览器完成原厂登录，返回此页即可管理录音。</p>
+        <a class="button primary" id="original" target="_blank" rel="noopener noreferrer">打开原厂登录页 ↗</a>
+        <button id="refreshLogin" type="button">重新验证</button>
+        <p id="loginNote" class="hint"></p>
+      </section>
+      <div id="studio" hidden>
+        <div id="alertHost"></div>
+        <section class="notice" id="banner" hidden>
+          <div><b id="problem"></b><p id="tip"></p></div>
+          <button id="resolve" type="button"></button>
+        </section>
+        <div class="desk">
+          <section class="card console">
+            <div class="section-title">
+              <h2>录音台</h2><span id="phase" class="phase">待机</span>
+            </div>
+            <div class="time" id="elapsed" aria-label="已录制时长"></div>
+            <div class="meters" id="meters"></div>
+            <div class="transport">
+              <button class="record" id="record" type="button" disabled>开始录音</button>
+              <button id="microphone" type="button" disabled>启用麦克风 1</button>
+            </div>
+            <label>倒计时录制（秒，0 表示手动停止）
+              <input type="number" min="0" max="31536000" value="0" required id="recordSeconds">
+            </label>
+            <p id="micNote" class="hint"></p>
+            <p id="liveError" role="alert" hidden></p>
+          </section>
+          <section class="card settings" id="recordingSettingsCard">
+            <div class="section-title">
+              <h2>录音参数</h2><span id="space"></span>
+            </div>
+            <div class="formats">
+              <label>主格式<select id="format"></select></label>
+              <label>副格式<select id="secondary"></select></label>
+            </div>
+            <fieldset><legend>保存方式</legend>
+              <div class="modes">
+                <button type="button" data-mode="mix">立体声混音</button>
+                <button type="button" data-mode="stereo">分声道</button>
+                <button type="button" data-mode="dual">独立文件</button>
+              </div>
+            </fieldset>
+            <div class="formats">
+              <label>输出采样率
+                <select id="sampleRateHz" aria-describedby="rateInfo">
+                  <option value="0">跟随采集</option>
+                </select>
+              </label>
+              <label>分段时长
+                <select id="minutes">
+                  <option value="0">不主动分段</option>
+                  <option value="10">10 分钟</option>
+                  <option value="30">30 分钟</option>
+                  <option value="60">60 分钟</option>
+                </select>
+              </label>
+            </div>
+            <p class="hint" id="rateInfo" aria-live="polite"></p>
+            <p id="settingNote" class="hint"></p>
+            <p class="hint" id="runtimeHint" hidden>后台已关闭。无人使用时普通录音将停止并保存。倒计时或定时录制会临时保留后台至结束。</p>
+          </section>
+        </div>
+        <details id="calendar"></details>
+        <p id="scheduleNotice" class="hint" role="status"></p>
+        <section class="card sources" id="sourcesCard">
+          <div class="section-title">
+            <h2>输入与声道</h2>
+            <label>预留麦克风
+              <select id="micCount">
+                <option value="1">1 只</option>
+                <option value="2">2 只</option>
+                <option value="3">3 只</option>
+              </select>
+            </label>
+          </div>
+          <div id="routes"></div>
+          <p class="hint">授权后检测浏览器实际输入。开始录音后锁定声道，空位可加入，断线保留原位。</p>
+          <div class="summary">
+            <div class="section-title"><h3 id="previewTitle">输出预览</h3><span id="estimate"></span></div>
+            <div id="preview"></div>
+          </div>
+        </section>
+        <section class="card library">
+          <div class="section-title">
+            <h2>录音文件 <span id="count"></span></h2>
+            <button id="refresh" type="button">刷新</button>
+          </div>
+          <div id="rows"></div>
+          <div id="paging" hidden>
+            <button id="prev" type="button">上一页</button><span id="page"></span><button id="next" type="button">下一页</button>
+          </div>
+        </section>
+      </div>
+      <p id="feedback" role="status" hidden></p>
+    </main>
+    <dialog id="dialog" aria-labelledby="question">
+      <h2 id="question"></h2><p id="explain"></p>
+      <input id="answer" maxlength="64" autocomplete="off">
+      <div class="actions"><button id="cancel" type="button">取消</button><button class="primary" id="accept" type="button">确认</button></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,515 @@
+{
+  "qualification": "partial",
+  "device": {
+    "resourceTier": "Go+",
+    "architecture": "armv7l",
+    "pythonBits": 32,
+    "python": [
+      3,
+      13,
+      5
+    ],
+    "totalKiB": 349436,
+    "video": [
+      2560,
+      1440,
+      89
+    ],
+    "codec": [
+      "h264",
+      2560,
+      1440
+    ]
+  },
+  "session": {
+    "elapsedSec": 6314.755,
+    "closed": true,
+    "inBudget": true,
+    "limitSec": 7200,
+    "inFlightMixedStartSec": 5954.516,
+    "inFlightMixedFinishSec": 6063.887
+  },
+  "isolated": {
+    "archives": {
+      "clash-go-1.0.0.zip": "8e65f523976c821776fc3f76e17bdefa3162cd830c8b392e3b9cfac287aa8619",
+      "monitor-go-1.0.0.zip": "c975c0559ecf4cefe8ef04c93dcc5ec18fb454b89add720517c1a233d0ae70df"
+    },
+    "manifest": "26f9b08e49c1b31e68bd9c870eeba59223caf8a760242d932b69cfd825de1087",
+    "armhfElfSha256": "a1b30e5c4c5fb9107e091ce0b236a99ef41b7d7fb8ae9b9cf0dee7cc81624f73",
+    "idle": {
+      "app": "idle",
+      "codec": [
+        "h264",
+        2560,
+        1440
+      ],
+      "cpuPercent": 0.456,
+      "droppedInputFrames": 0,
+      "durationSeconds": 600,
+      "encodedFrames": 53208,
+      "fdsDelta": 0,
+      "fullDuration": true,
+      "hostCpuPercent": 64.279,
+      "includesVoice": false,
+      "medianEncoderFps": 89.17,
+      "minAvailableKiB": 211004,
+      "monitorPeakPssKiB": null,
+      "processCount": 2,
+      "pssKiBMax": 1386,
+      "pssKiBMedian": 1044.0,
+      "sampleCount": 110,
+      "video": [
+        2560,
+        1440,
+        89
+      ],
+      "vinFrames": 54045,
+      "voicePeakPssKiB": null,
+      "warmSeconds": 120
+    },
+    "controlledDelayMs": 150,
+    "roundIntervalSec": 10,
+    "windows": [
+      {
+        "width": 1,
+        "source": "stream",
+        "synthetic": true,
+        "syntheticMonitor": {
+          "compression": "gz",
+          "devices": 11,
+          "exports": {
+            "csv": "ok",
+            "jsonl": "ok",
+            "sqlite": "ok"
+          },
+          "missed": 0,
+          "monitorOnly": true,
+          "paired": true,
+          "recordMs": 732619,
+          "samples": 2204
+        },
+        "sample": {
+          "codec": [
+            "h264",
+            2560,
+            1440
+          ],
+          "cpuPercent": 5.258,
+          "droppedInputFrames": 0,
+          "durationSeconds": 600.051,
+          "encodedFrames": 53047,
+          "fdsDelta": -4,
+          "hostCpuPercent": 64.888,
+          "medianEncoderFps": 89.365,
+          "minAvailableKiB": 112092,
+          "monitorCpuPercent": 1.412,
+          "monitorPeakPssKiB": 23756,
+          "pssKiBMax": 64318,
+          "pssKiBMedian": 63518.5,
+          "rssKiBMax": 74660,
+          "sampleCount": 120,
+          "video": [
+            2560,
+            1440,
+            89
+          ],
+          "vinFrames": 53993,
+          "warmSeconds": 120
+        },
+        "result": {
+          "limit": 1,
+          "mixed": 72,
+          "peerPeak": 1,
+          "requests": 576,
+          "roundMaxMs": 2240.68,
+          "roundMedianMs": 1873.105,
+          "roundMs": [
+            1909.36,
+            1747.19,
+            1872.44,
+            1915.03,
+            1985.6,
+            1873.77,
+            1937.67,
+            1777.91,
+            1779.18,
+            1903.6,
+            2039.01,
+            1894.37,
+            1906.7,
+            1798.22,
+            1875.89,
+            1911.84,
+            2000.07,
+            1869.72,
+            1940.56,
+            1847.86,
+            1843.86,
+            1869.94,
+            2126.85,
+            1859.34,
+            1930.97,
+            1794.87,
+            1831.76,
+            1841.23,
+            2014.08,
+            1870.44,
+            1944.3,
+            1768.92,
+            1944.14,
+            1884.72,
+            1921.45,
+            1849.79,
+            1829.47,
+            1753.74,
+            1908.76,
+            1876.0,
+            2014.89,
+            1834.28,
+            1841.5,
+            1924.56,
+            1850.81,
+            1811.7,
+            2093.25,
+            1799.79,
+            1943.99,
+            1947.94,
+            1799.21,
+            1824.41,
+            2172.59,
+            1827.74,
+            1916.39,
+            1840.25,
+            1862.76,
+            1818.88,
+            2153.19,
+            1811.15,
+            1982.98,
+            1973.24,
+            1856.86,
+            1791.5,
+            2240.68,
+            1803.66,
+            1888.83,
+            1907.88,
+            1838.69,
+            1762.8,
+            2114.44,
+            1853.79
+          ],
+          "rounds": 72,
+          "steadyRoundMaxMs": 2240.68,
+          "steadyRoundMedianMs": 1869.83
+        },
+        "changed": []
+      },
+      {
+        "width": 2,
+        "source": "stream",
+        "synthetic": true,
+        "syntheticMonitor": {
+          "compression": "gz",
+          "devices": 11,
+          "exports": {
+            "csv": "ok",
+            "jsonl": "ok",
+            "sqlite": "ok"
+          },
+          "missed": 0,
+          "monitorOnly": true,
+          "paired": true,
+          "recordMs": 733378,
+          "samples": 2204
+        },
+        "sample": {
+          "codec": [
+            "h264",
+            2560,
+            1440
+          ],
+          "cpuPercent": 4.983,
+          "droppedInputFrames": 0,
+          "durationSeconds": 600.062,
+          "encodedFrames": 53078,
+          "fdsDelta": -7,
+          "hostCpuPercent": 64.45,
+          "medianEncoderFps": 88.935,
+          "minAvailableKiB": 112920,
+          "monitorCpuPercent": 1.447,
+          "monitorPeakPssKiB": 23760,
+          "pssKiBMax": 64270,
+          "pssKiBMedian": 63752.5,
+          "rssKiBMax": 74616,
+          "sampleCount": 120,
+          "video": [
+            2560,
+            1440,
+            89
+          ],
+          "vinFrames": 54001,
+          "warmSeconds": 120
+        },
+        "result": {
+          "limit": 2,
+          "mixed": 72,
+          "peerPeak": 2,
+          "requests": 576,
+          "roundMaxMs": 1452.17,
+          "roundMedianMs": 1174.475,
+          "roundMs": [
+            1152.74,
+            1229.25,
+            1147.55,
+            1323.96,
+            1169.46,
+            1129.04,
+            1072.27,
+            1171.58,
+            1128.89,
+            1452.17,
+            1196.91,
+            1118.5,
+            1111.88,
+            1198.74,
+            1188.48,
+            1354.33,
+            1140.23,
+            1241.63,
+            1027.48,
+            1283.64,
+            1159.35,
+            1348.32,
+            1132.34,
+            1107.18,
+            1183.49,
+            1191.09,
+            1142.44,
+            1407.24,
+            1188.12,
+            1168.04,
+            1049.23,
+            1217.55,
+            1106.14,
+            1261.19,
+            1132.81,
+            1107.86,
+            1158.78,
+            1177.37,
+            1079.53,
+            1363.79,
+            1148.37,
+            1074.0,
+            1208.37,
+            1141.09,
+            1210.41,
+            1405.03,
+            1144.48,
+            1178.55,
+            1018.62,
+            1170.78,
+            1131.37,
+            1294.74,
+            1192.49,
+            1220.94,
+            1071.76,
+            1150.79,
+            1130.89,
+            1268.79,
+            1291.25,
+            1189.8,
+            1146.74,
+            1128.67,
+            1185.57,
+            1335.23,
+            1192.59,
+            1220.83,
+            1087.02,
+            1132.94,
+            1196.05,
+            1352.2,
+            1189.68,
+            1243.1
+          ],
+          "rounds": 72,
+          "steadyRoundMaxMs": 1407.24,
+          "steadyRoundMedianMs": 1181.02
+        },
+        "changed": []
+      }
+    ],
+    "reporter": {
+      "changed": [],
+      "complete": true,
+      "consistent": true,
+      "countdownSeconds": 16,
+      "paired": true,
+      "played": 16,
+      "reconnected": true,
+      "records": 40,
+      "refreshed": true,
+      "revoked": true,
+      "samples": {
+        "browser": {
+          "count": 16,
+          "gaps": 0,
+          "missed": 0,
+          "valid": 16
+        },
+        "local": {
+          "count": 16,
+          "gaps": 0,
+          "missed": 0,
+          "valid": 16
+        }
+      },
+      "stopped": true,
+      "synthetic": true
+    },
+    "discarded": {
+      "interruptedIdle": 1,
+      "incompleteSmoke": 3,
+      "incompleteField": 1,
+      "incompleteReporter": 1
+    }
+  },
+  "installed": {
+    "monitor": {
+      "paired": true,
+      "reload": true,
+      "revoked": true,
+      "pairedAgain": true,
+      "records": 98,
+      "samples": {
+        "local": {
+          "count": 60,
+          "valid": 60,
+          "gaps": 0,
+          "missed": 1
+        },
+        "browser": {
+          "count": 30,
+          "valid": 30,
+          "gaps": 0,
+          "missed": 0
+        }
+      },
+      "consistent": true,
+      "replayDevices": 2,
+      "archive": "2692f5daa5c1f6e8eb1aa9dc5cc5984764a37b15bd08a1f92eac4e5725de50c7",
+      "mode": "linuxBrowser",
+      "countdownSec": 60,
+      "monitorOnlyAfter": true,
+      "reportStopped": true,
+      "testRecordDeleted": true
+    },
+    "mixed": {
+      "complete": true,
+      "mixedResponses": 3,
+      "archive": "cac4a353341b3e4178db7bea04261bbeee0e5c9cca4791101d1272725495c9f9",
+      "management": "singleUsbClient",
+      "core": "v1.19.35",
+      "loopbackOnly": true,
+      "coreDirectoryMode": "0710",
+      "listenerClosed": true,
+      "journalCleared": true
+    },
+    "lastVerifiedPair": {
+      "archives": {
+        "clash-go-1.0.0.zip": "cac4a353341b3e4178db7bea04261bbeee0e5c9cca4791101d1272725495c9f9",
+        "monitor-go-1.0.0.zip": "205c811d925aa051a7a5de21cc7e3b57961ccf3ad5f80d39adcefb4bff12438a"
+      },
+      "clash-go": {
+        "expected": 72,
+        "manifestEquivalent": true,
+        "matched": 71,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "monitor-go": {
+        "expected": 58,
+        "manifestEquivalent": true,
+        "matched": 57,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "sdkMatch": true
+    },
+    "shortDiagnostic": {
+      "archives": {
+        "clash-go-1.0.0.zip": "2eca2ff8f8cd73151284edff135bf129b6f294ed082768ca224adf8a51b10dbb",
+        "monitor-go-1.0.0.zip": "205c811d925aa051a7a5de21cc7e3b57961ccf3ad5f80d39adcefb4bff12438a"
+      },
+      "sample": {
+        "app": "both",
+        "codec": [
+          "h264",
+          2560,
+          1440
+        ],
+        "cpuPercent": 3.467,
+        "droppedInputFrames": 0,
+        "durationSeconds": 31,
+        "encodedFrames": 2726,
+        "fdsDelta": 1,
+        "fullDuration": false,
+        "hostCpuPercent": 78.846,
+        "includesVoice": false,
+        "medianEncoderFps": 86.905,
+        "minAvailableKiB": 145828,
+        "monitorPeakPssKiB": 30671,
+        "processCount": 3,
+        "pssKiBMax": 55593,
+        "pssKiBMedian": 55480.0,
+        "sampleCount": 6,
+        "video": [
+          2560,
+          1440,
+          89
+        ],
+        "vinFrames": 2805,
+        "voicePeakPssKiB": null,
+        "warmSeconds": 0
+      }
+    },
+    "clashStopTimeoutsWithOpenPanel": 2,
+    "postFieldShutdownFixOnDevice": false
+  },
+  "cleanup": {
+    "rawStartComparison": {
+      "changed": [
+        "ip6tables",
+        "iptables",
+        "listeners-udp",
+        "listeners-udp6"
+      ],
+      "equal": false,
+      "unverified": []
+    },
+    "preInstallPolicyComparison": {
+      "changed": [
+        "listeners-udp",
+        "listeners-udp6"
+      ],
+      "equal": false,
+      "unverified": []
+    },
+    "managedPaths": 96,
+    "udpByOtherProcesses": {
+      "ipv4": 15,
+      "ipv6": 6
+    },
+    "failedStatusEntriesCleared": 2,
+    "remainingServiceUnitsFailed": 0,
+    "remainingPrivateMounts": 0,
+    "remainingWorkerProcesses": 0,
+    "remainingTestListeners": 0,
+    "remainingAppUnixSockets": 0,
+    "remainingTaggedRules": 0
+  }
+}

@@ -1,0 +1,2000 @@
+{
+  "scope": "isolatedDiagnostics",
+  "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+  "release": false,
+  "records": [
+    {
+      "id": "initial-off",
+      "version": "before",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "12f1421470a1e8781ceebad25a05eeb892fb8b3124d2ddfcd485a8ff7e18100d",
+          "resources": {
+            "minFreeKiB": 181808,
+            "samples": 379,
+            "maxGapMs": 214,
+            "vin": 7156,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "mode": "first",
+              "tapMs": 37.707,
+              "peakPssKiB": 56941,
+              "samples": 230,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4361.5,
+                "web": 10957.7,
+                "checks": 54292.3,
+                "business": 54300.8
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "relay": "verified",
+                  "web": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "web": "new",
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 15674.06
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "restart",
+              "tapMs": 37.898,
+              "peakPssKiB": 37701,
+              "samples": 35,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4539.5,
+                "checks": 6567.6,
+                "web": 8679.3,
+                "business": 8691.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "relay": "verified",
+                  "web": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 6304.19
+            },
+            {
+              "app": "ai-dashboard",
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 36521,
+              "samples": 30,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3121.0,
+                "checks": 5451.2,
+                "web": 7139.6,
+                "business": 7150.2
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "relay": "verified",
+                  "web": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 6595.28
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 23.408,
+                "web": 70.32,
+                "core": 3238.461,
+                "business": 3247.931
+              },
+              "tapMs": 33.449,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "relay": "verified",
+                  "web": "cached"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "second-off",
+      "version": "reuse",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "9b0be2f21e0c1cac1847877a6b87b3a916fb2dae0f0b35502a6fcffcfadc7931",
+          "resources": {
+            "minFreeKiB": 182160,
+            "samples": 180,
+            "maxGapMs": 214,
+            "vin": 3400,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3615.846,
+                "mounts": 3618.326,
+                "settings": 3644.146,
+                "recovery": 3645.766,
+                "panel": 3655.591,
+                "core": 3657.835,
+                "providers": 3704.689,
+                "inventory": 3835.967,
+                "webImport": 7001.351,
+                "gateway": 7998.932,
+                "checks": 11633.819,
+                "tls": 12742.155,
+                "web": 12833.559
+              },
+              "mode": "first",
+              "tapMs": 74.004,
+              "peakPssKiB": 40357,
+              "samples": 52,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4221.0,
+                "checks": 11689.6,
+                "web": 12994.8,
+                "business": 13011.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 7360.8
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3836.057,
+                "mounts": 3838.731,
+                "settings": 3847.719,
+                "recovery": 3849.435,
+                "panel": 3858.601,
+                "core": 3867.15,
+                "providers": 3943.926,
+                "inventory": 4035.964,
+                "webImport": 5621.537,
+                "gateway": 6577.637,
+                "checks": 6614.365,
+                "tls": 7938.629,
+                "web": 8012.739
+              },
+              "mode": "restart",
+              "tapMs": 79.657,
+              "peakPssKiB": 37667,
+              "samples": 32,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4348.7,
+                "checks": 6645.4,
+                "web": 8086.1,
+                "business": 8097.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 6262.68
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3157.898,
+                "mounts": 3162.21,
+                "settings": 3180.461,
+                "recovery": 3183.736,
+                "panel": 3193.866,
+                "core": 3198.319,
+                "providers": 3261.709,
+                "inventory": 3389.372,
+                "webImport": 5041.346,
+                "gateway": 5920.833,
+                "checks": 5929.279,
+                "tls": 7517.032,
+                "web": 7581.786
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 37611,
+              "samples": 32,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3234.8,
+                "checks": 5977.2,
+                "web": 7646.8,
+                "business": 7657.6
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 6670.7
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 25.252,
+                "web": 85.826,
+                "core": 2656.707,
+                "business": 2665.224
+              },
+              "tapMs": 32.551,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "third-off",
+      "version": "overlap",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "24e52c49f8f5354b5bbebc8abfacdb8a0dd4b43c747bbd936ea9e0e3f6334323",
+          "resources": {
+            "minFreeKiB": 188468,
+            "samples": 158,
+            "maxGapMs": 218,
+            "vin": 2983,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3471.296,
+                "mounts": 3472.802,
+                "settings": 3479.206,
+                "recovery": 3481.326,
+                "panel": 3491.225,
+                "core": 3494.108,
+                "providers": 3545.324,
+                "inventory": 3765.486,
+                "gateway": 4506.812,
+                "webImport": 6901.059,
+                "checks": 8854.772,
+                "tls": 9280.191,
+                "web": 9337.396
+              },
+              "mode": "first",
+              "tapMs": 108.221,
+              "peakPssKiB": 40312,
+              "samples": 38,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3923.0,
+                "checks": 8907.3,
+                "web": 9466.9,
+                "business": 9480.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 6222.58
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3687.662,
+                "mounts": 3690.738,
+                "settings": 3708.538,
+                "recovery": 3710.438,
+                "panel": 3719.524,
+                "core": 3722.221,
+                "providers": 3806.792,
+                "inventory": 4038.181,
+                "gateway": 4687.344,
+                "webImport": 6004.311,
+                "checks": 6016.664,
+                "tls": 7514.539,
+                "web": 7589.122
+              },
+              "mode": "restart",
+              "tapMs": 104.988,
+              "peakPssKiB": 38593,
+              "samples": 30,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4257.3,
+                "checks": 6077.3,
+                "web": 7656.4,
+                "business": 7674.0
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 5596.29
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3169.291,
+                "mounts": 3171.45,
+                "settings": 3194.054,
+                "recovery": 3195.678,
+                "panel": 3204.655,
+                "core": 3207.308,
+                "providers": 3282.943,
+                "inventory": 3465.716,
+                "gateway": 4331.068,
+                "webImport": 5592.43,
+                "checks": 5602.215,
+                "tls": 7793.128,
+                "web": 7857.78
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 37907,
+              "samples": 32,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3276.8,
+                "checks": 5645.9,
+                "web": 7929.9,
+                "business": 7940.3
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 6094.14
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 33.239,
+                "web": 77.342,
+                "core": 2133.0,
+                "business": 2139.7
+              },
+              "tapMs": 34.493,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "candidate-off",
+      "version": "prior",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "be7f5765d03ce88c2ef997c5d9d5dc3f31ae41d4a38433216011edf0aa5c5ce5",
+          "resources": {
+            "minFreeKiB": 188708,
+            "samples": 167,
+            "maxGapMs": 212,
+            "vin": 3154,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3543.92,
+                "mounts": 3547.79,
+                "settings": 3558.783,
+                "recovery": 3560.777,
+                "panel": 3569.149,
+                "core": 3573.533,
+                "providers": 3664.253,
+                "inventory": 3831.036,
+                "gateway": 4752.218,
+                "webImport": 6171.211,
+                "tls": 8012.953,
+                "checks": 9904.255,
+                "web": 11222.357
+              },
+              "mode": "first",
+              "tapMs": 53.95,
+              "peakPssKiB": 40104,
+              "samples": 45,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4091.1,
+                "checks": 9918.2,
+                "web": 11331.0,
+                "business": 11342.8
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 6500.33
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3697.891,
+                "mounts": 3701.879,
+                "settings": 3717.646,
+                "recovery": 3719.176,
+                "panel": 3733.83,
+                "core": 3736.386,
+                "providers": 3826.868,
+                "inventory": 4039.507,
+                "gateway": 4929.046,
+                "webImport": 6271.548,
+                "checks": 6276.523,
+                "tls": 8197.112,
+                "web": 8275.281
+              },
+              "mode": "restart",
+              "tapMs": 40.793,
+              "peakPssKiB": 38193,
+              "samples": 33,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4176.2,
+                "checks": 6304.8,
+                "web": 8335.2,
+                "business": 8347.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 5763.18
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3079.179,
+                "mounts": 3083.11,
+                "settings": 3097.321,
+                "recovery": 3105.382,
+                "panel": 3113.586,
+                "core": 3116.158,
+                "providers": 3194.237,
+                "inventory": 3367.878,
+                "gateway": 3991.177,
+                "webImport": 5231.008,
+                "checks": 5237.22,
+                "tls": 7200.597,
+                "web": 7279.803
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 37519,
+              "samples": 31,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3190.9,
+                "checks": 5279.3,
+                "web": 7349.6,
+                "business": 7361.5
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 5980.02
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 28.819,
+                "web": 90.592,
+                "core": 2071.963,
+                "business": 2080.734
+              },
+              "tapMs": 35.861,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "usage-off",
+      "version": "prior",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "be7f5765d03ce88c2ef997c5d9d5dc3f31ae41d4a38433216011edf0aa5c5ce5",
+          "resources": {
+            "minFreeKiB": 216524,
+            "samples": 31,
+            "maxGapMs": 210,
+            "vin": 574,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [],
+          "exit": 1
+        },
+        {
+          "failedAt": [
+            [
+              "runtime_profile",
+              213
+            ],
+            [
+              "runtime_profile",
+              164
+            ],
+            [
+              "runtime_profile",
+              147
+            ]
+          ]
+        },
+        {
+          "incomplete": true
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "usage-off-2",
+      "version": "prior",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "be7f5765d03ce88c2ef997c5d9d5dc3f31ae41d4a38433216011edf0aa5c5ce5",
+          "resources": {
+            "minFreeKiB": 215400,
+            "samples": 892,
+            "maxGapMs": 216,
+            "vin": 16853,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.004,
+              "cpuUs": 235.186,
+              "p95Us": 295.625,
+              "peakPssKiB": 24417,
+              "peakRssKiB": 30500,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.004,
+              "cpuUs": 236.568,
+              "p95Us": 298.291,
+              "peakPssKiB": 24416,
+              "peakRssKiB": 30500,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.006,
+              "cpuUs": 237.313,
+              "p95Us": 296.917,
+              "peakPssKiB": 24413,
+              "peakRssKiB": 30500,
+              "writeBytes": null
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "final-off",
+      "version": "beforeSlice",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "96be6302518f13fb110e4f82dfbb5822c144d855b3c1657d3c639483087336a6",
+          "resources": {
+            "minFreeKiB": 187668,
+            "samples": 171,
+            "maxGapMs": 219,
+            "vin": 3218,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3581.137,
+                "mounts": 3582.617,
+                "settings": 3591.207,
+                "recovery": 3592.832,
+                "panel": 3603.414,
+                "core": 3605.939,
+                "providers": 3708.517,
+                "inventory": 3876.98,
+                "gateway": 4633.275,
+                "webImport": 6451.108,
+                "tls": 8497.742,
+                "checks": 10352.498,
+                "web": 11693.775
+              },
+              "mode": "first",
+              "tapMs": 69.358,
+              "peakPssKiB": 40204,
+              "samples": 48,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4074.6,
+                "checks": 10384.8,
+                "web": 11832.0,
+                "business": 11844.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 6640.38
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3568.115,
+                "mounts": 3570.596,
+                "settings": 3581.741,
+                "recovery": 3585.656,
+                "panel": 3596.509,
+                "core": 3599.99,
+                "providers": 3642.173,
+                "inventory": 3805.358,
+                "gateway": 4733.404,
+                "webImport": 5932.203,
+                "checks": 5937.768,
+                "tls": 7657.11,
+                "web": 7739.133
+              },
+              "mode": "restart",
+              "tapMs": 58.74,
+              "peakPssKiB": 38421,
+              "samples": 31,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4108.5,
+                "checks": 5956.2,
+                "web": 7850.0,
+                "business": 7862.9
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 5588.08
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 2960.653,
+                "mounts": 2962.687,
+                "settings": 2973.26,
+                "recovery": 2977.203,
+                "panel": 2985.68,
+                "core": 2988.071,
+                "providers": 3110.747,
+                "inventory": 3273.752,
+                "gateway": 3974.597,
+                "webImport": 5461.074,
+                "checks": 5466.318,
+                "tls": 7736.684,
+                "web": 7822.839
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38793,
+              "samples": 33,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3038.8,
+                "checks": 5479.9,
+                "web": 7872.1,
+                "business": 7883.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 6044.02
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 44.32,
+                "web": 114.909,
+                "core": 2028.745,
+                "business": 2037.425
+              },
+              "tapMs": 33.033,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "final-runtime-off",
+      "version": "beforeSlice",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "96be6302518f13fb110e4f82dfbb5822c144d855b3c1657d3c639483087336a6",
+          "resources": {
+            "minFreeKiB": 208180,
+            "samples": 889,
+            "maxGapMs": 215,
+            "vin": 16802,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.007,
+              "cpuUs": 241.712,
+              "p95Us": 792.001,
+              "peakPssKiB": 24417,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.009,
+              "cpuUs": 219.366,
+              "p95Us": 273.0,
+              "peakPssKiB": 24422,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.003,
+              "cpuUs": 236.312,
+              "p95Us": 296.208,
+              "peakPssKiB": 24417,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "final-on",
+      "version": "beforeSlice",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "on",
+          "manifest": "96be6302518f13fb110e4f82dfbb5822c144d855b3c1657d3c639483087336a6",
+          "resources": {
+            "minFreeKiB": 185960,
+            "samples": 325,
+            "maxGapMs": 221,
+            "vin": 6132,
+            "lost": 0,
+            "encoded": 5986
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 6376.138,
+                "mounts": 6384.116,
+                "settings": 6399.03,
+                "recovery": 6402.388,
+                "panel": 6417.27,
+                "core": 6431.013,
+                "providers": 6604.542,
+                "inventory": 6913.902,
+                "gateway": 8414.361,
+                "webImport": 10597.53,
+                "tls": 13121.33,
+                "checks": 16016.029,
+                "web": 18868.893
+              },
+              "mode": "first",
+              "tapMs": 48.754,
+              "peakPssKiB": 39836,
+              "samples": 68,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 7310.5,
+                "checks": 16069.2,
+                "web": 19118.7,
+                "business": 19144.7
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 9060.94
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 6097.745,
+                "mounts": 6106.826,
+                "settings": 6152.787,
+                "recovery": 6166.815,
+                "panel": 6186.727,
+                "core": 6193.982,
+                "providers": 6361.724,
+                "inventory": 6744.479,
+                "gateway": 8003.766,
+                "webImport": 12585.862,
+                "checks": 12597.91,
+                "tls": 15589.664,
+                "web": 16036.906
+              },
+              "mode": "restart",
+              "tapMs": 127.941,
+              "peakPssKiB": 38689,
+              "samples": 59,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 7258.1,
+                "checks": 12626.5,
+                "web": 16190.8,
+                "business": 16206.8
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 8108.01
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 4332.836,
+                "mounts": 4336.469,
+                "settings": 4352.044,
+                "recovery": 4358.382,
+                "panel": 4370.778,
+                "core": 4374.09,
+                "providers": 4505.081,
+                "inventory": 4965.862,
+                "gateway": 5933.746,
+                "webImport": 10658.723,
+                "checks": 10668.242,
+                "tls": 14078.115,
+                "web": 18598.574
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38828,
+              "samples": 71,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4421.7,
+                "checks": 10692.6,
+                "web": 18686.2,
+                "business": 18708.0
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 9230.93
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 44.215,
+                "web": 117.694,
+                "core": 3251.507,
+                "business": 3272.512
+              },
+              "tapMs": 35.949,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "final-runtime-on",
+      "version": "beforeSlice",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "on",
+          "manifest": "96be6302518f13fb110e4f82dfbb5822c144d855b3c1657d3c639483087336a6",
+          "resources": {
+            "minFreeKiB": 179280,
+            "samples": 917,
+            "maxGapMs": 220,
+            "vin": 17316,
+            "lost": 0,
+            "encoded": 16769
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.004,
+              "cpuUs": 318.147,
+              "p95Us": 1021.625,
+              "peakPssKiB": 24417,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.006,
+              "cpuUs": 340.832,
+              "p95Us": 639.709,
+              "peakPssKiB": 24421,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.008,
+              "cpuUs": 337.189,
+              "p95Us": 755.667,
+              "peakPssKiB": 24417,
+              "peakRssKiB": 30504,
+              "writeBytes": null
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "slice-startup-off",
+      "version": "current",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+          "resources": {
+            "minFreeKiB": 182792,
+            "samples": 186,
+            "maxGapMs": 217,
+            "vin": 3511,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3828.799,
+                "mounts": 3830.966,
+                "settings": 3838.016,
+                "recovery": 3839.309,
+                "panel": 3858.535,
+                "core": 3861.433,
+                "providers": 3939.961,
+                "inventory": 4532.238,
+                "gateway": 5171.681,
+                "webImport": 9171.573,
+                "tls": 11763.412,
+                "checks": 13695.174,
+                "web": 14654.441
+              },
+              "mode": "first",
+              "tapMs": 36.398,
+              "peakPssKiB": 40360,
+              "samples": 61,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4376.4,
+                "checks": 13734.1,
+                "web": 14733.8,
+                "business": 14744.2
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 7091.55
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3872.173,
+                "mounts": 3874.614,
+                "settings": 3892.309,
+                "recovery": 3895.959,
+                "panel": 3905.358,
+                "core": 3907.885,
+                "providers": 4018.284,
+                "inventory": 4119.774,
+                "gateway": 4906.544,
+                "webImport": 6122.387,
+                "checks": 6134.473,
+                "tls": 7919.15,
+                "web": 8004.502
+              },
+              "mode": "restart",
+              "tapMs": 85.292,
+              "peakPssKiB": 37843,
+              "samples": 31,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 4506.8,
+                "checks": 6205.6,
+                "web": 8067.5,
+                "business": 8080.6
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 5680.68
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 3313.25,
+                "mounts": 3314.775,
+                "settings": 3324.881,
+                "recovery": 3328.139,
+                "panel": 3336.233,
+                "core": 3338.878,
+                "providers": 3413.661,
+                "inventory": 3580.793,
+                "gateway": 4371.072,
+                "webImport": 5571.026,
+                "checks": 5575.513,
+                "tls": 7561.593,
+                "web": 7641.244
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38000,
+              "samples": 32,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 3396.0,
+                "checks": 5596.9,
+                "web": 7686.4,
+                "business": 7697.1
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 6014.88
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 47.786,
+                "web": 101.596,
+                "core": 1946.183,
+                "business": 1957.273
+              },
+              "tapMs": 45.692,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "slice-runtime-off",
+      "version": "current",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "off",
+          "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+          "resources": {
+            "minFreeKiB": 209440,
+            "samples": 894,
+            "maxGapMs": 217,
+            "vin": 16888,
+            "lost": 0,
+            "encoded": 0
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.005,
+              "cpuUs": 238.01,
+              "p95Us": 296.371,
+              "peakPssKiB": 24313,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.006,
+              "cpuUs": 242.431,
+              "p95Us": 301.332,
+              "peakPssKiB": 24313,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.006,
+              "cpuUs": 237.919,
+              "p95Us": 295.499,
+              "peakPssKiB": 24313,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "slice-startup-on",
+      "version": "current",
+      "kind": "startup",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "on",
+          "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+          "resources": {
+            "minFreeKiB": 181872,
+            "samples": 343,
+            "maxGapMs": 220,
+            "vin": 6484,
+            "lost": 0,
+            "encoded": 6340
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 5611.158,
+                "mounts": 5613.173,
+                "settings": 5653.008,
+                "recovery": 5655.17,
+                "panel": 5704.434,
+                "core": 5707.35,
+                "providers": 5836.221,
+                "inventory": 6186.116,
+                "gateway": 7792.443,
+                "webImport": 12863.119,
+                "tls": 15552.65,
+                "checks": 18364.992,
+                "web": 20435.247
+              },
+              "mode": "first",
+              "tapMs": 117.119,
+              "peakPssKiB": 40412,
+              "samples": 75,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 6528.9,
+                "checks": 18404.3,
+                "web": 20567.2,
+                "business": 20590.2
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "verified",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live",
+                  "web": "new"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 9506.66
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 6288.937,
+                "mounts": 6299.704,
+                "settings": 6339.254,
+                "recovery": 6351.926,
+                "panel": 6368.461,
+                "core": 6438.095,
+                "providers": 6530.54,
+                "inventory": 7423.693,
+                "gateway": 9005.94,
+                "webImport": 12763.018,
+                "checks": 12772.226,
+                "tls": 16083.973,
+                "web": 16541.745
+              },
+              "mode": "restart",
+              "tapMs": 87.342,
+              "peakPssKiB": 38513,
+              "samples": 60,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 7255.3,
+                "checks": 12808.8,
+                "web": 16681.6,
+                "business": 16710.3
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "cpuMs": 8208.65
+            },
+            {
+              "app": "ai-dashboard",
+              "serviceMs": {
+                "imports": 6128.123,
+                "mounts": 6131.544,
+                "settings": 6143.951,
+                "recovery": 6150.23,
+                "panel": 6163.691,
+                "core": 6166.17,
+                "providers": 6227.942,
+                "inventory": 6399.461,
+                "gateway": 8045.856,
+                "webImport": 11612.962,
+                "checks": 11623.172,
+                "tls": 16387.739,
+                "web": 20972.526
+              },
+              "waiting": true,
+              "mode": "boot",
+              "tapMs": null,
+              "peakPssKiB": 38425,
+              "samples": 82,
+              "connectionRetries": 0,
+              "ms": {
+                "core": 6306.8,
+                "checks": 11648.8,
+                "web": 21111.6,
+                "business": 21140.0
+              },
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "baseline": false,
+              "combinedCpuMs": 9697.18
+            },
+            {
+              "app": "ai-dashboard",
+              "mode": "hot",
+              "ms": {
+                "checks": 57.622,
+                "web": 135.84,
+                "core": 3409.684,
+                "business": 3436.12
+              },
+              "tapMs": 75.199,
+              "checks": {
+                "phase": "done",
+                "items": {
+                  "web": "cached",
+                  "relay": "verified"
+                },
+                "scope": "required",
+                "reasons": {
+                  "relay": "live"
+                },
+                "cacheWriteFailed": false,
+                "forced": false
+              },
+              "selectedChecks": [],
+              "sameService": true
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": false,
+      "timingPassed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "slice-runtime-on",
+      "version": "current",
+      "kind": "usage",
+      "data": [
+        {
+          "isolation": {
+            "private": [
+              "mnt",
+              "net",
+              "ipc",
+              "pid",
+              "uts"
+            ],
+            "loopback": true,
+            "limitMiB": 56
+          }
+        },
+        {
+          "application": "ai-dashboard",
+          "group": "on",
+          "manifest": "58ddb2281ed6b1f29998e59c4bc5a8665b5e93bf50b594f110ec59d3dca709f8",
+          "resources": {
+            "minFreeKiB": 209660,
+            "samples": 916,
+            "maxGapMs": 218,
+            "vin": 17302,
+            "lost": 0,
+            "encoded": 16889
+          },
+          "trials": [
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.003,
+              "cpuUs": 311.054,
+              "p95Us": 1062.918,
+              "peakPssKiB": 24316,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.004,
+              "cpuUs": 343.239,
+              "p95Us": 649.376,
+              "peakPssKiB": 24313,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            },
+            {
+              "app": "ai-dashboard",
+              "count": 600,
+              "seconds": 60.005,
+              "cpuUs": 353.487,
+              "p95Us": 946.835,
+              "peakPssKiB": 24313,
+              "peakRssKiB": 30416,
+              "writeBytes": null
+            }
+          ],
+          "exit": 0
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

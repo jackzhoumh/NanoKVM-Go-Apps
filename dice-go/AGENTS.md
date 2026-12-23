@@ -1,0 +1,1 @@
+../docs/dice-go/AGENTS.md

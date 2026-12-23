@@ -1,0 +1,586 @@
+{
+  "additionalChecks": {
+    "additionalBindings": {
+      "17981": 0,
+      "18361": 0,
+      "18362": 0,
+      "7890": 0,
+      "7891": 0,
+      "7892": 0,
+      "9090": 0
+    },
+    "apps": {
+      "ai-dashboard": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": null,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19373
+      },
+      "clash-go": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": false,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19372
+      },
+      "dice-go": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": false,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19377
+      },
+      "monitor-go": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": false,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19374
+      },
+      "pet-go": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": false,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19376
+      },
+      "voice-record": {
+        "bindings": 0,
+        "controlGroups": 0,
+        "jobs": 0,
+        "loaded": 0,
+        "localAccounts": 0,
+        "mounts": 0,
+        "nameOnly": {},
+        "relatedPaths": 0,
+        "shortcut": false,
+        "sockets": 0,
+        "units": 0,
+        "webPort": 19375
+      }
+    },
+    "isolationFolders": 0,
+    "isolationMarkers": 0,
+    "kvmcomm.service": {
+      "active": true,
+      "running": true
+    },
+    "managedRootsPresent": [
+      "dice-go"
+    ],
+    "nanokvm-go.service": {
+      "active": true,
+      "running": true
+    },
+    "nftAvailable": false,
+    "packages": 0,
+    "preferredPortBindings": 0,
+    "previousPortBindings": 0
+  },
+  "after": [
+    {
+      "apps": {
+        "ai-dashboard": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "addresses": "same",
+        "ip6tables": "changed",
+        "ip6tablesPolicy": "same",
+        "iptables": "changed",
+        "iptablesPolicy": "same",
+        "kvmcomm.service": "same",
+        "listeners-tcp": "same",
+        "listeners-tcp6": "same",
+        "listeners-udp": "same",
+        "listeners-udp6": "same",
+        "nanokvm-go.service": "same",
+        "packages": "same",
+        "routes": "same",
+        "rules": "same",
+        "systemFile0": "same",
+        "systemFile1": "same",
+        "systemFile2": "same",
+        "systemFile3": "same",
+        "systemFile4": "same",
+        "systemFile5": "same"
+      },
+      "systemPolicy": {
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "status": "passed",
+        "unverified": []
+      }
+    },
+    {
+      "apps": {
+        "ai-dashboard": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "cleanupStatus": "passed",
+          "remainingResources": {},
+          "retentionStatus": "passed",
+          "retentionVerified": true,
+          "softwareRemoved": true,
+          "stableProcesses": 0,
+          "status": "unverified",
+          "stopWarnings": {},
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "addresses": "same",
+        "ip6tables": "changed",
+        "ip6tablesPolicy": "same",
+        "iptables": "changed",
+        "iptablesPolicy": "same",
+        "kvmcomm.service": "same",
+        "listeners-tcp": "same",
+        "listeners-tcp6": "same",
+        "listeners-udp": "same",
+        "listeners-udp6": "same",
+        "nanokvm-go.service": "same",
+        "packages": "same",
+        "routes": "same",
+        "rules": "same",
+        "systemFile0": "same",
+        "systemFile1": "same",
+        "systemFile2": "same",
+        "systemFile3": "same",
+        "systemFile4": "same",
+        "systemFile5": "same"
+      },
+      "systemPolicy": {
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "status": "passed",
+        "unverified": []
+      }
+    }
+  ],
+  "alreadyAbsent": true,
+  "before": {
+    "ai-dashboard": {},
+    "clash-go": {
+      "loadedSlices": 2,
+      "loadedUnits": 2,
+      "sliceCgroups": 2
+    },
+    "dice-go": {
+      "loadedSlices": 1,
+      "loadedUnits": 1,
+      "sliceCgroups": 1
+    },
+    "monitor-go": {
+      "loadedSlices": 1,
+      "loadedUnits": 1,
+      "sliceCgroups": 1
+    },
+    "pet-go": {
+      "loadedSlices": 1,
+      "loadedUnits": 1,
+      "sliceCgroups": 1
+    },
+    "voice-record": {
+      "loadedSlices": 1,
+      "loadedUnits": 1,
+      "sliceCgroups": 1
+    }
+  },
+  "diceDataDeletion": {
+    "allocatedBytesRemoved": 2682880,
+    "backupCreated": false,
+    "checks": [
+      {
+        "appCount": 6,
+        "applicationCleanup": {
+          "ai-dashboard": "passed",
+          "clash-go": "passed",
+          "dice-go": "passed",
+          "monitor-go": "passed",
+          "pet-go": "passed",
+          "voice-record": "passed"
+        },
+        "defaultRetentionCheck": "retentionConflict",
+        "deletionVerified": true,
+        "managedRootsPresent": [],
+        "newStopWarnings": 0,
+        "originalServices": {
+          "kvmcomm": true,
+          "nanokvm-go": true
+        },
+        "otherAppsUnchanged": true,
+        "paths": {
+          "absent": true,
+          "backupAbsent": true,
+          "defaultListeners": 0,
+          "openReferences": 0,
+          "shortcutAbsent": true,
+          "siblings": 0,
+          "uninstalled": true
+        },
+        "samples": 2,
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "same",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      },
+      {
+        "appCount": 6,
+        "applicationCleanup": {
+          "ai-dashboard": "passed",
+          "clash-go": "passed",
+          "dice-go": "passed",
+          "monitor-go": "passed",
+          "pet-go": "passed",
+          "voice-record": "passed"
+        },
+        "defaultRetentionCheck": "retentionConflict",
+        "deletionVerified": true,
+        "managedRootsPresent": [],
+        "newStopWarnings": 0,
+        "originalServices": {
+          "kvmcomm": true,
+          "nanokvm-go": true
+        },
+        "otherAppsUnchanged": true,
+        "paths": {
+          "absent": true,
+          "backupAbsent": true,
+          "defaultListeners": 0,
+          "openReferences": 0,
+          "shortcutAbsent": true,
+          "siblings": 0,
+          "uninstalled": true
+        },
+        "samples": 2,
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "same",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      }
+    ],
+    "directoriesRemoved": 8,
+    "filesRemoved": 6,
+    "freeBytesIncrease": 2682880,
+    "mediaOverwrite": false,
+    "order": [
+      "backup",
+      "original"
+    ],
+    "preflight": {
+      "allocated": {
+        "backup": 1339392,
+        "original": 1343488
+      },
+      "directoriesPerRoot": 4,
+      "filesPerRoot": 3,
+      "marked": true,
+      "quiescent": true,
+      "same": true,
+      "stage": "validated"
+    },
+    "previousRetentionEvidence": "retained",
+    "result": "passed",
+    "scope": "Go+"
+  },
+  "oem": {
+    "apps": {
+      "ai-dashboard": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      },
+      "clash-go": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      },
+      "dice-go": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      },
+      "monitor-go": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      },
+      "pet-go": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      },
+      "voice-record": {
+        "directoryMatches": 0,
+        "idMatches": 0
+      }
+    },
+    "authenticated": true,
+    "same": true,
+    "samples": 2
+  },
+  "priorFailures": {
+    "clash-go": {
+      "opsExitCode": 1
+    },
+    "voice-record": {
+      "webPortExitCode": 1
+    }
+  },
+  "retained": {
+    "app": "dice-go",
+    "configAndHistoryInPlace": true,
+    "deviceBackupVerified": true,
+    "files": [
+      "admin/web-port.json",
+      "data/settings.json",
+      "history/rolls.sqlite"
+    ],
+    "integrity": true,
+    "privateModesAndMarker": true
+  },
+  "scope": "Go+",
+  "slices": {
+    "emptyBefore": 6,
+    "remaining": 0,
+    "templates": [
+      "clash-go-core@.service",
+      "clash-go-ops@.service",
+      "dice-go-web-port@.service",
+      "monitor-go-web-port@.service",
+      "pet-go-web-port@.service",
+      "voice-record-web-port@.service"
+    ]
+  }
+}

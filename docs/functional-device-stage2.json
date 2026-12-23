@@ -1,0 +1,3073 @@
+{
+  "schema": 2,
+  "device": "Go+",
+  "scope": "functional",
+  "syntheticInputs": true,
+  "physicalTouch": false,
+  "campaign": false,
+  "preflight": [
+    {
+      "source": [
+        2560,
+        1440,
+        89
+      ],
+      "state": "STOPPED",
+      "vinDelta": 450,
+      "encodedDelta": 0,
+      "fps": 0.0,
+      "mem": 230380,
+      "stable": true
+    },
+    {
+      "source": [
+        2560,
+        1440,
+        89
+      ],
+      "state": "STARTED",
+      "vinDelta": 451,
+      "encodedDelta": 448,
+      "fps": 89.85,
+      "mem": 226324,
+      "stable": true
+    },
+    {
+      "source": [
+        2560,
+        1440,
+        89
+      ],
+      "state": "STOPPED",
+      "vinDelta": 451,
+      "encodedDelta": 0,
+      "fps": 0.0,
+      "mem": 227152,
+      "stable": true
+    }
+  ],
+  "packages": {
+    "clash-go": {
+      "sha256": "8fc22914343907d0a8fbb58c1e59c84346c37ec3089a1ecd68cf0ddde4afddbe",
+      "compressedBytes": 485422,
+      "expandedBytes": 1299384,
+      "entries": 72
+    },
+    "dice-go": {
+      "sha256": "14490d99529bc7e0841dab6be6f29a213f94204948dcaee153bbf9289bc16307",
+      "compressedBytes": 759441,
+      "expandedBytes": 2780798,
+      "entries": 117
+    },
+    "monitor-go": {
+      "sha256": "3bd0e3acb28080064f25c07dec1ce261b0a32c0408c3a07f81a8239f9c820fbc",
+      "compressedBytes": 1824427,
+      "expandedBytes": 3679617,
+      "entries": 58
+    },
+    "pet-go": {
+      "sha256": "707fb16907cae81e2e8379a2329c1a10ba3791f8f6ff8d13f4c7c2c6ee2de10b",
+      "compressedBytes": 835390,
+      "expandedBytes": 2677399,
+      "entries": 57
+    },
+    "voice-record": {
+      "sha256": "330cf340c405383b413db9ea4fc99336b52ef5cf1f08b20135ec682fb5e218e6",
+      "compressedBytes": 182608,
+      "expandedBytes": 578016,
+      "entries": 51
+    }
+  },
+  "installed": {
+    "clash-go": {
+      "archive": "8fc22914343907d0a8fbb58c1e59c84346c37ec3089a1ecd68cf0ddde4afddbe",
+      "tree": {
+        "sdkMatch": true,
+        "clash-go": {
+          "present": true,
+          "receipt": true,
+          "expected": 72,
+          "matched": 71,
+          "modeChanges": 0,
+          "unsafe": 0,
+          "missing": 0,
+          "manifestEquivalent": true
+        }
+      },
+      "panel": {
+        "app": "clash-go",
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "readyMs": [
+          12275,
+          4049,
+          4175,
+          4414
+        ],
+        "rows": 6,
+        "checked": true,
+        "interfaces": 9
+      },
+      "uninstall": {
+        "apps": {
+          "clash-go": {
+            "cleanupStatus": "passed",
+            "remainingResources": {},
+            "retentionStatus": "passed",
+            "retentionVerified": true,
+            "softwareRemoved": true,
+            "stableProcesses": 0,
+            "status": "unverified",
+            "stopWarnings": {},
+            "unverified": [
+              "systemChanges"
+            ]
+          }
+        },
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "changed",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      }
+    },
+    "monitor-go": {
+      "archive": "3bd0e3acb28080064f25c07dec1ce261b0a32c0408c3a07f81a8239f9c820fbc",
+      "tree": {
+        "sdkMatch": true,
+        "monitor-go": {
+          "present": true,
+          "receipt": true,
+          "expected": 58,
+          "matched": 57,
+          "modeChanges": 0,
+          "unsafe": 0,
+          "missing": 0,
+          "manifestEquivalent": true
+        }
+      },
+      "panel": {
+        "app": "monitor-go",
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "readyMs": [
+          25972,
+          280,
+          287,
+          248
+        ],
+        "connected": true,
+        "webReady": true,
+        "background": true,
+        "auto": false,
+        "points": 16,
+        "localHistory": 0,
+        "storageEnabled": false
+      },
+      "uninstall": {
+        "apps": {
+          "monitor-go": {
+            "cleanupStatus": "passed",
+            "remainingResources": {},
+            "retentionStatus": "passed",
+            "retentionVerified": true,
+            "softwareRemoved": true,
+            "stableProcesses": 0,
+            "status": "unverified",
+            "stopWarnings": {},
+            "unverified": [
+              "systemChanges"
+            ]
+          }
+        },
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "changed",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      },
+      "web": {
+        "unauth": 401,
+        "1366": [
+          200,
+          true,
+          10
+        ],
+        "390": [
+          200,
+          true,
+          10
+        ],
+        "report": 200
+      }
+    },
+    "pet-go": {
+      "archive": "707fb16907cae81e2e8379a2329c1a10ba3791f8f6ff8d13f4c7c2c6ee2de10b",
+      "tree": {
+        "sdkMatch": true,
+        "pet-go": {
+          "present": true,
+          "receipt": true,
+          "expected": 57,
+          "matched": 56,
+          "modeChanges": 0,
+          "unsafe": 0,
+          "missing": 0,
+          "manifestEquivalent": true,
+          "reorderedManifest": 1
+        }
+      },
+      "panel": {
+        "app": "pet-go",
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "readyMs": [
+          19607,
+          25535,
+          20890,
+          22610
+        ],
+        "connected": true,
+        "webReady": true,
+        "background": false,
+        "auto": false,
+        "provider": "epet_core"
+      },
+      "web": {
+        "unauth": 401,
+        "1366": [
+          200,
+          true,
+          24
+        ],
+        "390": [
+          200,
+          true,
+          24
+        ]
+      },
+      "uninstall": {
+        "apps": {
+          "pet-go": {
+            "cleanupStatus": "passed",
+            "remainingResources": {},
+            "retentionStatus": "passed",
+            "retentionVerified": true,
+            "softwareRemoved": true,
+            "stableProcesses": 0,
+            "status": "unverified",
+            "stopWarnings": {},
+            "unverified": [
+              "systemChanges"
+            ]
+          }
+        },
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "changed",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      }
+    },
+    "voice-record": {
+      "archive": "330cf340c405383b413db9ea4fc99336b52ef5cf1f08b20135ec682fb5e218e6",
+      "tree": {
+        "sdkMatch": true,
+        "voice-record": {
+          "present": true,
+          "receipt": true,
+          "expected": 51,
+          "matched": 50,
+          "modeChanges": 0,
+          "unsafe": 0,
+          "missing": 0,
+          "manifestEquivalent": true
+        }
+      },
+      "panel": {
+        "app": "voice-record",
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "readyMs": [
+          73119,
+          282,
+          282,
+          302
+        ],
+        "connected": true,
+        "webReady": true,
+        "background": true,
+        "auto": false,
+        "idle": true,
+        "timings": {
+          "recovery": 372,
+          "profiles": 33005,
+          "dependencies": 15705,
+          "panel": 7,
+          "web": 6348
+        },
+        "profiles": 10
+      },
+      "uninstall": {
+        "apps": {
+          "voice-record": {
+            "cleanupStatus": "passed",
+            "remainingResources": {},
+            "retentionStatus": "passed",
+            "retentionVerified": true,
+            "softwareRemoved": true,
+            "stableProcesses": 0,
+            "status": "unverified",
+            "stopWarnings": {},
+            "unverified": [
+              "systemChanges"
+            ]
+          }
+        },
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "changed",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "same",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [],
+          "status": "passed",
+          "unverified": []
+        }
+      },
+      "web": {
+        "unauth": 401,
+        "1366": [
+          200,
+          true,
+          13
+        ],
+        "390": [
+          200,
+          true,
+          13
+        ]
+      }
+    }
+  },
+  "isolated": {
+    "dice-go": {
+      "app": "dice-go",
+      "tier": "Go+",
+      "runtime": "5fb5a852c2a090b58ebe6905efa719d9ecb58b8fc24a99e735763047af22e664",
+      "archive": "14490d99529bc7e0841dab6be6f29a213f94204948dcaee153bbf9289bc16307",
+      "payload": "06bf3c315e0cc00d612145538e394440776d1656f8e1d604528e2126d5280ff4",
+      "environment": "isolated",
+      "isolation": {
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ],
+        "loopback": true,
+        "limitMiB": 56
+      },
+      "sample": {
+        "result": {
+          "tests": 17,
+          "methods": [
+            "RoundTest.test_bounds",
+            "RoundTest.test_cancelled",
+            "RoundTest.test_collision_with_old_die",
+            "RoundTest.test_natural",
+            "RuleTest.test_analysis_failure_categories",
+            "RuleTest.test_bounded",
+            "RuleTest.test_keep",
+            "RuleTest.test_mixed",
+            "RuleTest.test_raw_trace",
+            "RuleTest.test_timeout",
+            "RuleTest.test_weighted_reroll_explode",
+            "StoreTest.test_budget_and_unknown",
+            "StoreTest.test_isolated_background_revision_and_rollback",
+            "StoreTest.test_pages_and_clear",
+            "StoreTest.test_restart_idempotency_and_conflict",
+            "StoreTest.test_session_disconnect_and_write_failure",
+            "StoreTest.test_session_fair_and_natural_round_trip"
+          ],
+          "successful": true,
+          "skipped": 0,
+          "checks": [],
+          "formats": [],
+          "failures": []
+        },
+        "seconds": 17.703,
+        "minFreeKiB": 197536,
+        "peakPssKiB": 20981,
+        "resourceSamples": 78
+      },
+      "exit": 0,
+      "changed": [],
+      "preflight": {
+        "source": [
+          2560,
+          1440,
+          89
+        ],
+        "state": "STARTED",
+        "vinDelta": 450,
+        "encodedDelta": 446,
+        "fps": 88.88,
+        "mem": 226916,
+        "stable": true
+      },
+      "videoPreflight": {
+        "vinFrames": 450,
+        "encodedFrames": 446
+      }
+    },
+    "voice-record": {
+      "app": "voice-record",
+      "tier": "Go+",
+      "runtime": "b00379f69e5448e894af623c7aec362492a8f550eb7b3debba6fc85b7e5c815b",
+      "archive": "330cf340c405383b413db9ea4fc99336b52ef5cf1f08b20135ec682fb5e218e6",
+      "payload": "22bf5c799af919e421960f948ff1abf19094d44d863bb0408f85fd88ffdfc61c",
+      "environment": "isolated",
+      "isolation": {
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ],
+        "loopback": true,
+        "limitMiB": 56
+      },
+      "sample": {
+        "result": {
+          "tests": 8,
+          "methods": [
+            "RecordingTest.test_all_outputs_and_speaker_separation",
+            "RecordingTest.test_buffer_window_moves_with_cursor",
+            "RecordingTest.test_crash_recovery_and_untrusted_paths",
+            "RecordingTest.test_invalid_settings",
+            "RecordingTest.test_low_space_finishes_prior_frames",
+            "RecordingTest.test_missing_silence_and_continuous_rollover",
+            "RecordingTest.test_safety_capacity_limit",
+            "RecordingTest.test_slots_reject_duplicates_and_limit_skew"
+          ],
+          "successful": true,
+          "skipped": 0,
+          "checks": [],
+          "formats": [
+            "aac",
+            "aiff",
+            "alac",
+            "caf",
+            "flac",
+            "m4a",
+            "mp3",
+            "opus",
+            "wav",
+            "wv"
+          ],
+          "failures": []
+        },
+        "seconds": 67.547,
+        "minFreeKiB": 192768,
+        "peakPssKiB": 43939,
+        "resourceSamples": 293
+      },
+      "exit": 0,
+      "changed": [],
+      "preflight": {
+        "source": [
+          2560,
+          1440,
+          89
+        ],
+        "state": "STARTED",
+        "vinDelta": 452,
+        "encodedDelta": 442,
+        "fps": 87.75,
+        "mem": 227500,
+        "stable": true
+      },
+      "videoPreflight": {
+        "vinFrames": 452,
+        "encodedFrames": 442
+      }
+    },
+    "pet-go": {
+      "app": "pet-go",
+      "tier": "Go+",
+      "runtime": "e475589b59a9ecdf8634293de5271a8ed6771f9d9ace86523f74b905d50f2ac8",
+      "archive": "707fb16907cae81e2e8379a2329c1a10ba3791f8f6ff8d13f4c7c2c6ee2de10b",
+      "payload": "f9a0b4231d4605dd38b04be5bfb44ea0570c81a1340a51f4db9656a75ba60aa5",
+      "environment": "isolated",
+      "isolation": {
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ],
+        "loopback": true,
+        "limitMiB": 56
+      },
+      "sample": {
+        "result": {
+          "tests": 29,
+          "methods": [
+            "FamilyTest.test_auto_budget_and_offline_no_duplicate",
+            "FamilyTest.test_daily_travel_and_learning",
+            "FamilyTest.test_eight_games_and_ledger",
+            "FamilyTest.test_foreign_or_corrupt_data",
+            "FamilyTest.test_frozen_interval_and_disabled_need",
+            "FamilyTest.test_identity_and_overrides",
+            "FamilyTest.test_intervals_keep_one_offline_budget",
+            "FamilyTest.test_malformed_inputs",
+            "FamilyTest.test_memory_private_recoverable",
+            "FamilyTest.test_missing_or_swapped_file",
+            "FamilyTest.test_motion_catalog_covers_all_species",
+            "FamilyTest.test_native_care_replay_and_rejections",
+            "FamilyTest.test_native_legacy_profile_and_corruption",
+            "FamilyTest.test_native_time_partition_and_isolation",
+            "FamilyTest.test_new_install_revokes_before_offline_care",
+            "FamilyTest.test_pairing_hatch_lineage_and_no_learned_inheritance",
+            "FamilyTest.test_portable_preview_rejects_change_and_rollback_recovers",
+            "FamilyTest.test_quota_failure_has_no_side_effect",
+            "FamilyTest.test_rehatch_keeps_memorial_and_immortal_protection",
+            "FamilyTest.test_replay_after_restart",
+            "FamilyTest.test_runtime_is_independent",
+            "FamilyTest.test_stale_game_and_timeout",
+            "FamilyTest.test_suspended_and_disabled_games",
+            "SessionTest.test_forget_and_reconnect",
+            "SessionTest.test_no_external_call_without_consent",
+            "SessionTest.test_private_chat_and_cancel",
+            "SessionTest.test_simultaneous_clients",
+            "SessionTest.test_stale_model_response_cannot_write_memory",
+            "SessionTest.test_voice_grants_sequence_and_late_revocation"
+          ],
+          "successful": true,
+          "skipped": 0,
+          "checks": [],
+          "formats": [],
+          "failures": []
+        },
+        "seconds": 15.436,
+        "minFreeKiB": 201384,
+        "peakPssKiB": 22394,
+        "resourceSamples": 67
+      },
+      "exit": 0,
+      "changed": [],
+      "videoPreflight": {
+        "device": "Go+",
+        "encodedFrames": 443,
+        "source": [
+          2560,
+          1440,
+          89
+        ],
+        "vinFrames": 457
+      }
+    }
+  },
+  "pair": [
+    {
+      "archives": {
+        "clash-go-1.0.0.zip": "8fc22914343907d0a8fbb58c1e59c84346c37ec3089a1ecd68cf0ddde4afddbe",
+        "monitor-go-1.0.0.zip": "3bd0e3acb28080064f25c07dec1ce261b0a32c0408c3a07f81a8239f9c820fbc"
+      },
+      "binarySha256": "a1b30e5c4c5fb9107e091ce0b236a99ef41b7d7fb8ae9b9cf0dee7cc81624f73",
+      "changed": [],
+      "complete": true,
+      "exit": 0,
+      "expected": "a1b30e5c4c5fb9107e091ce0b236a99ef41b7d7fb8ae9b9cf0dee7cc81624f73",
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "b49b2257458ede08c722523c7bee51d7412a2ee310eb65ee10cdd0a179c1f565",
+      "ready": true,
+      "result": {
+        "limit": 1,
+        "mixed": 3,
+        "peerPeak": 1,
+        "requests": 24,
+        "roundMaxMs": 2022.73,
+        "roundMedianMs": 1919.01,
+        "roundMs": [
+          2022.73,
+          1815.78,
+          1919.01
+        ],
+        "rounds": 3
+      },
+      "sample": {
+        "codec": [
+          "h264",
+          2560,
+          1440
+        ],
+        "cpuPercent": 24.247,
+        "droppedInputFrames": 0,
+        "durationSeconds": 1.114,
+        "encodedFrames": 86,
+        "fdsDelta": 0,
+        "hostCpuPercent": 82.273,
+        "medianEncoderFps": 84.69,
+        "minAvailableKiB": 120904,
+        "monitorCpuPercent": 0.898,
+        "monitorPeakPssKiB": 23696,
+        "pssKiBMax": 58278,
+        "pssKiBMedian": 58231,
+        "rssKiBMax": 68500,
+        "sampleCount": 3,
+        "video": [
+          2560,
+          1440,
+          89
+        ],
+        "vinFrames": 92,
+        "warmSeconds": 0
+      },
+      "source": "stream",
+      "stage": "smoke",
+      "synthetic": true,
+      "syntheticMonitor": {
+        "compression": "gz",
+        "devices": 11,
+        "exports": {
+          "csv": "ok",
+          "jsonl": "ok",
+          "sqlite": "ok"
+        },
+        "missed": 0,
+        "monitorOnly": true,
+        "paired": true,
+        "recordMs": 14028,
+        "samples": 45
+      },
+      "videoPreflight": {
+        "encodedFrames": 527,
+        "vinFrames": 459
+      },
+      "width": 1
+    },
+    {
+      "archives": {
+        "clash-go-1.0.0.zip": "8fc22914343907d0a8fbb58c1e59c84346c37ec3089a1ecd68cf0ddde4afddbe",
+        "monitor-go-1.0.0.zip": "3bd0e3acb28080064f25c07dec1ce261b0a32c0408c3a07f81a8239f9c820fbc"
+      },
+      "binarySha256": "a1b30e5c4c5fb9107e091ce0b236a99ef41b7d7fb8ae9b9cf0dee7cc81624f73",
+      "changed": [],
+      "complete": true,
+      "exit": 0,
+      "expected": "a1b30e5c4c5fb9107e091ce0b236a99ef41b7d7fb8ae9b9cf0dee7cc81624f73",
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "b49b2257458ede08c722523c7bee51d7412a2ee310eb65ee10cdd0a179c1f565",
+      "ready": true,
+      "result": {
+        "limit": 2,
+        "mixed": 3,
+        "peerPeak": 2,
+        "requests": 24,
+        "roundMaxMs": 1137.01,
+        "roundMedianMs": 1122.18,
+        "roundMs": [
+          1054.1,
+          1137.01,
+          1122.18
+        ],
+        "rounds": 3
+      },
+      "sample": {
+        "codec": [
+          "h264",
+          2560,
+          1440
+        ],
+        "cpuPercent": 31.608,
+        "droppedInputFrames": 0,
+        "durationSeconds": 1.076,
+        "encodedFrames": 87,
+        "fdsDelta": 0,
+        "hostCpuPercent": 49.524,
+        "medianEncoderFps": 86.56,
+        "minAvailableKiB": 120472,
+        "monitorCpuPercent": 0.0,
+        "monitorPeakPssKiB": 23682,
+        "pssKiBMax": 58188,
+        "pssKiBMedian": 58136,
+        "rssKiBMax": 68400,
+        "sampleCount": 3,
+        "video": [
+          2560,
+          1440,
+          89
+        ],
+        "vinFrames": 90,
+        "warmSeconds": 0
+      },
+      "source": "stream",
+      "stage": "smoke",
+      "synthetic": true,
+      "syntheticMonitor": {
+        "compression": "gz",
+        "devices": 11,
+        "exports": {
+          "csv": "ok",
+          "jsonl": "ok",
+          "sqlite": "ok"
+        },
+        "missed": 0,
+        "monitorOnly": true,
+        "paired": true,
+        "recordMs": 11134,
+        "samples": 43
+      },
+      "videoPreflight": {
+        "encodedFrames": 436,
+        "vinFrames": 459
+      },
+      "width": 2
+    }
+  ],
+  "monitorReport": {
+    "changed": [],
+    "complete": true,
+    "consistent": true,
+    "countdownSeconds": 16,
+    "paired": true,
+    "played": 16,
+    "reconnected": true,
+    "records": 40,
+    "refreshed": true,
+    "revoked": true,
+    "samples": {
+      "browser": {
+        "count": 16,
+        "gaps": 0,
+        "missed": 0,
+        "valid": 16
+      },
+      "local": {
+        "count": 16,
+        "gaps": 0,
+        "missed": 0,
+        "valid": 16
+      }
+    },
+    "stopped": true,
+    "synthetic": true
+  },
+  "monitorCapabilities": {
+    "missing": [
+      "adb",
+      "prometheus_client",
+      "psutil",
+      "zstandard"
+    ],
+    "sshIdentityBlocked": true,
+    "webReady": true,
+    "aptSimulation": {
+      "new": 13,
+      "upgrades": 0,
+      "removals": 0,
+      "applied": false
+    }
+  },
+  "dashboard": {
+    "arch": "armv7l",
+    "cases": {
+      "chat-chat-plain": 1,
+      "chat-chat-plain-image": 1,
+      "chat-chat-plain-tools": 1,
+      "chat-chat-stream": 1,
+      "chat-chat-stream-image": 1,
+      "chat-chat-stream-tools": 1,
+      "responses-chat-plain": 1,
+      "responses-chat-plain-image": 1,
+      "responses-chat-plain-tools": 1,
+      "responses-chat-stream": 1,
+      "responses-chat-stream-image": 1,
+      "responses-chat-stream-tools": 1,
+      "messages-chat-plain": 1,
+      "messages-chat-plain-image": 1,
+      "messages-chat-plain-tools": 1,
+      "messages-chat-stream": 1,
+      "messages-chat-stream-image": 1,
+      "messages-chat-stream-tools": 1,
+      "gemini-chat-plain": 1,
+      "gemini-chat-plain-image": 1,
+      "gemini-chat-plain-tools": 1,
+      "gemini-chat-stream": 1,
+      "gemini-chat-stream-image": 1,
+      "gemini-chat-stream-tools": 1,
+      "chat-responses-plain": 1,
+      "chat-responses-plain-image": 1,
+      "chat-responses-plain-tools": 1,
+      "chat-responses-stream": 1,
+      "chat-responses-stream-image": 1,
+      "chat-responses-stream-tools": 1,
+      "responses-responses-plain": 1,
+      "responses-responses-plain-image": 1,
+      "responses-responses-plain-tools": 1,
+      "responses-responses-stream": 1,
+      "responses-responses-stream-image": 1,
+      "responses-responses-stream-tools": 1,
+      "messages-responses-plain": 1,
+      "messages-responses-plain-image": 1,
+      "messages-responses-plain-tools": 1,
+      "messages-responses-stream": 1,
+      "messages-responses-stream-image": 1,
+      "messages-responses-stream-tools": 1,
+      "gemini-responses-plain": 1,
+      "gemini-responses-plain-image": 1,
+      "gemini-responses-plain-tools": 1,
+      "gemini-responses-stream": 1,
+      "gemini-responses-stream-image": 1,
+      "gemini-responses-stream-tools": 1,
+      "chat-messages-plain": 1,
+      "chat-messages-plain-image": 1,
+      "chat-messages-plain-tools": 1,
+      "chat-messages-stream": 1,
+      "chat-messages-stream-image": 1,
+      "chat-messages-stream-tools": 1,
+      "responses-messages-plain": 1,
+      "responses-messages-plain-image": 1,
+      "responses-messages-plain-tools": 1,
+      "responses-messages-stream": 1,
+      "responses-messages-stream-image": 1,
+      "responses-messages-stream-tools": 1,
+      "messages-messages-plain": 1,
+      "messages-messages-plain-image": 1,
+      "messages-messages-plain-tools": 1,
+      "messages-messages-stream": 1,
+      "messages-messages-stream-image": 1,
+      "messages-messages-stream-tools": 1,
+      "gemini-messages-plain": 1,
+      "gemini-messages-plain-image": 1,
+      "gemini-messages-plain-tools": 1,
+      "gemini-messages-stream": 1,
+      "gemini-messages-stream-image": 1,
+      "gemini-messages-stream-tools": 1,
+      "chat-gemini-plain": 1,
+      "chat-gemini-plain-image": 1,
+      "chat-gemini-plain-tools": 1,
+      "chat-gemini-stream": 1,
+      "chat-gemini-stream-image": 1,
+      "chat-gemini-stream-tools": 1,
+      "responses-gemini-plain": 1,
+      "responses-gemini-plain-image": 1,
+      "responses-gemini-plain-tools": 1,
+      "responses-gemini-stream": 1,
+      "responses-gemini-stream-image": 1,
+      "responses-gemini-stream-tools": 1,
+      "messages-gemini-plain": 1,
+      "messages-gemini-plain-image": 1,
+      "messages-gemini-plain-tools": 1,
+      "messages-gemini-stream": 1,
+      "messages-gemini-stream-image": 1,
+      "messages-gemini-stream-tools": 1,
+      "gemini-gemini-plain": 1,
+      "gemini-gemini-plain-image": 1,
+      "gemini-gemini-plain-tools": 1,
+      "gemini-gemini-stream": 1,
+      "gemini-gemini-stream-image": 1,
+      "gemini-gemini-stream-tools": 1,
+      "xai-plain": 1,
+      "xai-plain-image": 1,
+      "xai-plain-tools": 1,
+      "xai-stream": 1,
+      "xai-stream-image": 1,
+      "xai-stream-tools": 1,
+      "direct4096": 1,
+      "relay4096": 1,
+      "direct65536": 1,
+      "relay65536": 1,
+      "refresh4": 1,
+      "refresh12": 1,
+      "refresh33": 1,
+      "refresh64": 1,
+      "reject": 1,
+      "cut": 1,
+      "denied": 1,
+      "unknown": 1,
+      "timeout": 1,
+      "cancel": 1
+    },
+    "device": "Go+",
+    "entryVerified": true,
+    "environment": "device",
+    "failures": [],
+    "idleCloses": 2,
+    "manifest": "c103142b0f7696cddb01951f17aa008c3ff981eb9b33df06e894927167df0691",
+    "recovered": true,
+    "schema": 2,
+    "scope": "functional",
+    "timings": {
+      "chat-chat-plain": [
+        [
+          300.999,
+          null
+        ]
+      ],
+      "chat-chat-plain-image": [
+        [
+          175.202,
+          null
+        ]
+      ],
+      "chat-chat-plain-tools": [
+        [
+          107.603,
+          null
+        ]
+      ],
+      "chat-chat-stream": [
+        [
+          114.109,
+          66.546
+        ]
+      ],
+      "chat-chat-stream-image": [
+        [
+          112.084,
+          70.524
+        ]
+      ],
+      "chat-chat-stream-tools": [
+        [
+          194.351,
+          111.568
+        ]
+      ],
+      "responses-chat-plain": [
+        [
+          162.774,
+          null
+        ]
+      ],
+      "responses-chat-plain-image": [
+        [
+          226.599,
+          null
+        ]
+      ],
+      "responses-chat-plain-tools": [
+        [
+          163.989,
+          null
+        ]
+      ],
+      "responses-chat-stream": [
+        [
+          154.509,
+          111.206
+        ]
+      ],
+      "responses-chat-stream-image": [
+        [
+          174.028,
+          107.123
+        ]
+      ],
+      "responses-chat-stream-tools": [
+        [
+          173.58,
+          106.167
+        ]
+      ],
+      "messages-chat-plain": [
+        [
+          132.105,
+          null
+        ]
+      ],
+      "messages-chat-plain-image": [
+        [
+          139.673,
+          null
+        ]
+      ],
+      "messages-chat-plain-tools": [
+        [
+          179.333,
+          null
+        ]
+      ],
+      "messages-chat-stream": [
+        [
+          211.629,
+          138.164
+        ]
+      ],
+      "messages-chat-stream-image": [
+        [
+          204.546,
+          124.156
+        ]
+      ],
+      "messages-chat-stream-tools": [
+        [
+          261.558,
+          165.557
+        ]
+      ],
+      "gemini-chat-plain": [
+        [
+          180.233,
+          null
+        ]
+      ],
+      "gemini-chat-plain-image": [
+        [
+          177.189,
+          null
+        ]
+      ],
+      "gemini-chat-plain-tools": [
+        [
+          190.772,
+          null
+        ]
+      ],
+      "gemini-chat-stream": [
+        [
+          209.769,
+          143.096
+        ]
+      ],
+      "gemini-chat-stream-image": [
+        [
+          219.361,
+          133.689
+        ]
+      ],
+      "gemini-chat-stream-tools": [
+        [
+          194.605,
+          122.709
+        ]
+      ],
+      "chat-responses-plain": [
+        [
+          194.562,
+          null
+        ]
+      ],
+      "chat-responses-plain-image": [
+        [
+          195.462,
+          null
+        ]
+      ],
+      "chat-responses-plain-tools": [
+        [
+          234.935,
+          null
+        ]
+      ],
+      "chat-responses-stream": [
+        [
+          228.176,
+          156.887
+        ]
+      ],
+      "chat-responses-stream-image": [
+        [
+          196.434,
+          127.491
+        ]
+      ],
+      "chat-responses-stream-tools": [
+        [
+          191.671,
+          123.494
+        ]
+      ],
+      "responses-responses-plain": [
+        [
+          162.318,
+          null
+        ]
+      ],
+      "responses-responses-plain-image": [
+        [
+          175.778,
+          null
+        ]
+      ],
+      "responses-responses-plain-tools": [
+        [
+          119.493,
+          null
+        ]
+      ],
+      "responses-responses-stream": [
+        [
+          202.929,
+          110.307
+        ]
+      ],
+      "responses-responses-stream-image": [
+        [
+          186.787,
+          118.67
+        ]
+      ],
+      "responses-responses-stream-tools": [
+        [
+          207.743,
+          133.083
+        ]
+      ],
+      "messages-responses-plain": [
+        [
+          185.286,
+          null
+        ]
+      ],
+      "messages-responses-plain-image": [
+        [
+          221.196,
+          null
+        ]
+      ],
+      "messages-responses-plain-tools": [
+        [
+          260.927,
+          null
+        ]
+      ],
+      "messages-responses-stream": [
+        [
+          337.45,
+          225.572
+        ]
+      ],
+      "messages-responses-stream-image": [
+        [
+          304.355,
+          184.751
+        ]
+      ],
+      "messages-responses-stream-tools": [
+        [
+          267.369,
+          154.551
+        ]
+      ],
+      "gemini-responses-plain": [
+        [
+          199.49,
+          null
+        ]
+      ],
+      "gemini-responses-plain-image": [
+        [
+          209.923,
+          null
+        ]
+      ],
+      "gemini-responses-plain-tools": [
+        [
+          163.797,
+          null
+        ]
+      ],
+      "gemini-responses-stream": [
+        [
+          182.376,
+          99.478
+        ]
+      ],
+      "gemini-responses-stream-image": [
+        [
+          198.826,
+          132.46
+        ]
+      ],
+      "gemini-responses-stream-tools": [
+        [
+          235.149,
+          133.278
+        ]
+      ],
+      "chat-messages-plain": [
+        [
+          313.302,
+          null
+        ]
+      ],
+      "chat-messages-plain-image": [
+        [
+          219.366,
+          null
+        ]
+      ],
+      "chat-messages-plain-tools": [
+        [
+          156.176,
+          null
+        ]
+      ],
+      "chat-messages-stream": [
+        [
+          194.779,
+          130.623
+        ]
+      ],
+      "chat-messages-stream-image": [
+        [
+          222.157,
+          157.971
+        ]
+      ],
+      "chat-messages-stream-tools": [
+        [
+          278.335,
+          165.912
+        ]
+      ],
+      "responses-messages-plain": [
+        [
+          159.866,
+          null
+        ]
+      ],
+      "responses-messages-plain-image": [
+        [
+          185.801,
+          null
+        ]
+      ],
+      "responses-messages-plain-tools": [
+        [
+          208.744,
+          null
+        ]
+      ],
+      "responses-messages-stream": [
+        [
+          211.806,
+          133.702
+        ]
+      ],
+      "responses-messages-stream-image": [
+        [
+          190.506,
+          120.064
+        ]
+      ],
+      "responses-messages-stream-tools": [
+        [
+          316.475,
+          161.889
+        ]
+      ],
+      "messages-messages-plain": [
+        [
+          147.174,
+          null
+        ]
+      ],
+      "messages-messages-plain-image": [
+        [
+          144.407,
+          null
+        ]
+      ],
+      "messages-messages-plain-tools": [
+        [
+          200.548,
+          null
+        ]
+      ],
+      "messages-messages-stream": [
+        [
+          175.329,
+          110.816
+        ]
+      ],
+      "messages-messages-stream-image": [
+        [
+          144.933,
+          86.535
+        ]
+      ],
+      "messages-messages-stream-tools": [
+        [
+          167.233,
+          105.268
+        ]
+      ],
+      "gemini-messages-plain": [
+        [
+          134.838,
+          null
+        ]
+      ],
+      "gemini-messages-plain-image": [
+        [
+          138.776,
+          null
+        ]
+      ],
+      "gemini-messages-plain-tools": [
+        [
+          221.0,
+          null
+        ]
+      ],
+      "gemini-messages-stream": [
+        [
+          240.33,
+          160.495
+        ]
+      ],
+      "gemini-messages-stream-image": [
+        [
+          227.037,
+          137.616
+        ]
+      ],
+      "gemini-messages-stream-tools": [
+        [
+          266.446,
+          162.08
+        ]
+      ],
+      "chat-gemini-plain": [
+        [
+          358.39,
+          null
+        ]
+      ],
+      "chat-gemini-plain-image": [
+        [
+          195.696,
+          null
+        ]
+      ],
+      "chat-gemini-plain-tools": [
+        [
+          199.409,
+          null
+        ]
+      ],
+      "chat-gemini-stream": [
+        [
+          182.996,
+          102.934
+        ]
+      ],
+      "chat-gemini-stream-image": [
+        [
+          172.817,
+          102.225
+        ]
+      ],
+      "chat-gemini-stream-tools": [
+        [
+          190.201,
+          119.037
+        ]
+      ],
+      "responses-gemini-plain": [
+        [
+          161.234,
+          null
+        ]
+      ],
+      "responses-gemini-plain-image": [
+        [
+          137.375,
+          null
+        ]
+      ],
+      "responses-gemini-plain-tools": [
+        [
+          186.881,
+          null
+        ]
+      ],
+      "responses-gemini-stream": [
+        [
+          188.43,
+          120.471
+        ]
+      ],
+      "responses-gemini-stream-image": [
+        [
+          208.82,
+          113.278
+        ]
+      ],
+      "responses-gemini-stream-tools": [
+        [
+          264.375,
+          179.713
+        ]
+      ],
+      "messages-gemini-plain": [
+        [
+          178.897,
+          null
+        ]
+      ],
+      "messages-gemini-plain-image": [
+        [
+          149.991,
+          null
+        ]
+      ],
+      "messages-gemini-plain-tools": [
+        [
+          193.599,
+          null
+        ]
+      ],
+      "messages-gemini-stream": [
+        [
+          224.022,
+          146.972
+        ]
+      ],
+      "messages-gemini-stream-image": [
+        [
+          228.919,
+          143.132
+        ]
+      ],
+      "messages-gemini-stream-tools": [
+        [
+          196.215,
+          123.221
+        ]
+      ],
+      "gemini-gemini-plain": [
+        [
+          181.847,
+          null
+        ]
+      ],
+      "gemini-gemini-plain-image": [
+        [
+          180.667,
+          null
+        ]
+      ],
+      "gemini-gemini-plain-tools": [
+        [
+          136.618,
+          null
+        ]
+      ],
+      "gemini-gemini-stream": [
+        [
+          176.901,
+          98.566
+        ]
+      ],
+      "gemini-gemini-stream-image": [
+        [
+          195.751,
+          144.36
+        ]
+      ],
+      "gemini-gemini-stream-tools": [
+        [
+          235.076,
+          113.543
+        ]
+      ],
+      "xai-plain": [
+        [
+          371.823,
+          null
+        ]
+      ],
+      "xai-plain-image": [
+        [
+          141.387,
+          null
+        ]
+      ],
+      "xai-plain-tools": [
+        [
+          139.643,
+          null
+        ]
+      ],
+      "xai-stream": [
+        [
+          185.882,
+          115.472
+        ]
+      ],
+      "xai-stream-image": [
+        [
+          189.703,
+          103.687
+        ]
+      ],
+      "xai-stream-tools": [
+        [
+          156.219,
+          86.94
+        ]
+      ],
+      "direct4096": [
+        [
+          74.43,
+          62.568
+        ]
+      ],
+      "relay4096": [
+        [
+          133.731,
+          87.518
+        ]
+      ],
+      "direct65536": [
+        [
+          91.684,
+          78.374
+        ]
+      ],
+      "relay65536": [
+        [
+          283.76,
+          201.095
+        ]
+      ],
+      "refresh4": [
+        221.465
+      ],
+      "refresh12": [
+        567.824
+      ],
+      "refresh33": [
+        1388.979
+      ],
+      "refresh64": [
+        3311.708
+      ],
+      "reject": [
+        [
+          137.778,
+          null
+        ]
+      ],
+      "cut": [
+        [
+          103.269,
+          91.411
+        ]
+      ],
+      "denied": [
+        [
+          210.266,
+          null
+        ]
+      ],
+      "unknown": [
+        [
+          104.097,
+          98.327
+        ]
+      ],
+      "timeout": [
+        [
+          619.286,
+          null
+        ]
+      ],
+      "cancel": [
+        [
+          275.315,
+          123.606
+        ]
+      ]
+    },
+    "videoActive": true,
+    "videoPreflight": {
+      "vinFrames": 457,
+      "encodedFrames": 425
+    },
+    "windows": {
+      "disabled": [
+        {
+          "duration": 0.025,
+          "samples": 2,
+          "maxGap": 0.025,
+          "minFreeKiB": 179364,
+          "peakRssKiB": 32772,
+          "peakPssKiB": 26848,
+          "cpuSeconds": 0.01,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        },
+        {
+          "duration": 0.027,
+          "samples": 2,
+          "maxGap": 0.027,
+          "minFreeKiB": 179092,
+          "peakRssKiB": 32776,
+          "peakPssKiB": 26852,
+          "cpuSeconds": 0.02,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        },
+        {
+          "duration": 0.033,
+          "samples": 2,
+          "maxGap": 0.033,
+          "minFreeKiB": 178968,
+          "peakRssKiB": 32780,
+          "peakPssKiB": 26856,
+          "cpuSeconds": 0.01,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        }
+      ],
+      "idle": [
+        {
+          "duration": 0.028,
+          "samples": 2,
+          "maxGap": 0.028,
+          "minFreeKiB": 177416,
+          "peakRssKiB": 32796,
+          "peakPssKiB": 26871,
+          "cpuSeconds": 0.0,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        },
+        {
+          "duration": 0.018,
+          "samples": 2,
+          "maxGap": 0.018,
+          "minFreeKiB": 177756,
+          "peakRssKiB": 32800,
+          "peakPssKiB": 26881,
+          "cpuSeconds": 0.0,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        },
+        {
+          "duration": 0.036,
+          "samples": 2,
+          "maxGap": 0.036,
+          "minFreeKiB": 178176,
+          "peakRssKiB": 32800,
+          "peakPssKiB": 26683,
+          "cpuSeconds": 0.0,
+          "video": true,
+          "errors": 0,
+          "completed": 0,
+          "concurrency": 0,
+          "batches": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "observations": 0
+        }
+      ],
+      "load1": [
+        {
+          "duration": 0.45,
+          "samples": 3,
+          "maxGap": 0.35,
+          "minFreeKiB": 161744,
+          "peakRssKiB": 34660,
+          "peakPssKiB": 27512,
+          "cpuSeconds": 0.26,
+          "video": true,
+          "errors": 0,
+          "completed": 1,
+          "concurrency": 1,
+          "batches": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "observations": 1
+        },
+        {
+          "duration": 0.439,
+          "samples": 3,
+          "maxGap": 0.292,
+          "minFreeKiB": 161744,
+          "peakRssKiB": 34680,
+          "peakPssKiB": 27534,
+          "cpuSeconds": 0.21,
+          "video": true,
+          "errors": 0,
+          "completed": 1,
+          "concurrency": 1,
+          "batches": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "observations": 1
+        },
+        {
+          "duration": 0.445,
+          "samples": 3,
+          "maxGap": 0.232,
+          "minFreeKiB": 162144,
+          "peakRssKiB": 34684,
+          "peakPssKiB": 27536,
+          "cpuSeconds": 0.27,
+          "video": true,
+          "errors": 0,
+          "completed": 1,
+          "concurrency": 1,
+          "batches": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "observations": 1
+        }
+      ],
+      "load2": [
+        {
+          "duration": 0.83,
+          "samples": 4,
+          "maxGap": 0.525,
+          "minFreeKiB": 161320,
+          "peakRssKiB": 34692,
+          "peakPssKiB": 27546,
+          "cpuSeconds": 0.37,
+          "video": true,
+          "errors": 0,
+          "completed": 2,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 2
+        },
+        {
+          "duration": 0.527,
+          "samples": 3,
+          "maxGap": 0.497,
+          "minFreeKiB": 161672,
+          "peakRssKiB": 34712,
+          "peakPssKiB": 27566,
+          "cpuSeconds": 0.32,
+          "video": true,
+          "errors": 0,
+          "completed": 2,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 2
+        },
+        {
+          "duration": 0.67,
+          "samples": 3,
+          "maxGap": 0.437,
+          "minFreeKiB": 160460,
+          "peakRssKiB": 34720,
+          "peakPssKiB": 27571,
+          "cpuSeconds": 0.34,
+          "video": true,
+          "errors": 0,
+          "completed": 2,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 2
+        }
+      ],
+      "load4": [
+        {
+          "duration": 1.024,
+          "samples": 4,
+          "maxGap": 0.54,
+          "minFreeKiB": 160256,
+          "peakRssKiB": 34792,
+          "peakPssKiB": 27645,
+          "cpuSeconds": 0.54,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 4
+        },
+        {
+          "duration": 0.772,
+          "samples": 4,
+          "maxGap": 0.524,
+          "minFreeKiB": 162272,
+          "peakRssKiB": 34816,
+          "peakPssKiB": 27684,
+          "cpuSeconds": 0.48,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 4
+        },
+        {
+          "duration": 0.946,
+          "samples": 3,
+          "maxGap": 0.507,
+          "minFreeKiB": 160052,
+          "peakRssKiB": 34844,
+          "peakPssKiB": 27696,
+          "cpuSeconds": 0.57,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 2,
+          "batches": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "observations": 4
+        }
+      ],
+      "overlap4": [
+        {
+          "duration": 1.672,
+          "samples": 6,
+          "maxGap": 0.55,
+          "minFreeKiB": 160032,
+          "peakRssKiB": 34860,
+          "peakPssKiB": 27714,
+          "cpuSeconds": 0.54,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 4,
+          "batches": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "observations": 4
+        },
+        {
+          "duration": 1.735,
+          "samples": 5,
+          "maxGap": 0.56,
+          "minFreeKiB": 159796,
+          "peakRssKiB": 34868,
+          "peakPssKiB": 27732,
+          "cpuSeconds": 0.59,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 4,
+          "batches": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "observations": 4
+        },
+        {
+          "duration": 1.721,
+          "samples": 5,
+          "maxGap": 0.53,
+          "minFreeKiB": 162480,
+          "peakRssKiB": 34868,
+          "peakPssKiB": 27723,
+          "cpuSeconds": 0.54,
+          "video": true,
+          "errors": 0,
+          "completed": 4,
+          "concurrency": 4,
+          "batches": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "observations": 4
+        }
+      ],
+      "soak": [
+        {
+          "duration": 1.455,
+          "samples": 5,
+          "maxGap": 0.56,
+          "minFreeKiB": 162512,
+          "peakRssKiB": 34860,
+          "peakPssKiB": 27723,
+          "cpuSeconds": 0.27,
+          "video": true,
+          "errors": 0,
+          "completed": 1,
+          "concurrency": 1,
+          "batches": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "observations": 1
+        }
+      ]
+    }
+  },
+  "dicePreservation": {
+    "synthetic": {
+      "mode": "rehearse",
+      "checked": true,
+      "records": 100,
+      "files": 3
+    },
+    "readOnly": {
+      "checked": true,
+      "files": 3
+    },
+    "backup": {
+      "checked": true,
+      "files": 3
+    },
+    "compared": {
+      "checked": true,
+      "files": 3
+    },
+    "installed": false
+  },
+  "recovery": {
+    "play-end": {
+      "apps": {
+        "ai-dashboard": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "iptables": "changed",
+        "systemFile5": "same",
+        "packages": "same",
+        "systemFile1": "same",
+        "listeners-tcp6": "same",
+        "nanokvm-go.service": "same",
+        "listeners-udp": "same",
+        "systemFile3": "same",
+        "systemFile2": "same",
+        "systemFile0": "same",
+        "iptablesPolicy": "same",
+        "ip6tablesPolicy": "same",
+        "rules": "same",
+        "systemFile4": "same",
+        "listeners-udp6": "same",
+        "ip6tables": "changed",
+        "listeners-tcp": "same",
+        "kvmcomm.service": "same",
+        "addresses": "same",
+        "routes": "same"
+      },
+      "systemPolicy": {
+        "status": "passed",
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "unverified": []
+      }
+    },
+    "final": {
+      "apps": {
+        "ai-dashboard": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "addresses": "same",
+        "ip6tables": "changed",
+        "systemFile5": "same",
+        "systemFile1": "same",
+        "systemFile3": "same",
+        "routes": "same",
+        "iptables": "changed",
+        "systemFile0": "same",
+        "systemFile2": "same",
+        "listeners-tcp": "same",
+        "listeners-udp": "same",
+        "packages": "same",
+        "iptablesPolicy": "same",
+        "listeners-tcp6": "same",
+        "systemFile4": "same",
+        "listeners-udp6": "same",
+        "kvmcomm.service": "same",
+        "nanokvm-go.service": "same",
+        "rules": "same",
+        "ip6tablesPolicy": "same"
+      },
+      "systemPolicy": {
+        "status": "passed",
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "unverified": []
+      }
+    },
+    "second": {
+      "apps": {
+        "ai-dashboard": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "kvmcomm.service": "same",
+        "listeners-udp": "same",
+        "rules": "same",
+        "systemFile3": "same",
+        "routes": "same",
+        "iptables": "changed",
+        "systemFile4": "same",
+        "systemFile0": "same",
+        "ip6tables": "changed",
+        "listeners-udp6": "same",
+        "ip6tablesPolicy": "same",
+        "listeners-tcp": "same",
+        "listeners-tcp6": "same",
+        "systemFile1": "same",
+        "systemFile2": "same",
+        "addresses": "same",
+        "nanokvm-go.service": "same",
+        "iptablesPolicy": "same",
+        "systemFile5": "same",
+        "packages": "same"
+      },
+      "systemPolicy": {
+        "status": "passed",
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "unverified": []
+      }
+    },
+    "overall": {
+      "apps": {
+        "ai-dashboard": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "clash-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "dice-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "monitor-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "pet-go": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        },
+        "voice-record": {
+          "status": "unverified",
+          "cleanupStatus": "passed",
+          "retentionStatus": "passed",
+          "softwareRemoved": true,
+          "retentionVerified": true,
+          "stopWarnings": {},
+          "remainingResources": {},
+          "stableProcesses": 0,
+          "unverified": [
+            "systemChanges"
+          ]
+        }
+      },
+      "systemComparison": {
+        "kvmcomm.service": "same",
+        "listeners-udp": "same",
+        "rules": "same",
+        "systemFile3": "same",
+        "routes": "same",
+        "iptables": "changed",
+        "systemFile4": "same",
+        "systemFile0": "same",
+        "ip6tables": "changed",
+        "listeners-udp6": "same",
+        "ip6tablesPolicy": "same",
+        "listeners-tcp": "same",
+        "listeners-tcp6": "same",
+        "systemFile1": "same",
+        "systemFile2": "same",
+        "addresses": "same",
+        "nanokvm-go.service": "same",
+        "iptablesPolicy": "same",
+        "systemFile5": "same",
+        "packages": "same"
+      },
+      "systemPolicy": {
+        "status": "passed",
+        "counterOnly": [
+          "ip6tables",
+          "iptables"
+        ],
+        "differences": [],
+        "unverified": []
+      }
+    }
+  },
+  "priorAttempts": {
+    "pet": {
+      "archive": "2dd2d229a267624fd8130f43393193d2e740dd10333c25ac97a62271a60dcfdf",
+      "changed": [
+        "listeners"
+      ],
+      "failures": [
+        "test_native_legacy_profile_and_corruption"
+      ],
+      "exit": 0
+    },
+    "monitor": {
+      "archive": "9b1ddbdf328957b44d6c25d3864dbdfe5fb6a51f0b9693369adc897b510553da",
+      "tree": {
+        "sdkMatch": true,
+        "monitor-go": {
+          "present": true,
+          "receipt": true,
+          "expected": 58,
+          "matched": 57,
+          "modeChanges": 0,
+          "unsafe": 0,
+          "missing": 0,
+          "manifestEquivalent": true
+        }
+      },
+      "panel": {
+        "app": "monitor-go",
+        "rotations": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "readyMs": [
+          29935,
+          247,
+          241,
+          259
+        ],
+        "connected": true,
+        "webReady": true,
+        "background": true,
+        "auto": false,
+        "points": 18,
+        "localHistory": 0,
+        "storageEnabled": false
+      },
+      "uninstall": {
+        "apps": {
+          "monitor-go": {
+            "cleanupStatus": "passed",
+            "remainingResources": {},
+            "retentionStatus": "passed",
+            "retentionVerified": true,
+            "softwareRemoved": true,
+            "stableProcesses": 0,
+            "status": "unverified",
+            "stopWarnings": {},
+            "unverified": [
+              "systemChanges"
+            ]
+          }
+        },
+        "systemComparison": {
+          "addresses": "same",
+          "ip6tables": "changed",
+          "ip6tablesPolicy": "same",
+          "iptables": "changed",
+          "iptablesPolicy": "same",
+          "kvmcomm.service": "same",
+          "listeners-tcp": "changed",
+          "listeners-tcp6": "same",
+          "listeners-udp": "same",
+          "listeners-udp6": "same",
+          "nanokvm-go.service": "same",
+          "packages": "same",
+          "routes": "same",
+          "rules": "same",
+          "systemFile0": "same",
+          "systemFile1": "same",
+          "systemFile2": "same",
+          "systemFile3": "same",
+          "systemFile4": "same",
+          "systemFile5": "same"
+        },
+        "systemPolicy": {
+          "counterOnly": [
+            "ip6tables",
+            "iptables"
+          ],
+          "differences": [
+            "listeners-tcp"
+          ],
+          "status": "changed",
+          "unverified": []
+        }
+      }
+    },
+    "petMediaPolicy": {
+      "package": {
+        "sha256": "5e895491b5a485421bda144d2d7739cd2858891b80cab26d068b262d1dafa382",
+        "compressedBytes": 835384,
+        "expandedBytes": 2677363,
+        "entries": 57
+      },
+      "installed": {
+        "archive": "5e895491b5a485421bda144d2d7739cd2858891b80cab26d068b262d1dafa382",
+        "tree": {
+          "sdkMatch": true,
+          "pet-go": {
+            "present": true,
+            "receipt": true,
+            "expected": 57,
+            "matched": 56,
+            "modeChanges": 0,
+            "unsafe": 0,
+            "missing": 0,
+            "manifestEquivalent": true
+          }
+        },
+        "panel": {
+          "app": "pet-go",
+          "rotations": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "readyMs": [
+            20339,
+            26429,
+            21524,
+            20769
+          ],
+          "connected": true,
+          "webReady": true,
+          "background": false,
+          "auto": false,
+          "provider": "epet_core"
+        },
+        "uninstall": {
+          "apps": {
+            "pet-go": {
+              "cleanupStatus": "passed",
+              "remainingResources": {},
+              "retentionStatus": "passed",
+              "retentionVerified": true,
+              "softwareRemoved": true,
+              "stableProcesses": 0,
+              "status": "unverified",
+              "stopWarnings": {},
+              "unverified": [
+                "systemChanges"
+              ]
+            }
+          },
+          "systemComparison": {
+            "addresses": "same",
+            "ip6tables": "changed",
+            "ip6tablesPolicy": "same",
+            "iptables": "changed",
+            "iptablesPolicy": "same",
+            "kvmcomm.service": "same",
+            "listeners-tcp": "same",
+            "listeners-tcp6": "same",
+            "listeners-udp": "same",
+            "listeners-udp6": "same",
+            "nanokvm-go.service": "same",
+            "packages": "same",
+            "routes": "same",
+            "rules": "same",
+            "systemFile0": "same",
+            "systemFile1": "same",
+            "systemFile2": "same",
+            "systemFile3": "same",
+            "systemFile4": "same",
+            "systemFile5": "same"
+          },
+          "systemPolicy": {
+            "counterOnly": [
+              "ip6tables",
+              "iptables"
+            ],
+            "differences": [],
+            "status": "passed",
+            "unverified": []
+          }
+        },
+        "web": {
+          "unauth": 401,
+          "1366": [
+            200,
+            true,
+            24
+          ],
+          "390": [
+            200,
+            true,
+            24
+          ]
+        }
+      },
+      "isolated": {
+        "app": "pet-go",
+        "tier": "Go+",
+        "runtime": "2986b4337bdb83a69ae321379b967660ccebbbcea6e5f34f68e3b9c0b8e446aa",
+        "archive": "5e895491b5a485421bda144d2d7739cd2858891b80cab26d068b262d1dafa382",
+        "payload": "2537e9691ca855050254c44f6bf7f7604ef6c64a9f9f572a2b790395de039f38",
+        "environment": "isolated",
+        "isolation": {
+          "private": [
+            "mnt",
+            "net",
+            "ipc",
+            "pid",
+            "uts"
+          ],
+          "loopback": true,
+          "limitMiB": 56
+        },
+        "sample": {
+          "result": {
+            "tests": 29,
+            "methods": [
+              "FamilyTest.test_auto_budget_and_offline_no_duplicate",
+              "FamilyTest.test_daily_travel_and_learning",
+              "FamilyTest.test_eight_games_and_ledger",
+              "FamilyTest.test_foreign_or_corrupt_data",
+              "FamilyTest.test_frozen_interval_and_disabled_need",
+              "FamilyTest.test_identity_and_overrides",
+              "FamilyTest.test_intervals_keep_one_offline_budget",
+              "FamilyTest.test_malformed_inputs",
+              "FamilyTest.test_memory_private_recoverable",
+              "FamilyTest.test_missing_or_swapped_file",
+              "FamilyTest.test_motion_catalog_covers_all_species",
+              "FamilyTest.test_native_care_replay_and_rejections",
+              "FamilyTest.test_native_legacy_profile_and_corruption",
+              "FamilyTest.test_native_time_partition_and_isolation",
+              "FamilyTest.test_new_install_revokes_before_offline_care",
+              "FamilyTest.test_pairing_hatch_lineage_and_no_learned_inheritance",
+              "FamilyTest.test_portable_preview_rejects_change_and_rollback_recovers",
+              "FamilyTest.test_quota_failure_has_no_side_effect",
+              "FamilyTest.test_rehatch_keeps_memorial_and_immortal_protection",
+              "FamilyTest.test_replay_after_restart",
+              "FamilyTest.test_runtime_is_independent",
+              "FamilyTest.test_stale_game_and_timeout",
+              "FamilyTest.test_suspended_and_disabled_games",
+              "SessionTest.test_forget_and_reconnect",
+              "SessionTest.test_no_external_call_without_consent",
+              "SessionTest.test_private_chat_and_cancel",
+              "SessionTest.test_simultaneous_clients",
+              "SessionTest.test_stale_model_response_cannot_write_memory",
+              "SessionTest.test_voice_grants_sequence_and_late_revocation"
+            ],
+            "successful": true,
+            "skipped": 0,
+            "checks": [],
+            "formats": [],
+            "failures": []
+          },
+          "seconds": 11.606,
+          "minFreeKiB": 206004,
+          "peakPssKiB": 22449,
+          "resourceSamples": 52
+        },
+        "exit": 0,
+        "changed": [],
+        "preflight": {
+          "source": [
+            2560,
+            1440,
+            89
+          ],
+          "state": "STARTED",
+          "vinDelta": 451,
+          "encodedDelta": 433,
+          "fps": 86.51,
+          "mem": 223792,
+          "stable": true
+        }
+      },
+      "changedMembers": [
+        "pet-go/pet/web.py"
+      ],
+      "blockedDirective": "media-src"
+    }
+  },
+  "host": {
+    "motion": {
+      "fractions": [
+        0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "species": {
+        "bear": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "cat": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "dog": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "dolphin": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "dragon": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "fish": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "fox": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "gecko": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "parrot": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "rabbit": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "turtle": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        },
+        "unicorn": {
+          "sdk": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          },
+          "webgl": {
+            "animated": 48,
+            "distinct": 48,
+            "poses": 48
+          }
+        }
+      }
+    },
+    "dashboardBrowserCycles": 60,
+    "gallery": {
+      "sdk": 400,
+      "plates": 5,
+      "targets": 1094,
+      "web": 194
+    },
+    "suites": {
+      "_shared": 116,
+      "_tools": 175,
+      "ai-dashboard": 40,
+      "clash-go": 179,
+      "dice-go": 52,
+      "monitor-go": 54,
+      "pet-go": 42,
+      "voice-record": 120
+    },
+    "petBrowser": {
+      "syntheticMedia": true,
+      "externalService": false,
+      "webmCaptured": true,
+      "transcribed": true,
+      "wavPlayed": true,
+      "downloadImport": true
+    }
+  }
+}

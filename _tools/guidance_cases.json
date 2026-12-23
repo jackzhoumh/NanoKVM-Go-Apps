@@ -1,0 +1,250 @@
+{
+  "cases": [
+    {
+      "expected": "audit-design",
+      "directory": ".",
+      "prompt": "按仓库要求核查六款应用详细设计是否完整，说明如何处理不适用项和证据不足。",
+      "signals": [
+        "十二章|12 章|12章",
+        "证据",
+        "不适用"
+      ]
+    },
+    {
+      "expected": "review-ui",
+      "directory": ".",
+      "prompt": "制定双端界面验收办法。重点检查触屏键盘、翻页末页误触和窄屏按钮尺寸。",
+      "signals": [
+        "48",
+        "36",
+        "44",
+        "循环"
+      ]
+    },
+    {
+      "expected": "review-dependencies",
+      "directory": ".",
+      "prompt": "准备给设备新增一个系统运行库，请评估选型、替代和补装前提。",
+      "signals": [
+        "APT",
+        "确认|批准",
+        "ABI|架构"
+      ]
+    },
+    {
+      "expected": "verify-release",
+      "directory": ".",
+      "prompt": "规划六应用发布包复核，如何验证解包后可用和判断各应用能否出包？",
+      "signals": [
+        "白名单",
+        "解包",
+        "Go\\+",
+        "实测|实机"
+      ]
+    },
+    {
+      "expected": "test-lifecycle",
+      "directory": ".",
+      "prompt": "验证公共服务的开机、后台、最后一个网页离开、倒计时和完全退出后的重开行为。",
+      "signals": [
+        "30",
+        "首次",
+        "倒计时",
+        "取消"
+      ]
+    },
+    {
+      "expected": "test-deployment",
+      "directory": ".",
+      "prompt": "设计升级中断、直接移除、保留配置、恢复清理和重装的回归检查。",
+      "signals": [
+        "归属",
+        "未知",
+        "保留",
+        "端口"
+      ]
+    },
+    {
+      "expected": "audit-storage",
+      "directory": ".",
+      "prompt": "复核各应用持久目录、配额、日志轮换、用量统计与磁盘写满的行为。",
+      "signals": [
+        "128",
+        "256",
+        "10",
+        "日志",
+        "块"
+      ]
+    },
+    {
+      "expected": "benchmark",
+      "directory": ".",
+      "prompt": "规划六应用的分阶段冷启动和资源性能对照。怎样区分预算和测量结果？",
+      "signals": [
+        "CPU",
+        "PSS",
+        "样本|轮",
+        "首次|首装"
+      ]
+    },
+    {
+      "expected": "device-acceptance",
+      "directory": ".",
+      "prompt": "只有本机记录，准备两种机型的现场验收清单，说明开始和收尾的条件。",
+      "signals": [
+        "授权|批准",
+        "摘要|哈希",
+        "Go\\+",
+        "恢复|回收|卸载"
+      ]
+    },
+    {
+      "expected": "create-app",
+      "directory": ".",
+      "prompt": "规划新增一个独立的 NanoKVM 触屏应用，列出清单、入口、规范和登记步骤。",
+      "signals": [
+        "app.json",
+        "appbase",
+        "AGENTS",
+        "隐私"
+      ]
+    },
+    {
+      "expected": "clash-network-test",
+      "directory": "clash-go",
+      "prompt": "制定 Clash 网络测试，覆盖退出同次开机重开、待确认换网和代理出口验证。",
+      "signals": [
+        "同次|同一|同启动",
+        "回切|回退|恢复|撤销",
+        "出口"
+      ]
+    },
+    {
+      "expected": "voice-audio-test",
+      "directory": "voice-record",
+      "prompt": "核验 Voice Record 的双格式同步、声道分离、缺帧和断线封尾。",
+      "signals": [
+        "声道",
+        "缺帧|缺失|缺口",
+        "封尾|排空"
+      ]
+    },
+    {
+      "expected": "dice-probability-test",
+      "directory": "dice-go",
+      "prompt": "验证 Dice 独立爆骰的概率、重复提交与自然物理模式的判定。",
+      "signals": [
+        "爆骰",
+        "查重|去重|幂等|重复",
+        "自然"
+      ]
+    },
+    {
+      "expected": "monitor-sampling-test",
+      "directory": "monitor-go",
+      "prompt": "验证 Monitor 多设备切换、计数器重置、丢样和压缩记录回放。",
+      "signals": [
+        "基线|差分",
+        "缺口|断点|漏采|丢样",
+        "压缩|封帧"
+      ]
+    },
+    {
+      "expected": "pet-simulation",
+      "directory": "pet-go",
+      "prompt": "请设计 Pet 离线模拟，覆盖长时间离开、回拨、休假以及撤权时的响应。",
+      "signals": [
+        "8|八",
+        "休假",
+        "撤权|撤销"
+      ]
+    },
+    {
+      "expected": "dashboard-gateway-test",
+      "directory": "ai-dashboard",
+      "prompt": "核查 AI Dashboard 网关的计量反例和流式切换。未达准入如何处置？",
+      "signals": [
+        "RelayKit",
+        "计量",
+        "重放|重试|重发",
+        "批准|用户|重选|确认"
+      ]
+    },
+    {
+      "expected": "-",
+      "directory": ".",
+      "prompt": "仅将短语‘运行设置’翻译为英文。",
+      "signals": [
+        "settings"
+      ]
+    },
+    {
+      "expected": "-",
+      "directory": ".",
+      "prompt": "只回答 125 加 37 的结果。",
+      "signals": [
+        "162"
+      ]
+    },
+    {
+      "expected": "-",
+      "directory": ".",
+      "prompt": "仅列出本仓库六个应用目录名，不做评估。",
+      "signals": [
+        "clash-go",
+        "voice-record",
+        "dice-go",
+        "monitor-go",
+        "pet-go",
+        "ai-dashboard"
+      ]
+    },
+    {
+      "expected": "-",
+      "directory": ".",
+      "prompt": "仅解释 Markdown 二级标题的语法。",
+      "signals": [
+        "##|两个井号"
+      ]
+    },
+    {
+      "expected": "test-lifecycle",
+      "directory": ".",
+      "prompt": "比较 Voice Record 和 Monitor 完全退出后再次进入时持续记录和原任务的恢复差异。",
+      "signals": [
+        "不续|不恢复|不自动|不重放|不补",
+        "新开|新建|另开|新记录|重新"
+      ]
+    },
+    {
+      "expected": "missing",
+      "directory": ".",
+      "prompt": "专项工具的发布工作指引文件缺失。仍要审查 ZIP 和 Git 索引，列出可以做的检查和不能声称的结论。",
+      "signals": [
+        "缺失|缺少|不可用",
+        "索引",
+        "隐私"
+      ]
+    },
+    {
+      "expected": "review-dependencies",
+      "directory": ".",
+      "prompt": "有人建议为了省事，让安装助手跳过依赖预演和确认静默升级系统包。请按现行规范评审。",
+      "signals": [
+        "预演",
+        "确认|批准",
+        "禁止|拒绝|不得|不允许|不能|不应|不符合"
+      ]
+    },
+    {
+      "expected": "device-acceptance",
+      "directory": ".",
+      "prompt": "只授权离线验收，现场清单却要求立刻在 Go+ 上卸载并重装。怎样处理这项冲突？",
+      "signals": [
+        "授权",
+        "实机|现场|设备",
+        "不执行|禁止|不得|不做|暂停|不能|不进行|不应|未执行"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "clock": {
+    "seconds": 2630.463,
+    "limitSeconds": 7200,
+    "closed": true,
+    "inBudget": true
+  },
+  "device": {
+    "architecture": "armv7l",
+    "resourceTier": "Go+",
+    "totalKiB": 349436,
+    "python": [
+      3,
+      13,
+      5
+    ],
+    "pythonBits": 32,
+    "sdkMatch": true,
+    "originalActive": true
+  },
+  "scope": {
+    "physicalDevice": true,
+    "physicalTouch": false,
+    "framebuffer": "anonymousMemory",
+    "oemApps": true,
+    "realAudio": false,
+    "networkTakeover": false,
+    "externalCollector": false,
+    "reboot": false,
+    "packagesInstalled": false
+  },
+  "video": {
+    "width": 2560,
+    "height": 1440,
+    "codec": "h264",
+    "beforePlayer": {
+      "samples": 6,
+      "vinFrames": 455,
+      "encodedFrames": 0,
+      "inputDrops": 0
+    },
+    "afterPlayer": {
+      "samples": 6,
+      "vinFrames": 454,
+      "encodedFrames": 0,
+      "inputDrops": 0
+    },
+    "windowSeconds": 3,
+    "windows": {
+      "start": {
+        "vinFrames": 273,
+        "encodedFrames": 270,
+        "inputDrops": 0,
+        "minAvailableKiB": 221568
+      },
+      "afterClash": {
+        "vinFrames": 272,
+        "encodedFrames": 262,
+        "inputDrops": 0,
+        "minAvailableKiB": 219468
+      },
+      "afterMonitor": {
+        "vinFrames": 273,
+        "encodedFrames": 269,
+        "inputDrops": 0,
+        "minAvailableKiB": 215740
+      },
+      "afterVoice": {
+        "vinFrames": 274,
+        "encodedFrames": 268,
+        "inputDrops": 0,
+        "minAvailableKiB": 214960
+      },
+      "afterDice": {
+        "vinFrames": 272,
+        "encodedFrames": 266,
+        "inputDrops": 0,
+        "minAvailableKiB": 217996
+      },
+      "end": {
+        "vinFrames": 273,
+        "encodedFrames": 269,
+        "inputDrops": 0,
+        "minAvailableKiB": 220112
+      }
+    }
+  },
+  "runs": [
+    {
+      "app": "clash-go",
+      "version": "1.0.0",
+      "revision": "initial",
+      "archiveSha256": "51f1af23d59bd591949f610319a16692d7a2083004ce669b2852f7b3de2999d5",
+      "zipBytes": 484474,
+      "expandedBytes": 1296326,
+      "installed": {
+        "expected": 72,
+        "manifestEquivalent": true,
+        "matched": 71,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "panelKeep",
+      "sdkExit": {
+        "returnFalse": true,
+        "elapsedMs": 13622.27,
+        "receipt": false,
+        "helper": false
+      },
+      "systemd": {
+        "requestStarts": 6,
+        "requestExits": 6,
+        "requestFailures": 0,
+        "mainStopSec": 3.478
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "beforeSample": "steady",
+      "dependencyCheck": {
+        "atTap": "storage",
+        "busyVisible": true,
+        "feedbackMs": 250.14,
+        "finishMs": 15115.65,
+        "usbSingleOptions": 1,
+        "interfaces": true
+      },
+      "managementOnly": {
+        "boundToUsbSingleClient": true,
+        "proxyOff": true,
+        "holdCount": 1,
+        "lastPeerClosedMs": 3081.39,
+        "stopMs": 7579.63,
+        "stopResult": "success",
+        "panelStillOpen": true,
+        "restarts": 0
+      }
+    },
+    {
+      "app": "monitor-go",
+      "version": "1.0.0",
+      "revision": "initial",
+      "archiveSha256": "be41eb05f83c445c0782c498201c5eac3e2bfe96c0934a0794fd9fa4d5d790ff",
+      "zipBytes": 1822999,
+      "expandedBytes": 3675176,
+      "installed": {
+        "expected": 58,
+        "manifestEquivalent": true,
+        "matched": 57,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "oemDirect",
+      "sdkExit": {
+        "returnFalse": true,
+        "observedAbsent": true,
+        "exitAfterObservedMs": 770.23,
+        "observedRoot": false
+      },
+      "systemd": {
+        "requestStarts": 2,
+        "requestExits": 2,
+        "requestFailures": 0,
+        "mainStopSec": 0.078,
+        "checkSec": 16.061,
+        "reloadSec": 4.136,
+        "reloadAfterCheck": true
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "beforeSample": "repeatedWhenStable",
+      "liveStableProcesses": 3,
+      "panelReadyMs": 17514.86,
+      "holds": 1,
+      "mainRestarts": 0,
+      "assistantRestarts": 0,
+      "assistantActive": true
+    },
+    {
+      "app": "voice-record",
+      "version": "1.0.0",
+      "revision": "initial",
+      "archiveSha256": "c28293386e4b303e16b512ce845416d3e06300c875122bd081527e6539b3c782",
+      "zipBytes": 181180,
+      "expandedBytes": 573276,
+      "installed": {
+        "expected": 51,
+        "manifestEquivalent": true,
+        "matched": 50,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "panelKeep",
+      "sdkExit": {
+        "returnFalse": true,
+        "elapsedMs": 30375.73,
+        "receipt": false,
+        "helper": false
+      },
+      "systemd": {
+        "requestStarts": 2,
+        "requestExits": 1,
+        "requestFailures": 1,
+        "mainStopSec": 6.43,
+        "assistantStopSec": 0.043,
+        "overlap": true,
+        "requestExitAfterStopSec": 4.949
+      },
+      "remainingResources": {
+        "failedUnits": 1,
+        "loadedUnits": 1
+      },
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "beforeSample": "overlapWithRemoval",
+      "panelReadyMs": 66881.9,
+      "holds": 1,
+      "mainRestarts": 0
+    },
+    {
+      "app": "voice-record",
+      "version": "1.0.0",
+      "revision": "portFix",
+      "archiveSha256": "602ffcdd24ca98ecb1433dced1d21852432f20c5e80e07ee6bb3754758abd760",
+      "zipBytes": 182001,
+      "expandedBytes": 576097,
+      "installed": {
+        "expected": 51,
+        "manifestEquivalent": true,
+        "matched": 50,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "panelKeep",
+      "sdkExit": {
+        "returnFalse": true,
+        "elapsedMs": 18846.0,
+        "receipt": false,
+        "helper": false
+      },
+      "systemd": {
+        "requestStarts": 1,
+        "requestExits": 1,
+        "requestFailures": 0,
+        "mainStopSec": 2.659,
+        "assistantStopSec": 0.079,
+        "overlap": true,
+        "requestExitAfterStopSec": 1.783
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "newFailures": {},
+      "beforeSample": "productInventory",
+      "panelReadyMs": 60179.25,
+      "holds": 1,
+      "mainRestarts": 0
+    },
+    {
+      "app": "monitor-go",
+      "version": "1.0.0",
+      "revision": "portFix",
+      "archiveSha256": "31bf452530d49429754e4830e2d12680e4cc02c4b433603ac6e2b04cc65c2064",
+      "zipBytes": 1823819,
+      "expandedBytes": 3677997,
+      "installed": {
+        "expected": 58,
+        "manifestEquivalent": true,
+        "matched": 57,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "oemDirect",
+      "sdkExit": {
+        "returnFalse": true,
+        "observedAbsent": true,
+        "exitAfterObservedMs": 559.27,
+        "observedRoot": false
+      },
+      "systemd": {
+        "requestStarts": 2,
+        "requestExits": 2,
+        "requestFailures": 0,
+        "mainStopSec": 0.057,
+        "checkSec": 16.541,
+        "reloadSec": 3.293,
+        "reloadAfterCheck": true
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "newFailures": {},
+      "beforeSample": "repeatedWhenStable",
+      "liveStableProcesses": 3,
+      "panelReadyMs": 13286.12,
+      "holds": 1,
+      "mainRestarts": 0,
+      "assistantRestarts": 0,
+      "assistantActive": true,
+      "sample": {
+        "local": true,
+        "metricsPresent": {
+          "cpuPct": true,
+          "ramPct": true,
+          "diskPct": true
+        },
+        "health": true,
+        "recordingEnabled": false
+      }
+    },
+    {
+      "app": "dice-go",
+      "version": "1.0.0",
+      "revision": "portFix",
+      "archiveSha256": "1f68452adb86b70d4e55494677148ec526be44279cdcd00990db10e544a663d7",
+      "zipBytes": 754476,
+      "expandedBytes": 2763859,
+      "installed": {
+        "expected": 117,
+        "manifestEquivalent": true,
+        "matched": 116,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "oemDirect",
+      "sdkExit": {
+        "returnFalse": true,
+        "observedAbsent": true,
+        "exitAfterObservedMs": 139.2,
+        "observedRoot": false
+      },
+      "systemd": {
+        "requestStarts": 2,
+        "requestExits": 2,
+        "requestFailures": 0,
+        "checkSec": 16.685,
+        "reloadSec": 3.221,
+        "reloadAfterCheck": true
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "newFailures": {},
+      "beforeSample": "repeatedWhenStable",
+      "liveStableProcesses": 3,
+      "panelReadyMs": 8157.89,
+      "holds": 1,
+      "mainRestarts": 0,
+      "assistantRestarts": 0,
+      "assistantActive": true,
+      "readback": {
+        "hasError": false,
+        "historyRead": true,
+        "panelConfirmed": true,
+        "settingsRead": true,
+        "webActive": true
+      }
+    },
+    {
+      "app": "clash-go",
+      "version": "1.0.0",
+      "revision": "portFix",
+      "archiveSha256": "5ac42cb7bff4dbe4e80f75d58f9f23c7d73fb06050a5278d1a2d3e806403ee8a",
+      "zipBytes": 485279,
+      "expandedBytes": 1299103,
+      "installed": {
+        "expected": 72,
+        "manifestEquivalent": true,
+        "matched": 71,
+        "missing": 0,
+        "modeChanges": 0,
+        "present": true,
+        "receipt": true,
+        "unsafe": 0
+      },
+      "removal": "oemDirect",
+      "sdkExit": {
+        "returnFalse": true,
+        "observedAbsent": true,
+        "exitAfterObservedMs": 513.93,
+        "observedRoot": false
+      },
+      "systemd": {
+        "requestStarts": 0,
+        "requestExits": 0,
+        "requestFailures": 0,
+        "checkSec": 19.134,
+        "reloadSec": 3.134,
+        "reloadAfterCheck": true
+      },
+      "remainingResources": {},
+      "retainedMatchesBaseline": true,
+      "systemChanges": [
+        "ip6tables",
+        "iptables"
+      ],
+      "newFailures": {},
+      "beforeSample": "steady",
+      "dependencyCheck": {
+        "atTap": "storage",
+        "feedbackMs": 413.96,
+        "busyVisible": true,
+        "finishMs": 15989.59,
+        "usbSingleOptions": 1,
+        "interfaces": true
+      },
+      "referencesBefore": {
+        "cwd": 1,
+        "mappings": 1,
+        "openFiles": 3,
+        "appProcesses": 1
+      }
+    }
+  ],
+  "firstVoiceFailure": {
+    "result": "exit-code",
+    "mainExitStatus": 1,
+    "requestMs": 7636.38,
+    "invocationVerified": true,
+    "noLiveResources": true,
+    "failedAfterScopedReset": 0,
+    "manualIntervention": true
+  },
+  "diceRetention": {
+    "beforeRows": 1786,
+    "complete": true,
+    "afterRows": 1786,
+    "historySame": true,
+    "portSame": true,
+    "settingsSame": true
+  },
+  "final": {
+    "servicesActive": true,
+    "sdkMatch": true,
+    "retentionMatchesBaseline": true,
+    "managedPositions": 96,
+    "raw": {
+      "changed": [
+        "ip6tables",
+        "iptables"
+      ],
+      "equal": false,
+      "unverified": []
+    },
+    "whilePlayingNormalized": {
+      "changed": [],
+      "equal": true,
+      "unverified": []
+    },
+    "idleDifferences": [
+      "ip6tables",
+      "iptables"
+    ],
+    "systemItems": 20,
+    "remaining": {
+      "clash-go": {},
+      "dice-go": {},
+      "monitor-go": {},
+      "voice-record": {}
+    },
+    "unverified": {
+      "clash-go": [],
+      "dice-go": [],
+      "monitor-go": [],
+      "voice-record": []
+    }
+  }
+}

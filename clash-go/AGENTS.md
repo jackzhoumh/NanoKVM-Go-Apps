@@ -1,0 +1,1 @@
+../docs/clash-go/AGENTS.md

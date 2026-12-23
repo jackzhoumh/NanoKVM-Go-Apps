@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Monitor · 存储格式实测</title>
+<style>
+:root {color-scheme:light; --ink:#132846;--blue:#225ab2;--teal:#087869;--soft:#566d86;--line:#dce5ee;--accent:#ae561a;}
+* {box-sizing:border-box}
+body {margin:0; color:var(--ink); background:#f2f6fb; font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+header {background:var(--ink);color:white}
+.wrap {max-width:1380px;margin:auto;padding:22px 3.5%}
+header .wrap {display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.logo {font:700 24px "Trebuchet MS",sans-serif;display:flex;align-items:center;gap:9px}
+svg {stroke:#74e0db;fill:none;stroke-width:3;stroke-linejoin:round;width:36px}
+h1 {margin:0;font-size:20px;font-weight:550}
+h2 {font-size:18px;margin:0}
+p {margin:6px 0}
+header p {margin-left:auto;font:13px ui-monospace,monospace;color:#bbeae9}
+button,select {background:white;border:1px solid #cbd8e7;color:inherit;font:inherit;font-size:14px;padding:9px 14px;border-radius:7px;cursor:pointer}
+button:focus-visible,select:focus-visible,div:focus-visible {outline:3px solid #d58832;outline-offset:2px}
+.controls,nav,.group,.summary {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls {justify-content:space-between}
+button[aria-pressed=true] {color:white;background:var(--blue);border-color:var(--blue)}
+button:hover:not([aria-pressed=true]) {background:#e2edff}
+#case {color:var(--soft);margin:16px 0 7px;font-size:14px}
+.summary {justify-content:space-between;margin:0 0 18px;padding:14px 20px;background:#e1eef5;border-left:4px solid var(--teal)}
+.summary b {color:var(--teal)}
+.summary p {margin:0}
+.summary label {font-size:13px;white-space:nowrap}
+.sheet {overflow:auto;background:white;border:1px solid var(--line);border-radius:10px}
+table {width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td,th {padding:10px 10px;border-bottom:1px solid var(--line);font-size:14px}
+th {color:var(--soft);font-weight:500;background:#f8faff}
+th:nth-child(1),td:nth-child(1) {position:sticky;left:0;text-align:left;z-index:1;background:white}
+th:nth-child(1) {background:#f8faff}
+th:nth-child(2) {text-align:left}
+td:nth-child(1) {font-weight:600}
+td:nth-child(n+3) {font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px}
+tr:last-child td {border-bottom:0}
+tr:hover td {background:#f1f7ff}
+.track {width:19%;min-width:130px}
+.bar {width:100%;background:#e8eef5;height:10px;border-radius:3px}
+.bar i {display:block;height:100%;min-width:1px;border-radius:3px;background:#7299d3}
+.actual td:first-child {color:var(--teal)}
+.actual .bar i {background:var(--teal)}
+small {font-size:12px;color:var(--soft)}
+td small {font-weight:400;display:block}
+.selected {background:#edf5fe;color:#164d9f;font-weight:700}
+#note {font-size:14px;line-height:1.7;color:var(--soft);margin:13px 0 18px}
+section {margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+section p {color:#38536e;font-size:14px}
+footer {padding:16px 0;color:var(--soft);font-size:13px}
+@media(max-width:840px) {
+ header .wrap {gap:12px} header p {display:none}
+ .wrap {padding:16px 12px} h1 {font-size:17px}
+ .controls {gap:12px}
+ button,select {padding:8px 10px}
+ .group,nav {gap:5px}
+ .summary {padding:10px 12px}
+ .summary p {width:100%}
+ .summary label {display:flex;align-items:center;gap:3px}.summary label:last-child{flex-wrap:wrap}.summary label select{max-width:130px}
+ th,td {padding:9px 8px}
+ .track {display:none}
+ td:nth-child(1) {font-size:13px}
+ .selected {box-shadow:0 2px 0 #99badc inset}
+ .sheet {max-height:66vh}
+ thead th {position:sticky;top:0;z-index:2}
+ thead th:nth-child(1) {z-index:3}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 20H8L14 4L21 28L27 12L31 20H39"/></svg>Monitor</div>
+<h1>存储格式实测</h1><p>x86_64 · ext4 · 5 轮中位数</p></div></header>
+<main class="wrap">
+<div class="controls">
+<div class="group" role="group" aria-label="选择负载"><button data-case="default">默认采样</button><button data-case="mixed">高频＋进程</button></div>
+<nav aria-label="选择阶段"><button data-mode="direct">持续写入</button><button data-mode="export">现有导出</button><button data-mode="offline">离线对照</button></nav>
+</div>
+<p id="case"></p>
+<div class="summary">
+<p id="leader" aria-live="polite"></p>
+<label><input type="checkbox" id="all"> 显示全部列</label><label>从小到大 <select id="order"></select></label>
+</div>
+<div class="sheet" tabindex="0" role="region" aria-label="表格可横向滚动">
+<table aria-label="各存储方式实测"><thead><tr id="heading"></tr></thead><tbody></tbody></table>
+</div>
+<p id="note"></p>
+<section><h2>如何读这份结果</h2>
+<p>每轮 10 分钟的合成数据，覆盖本机和 10 个远端。各方案均已核对五类记录和时间窗结果。绿色标出 Monitor 现有功能。其余为开发机对照。</p>
+<p>体积含必要索引。写入统计为 Linux 进程 write_bytes，包含重复写入，无法据此确定闪存实际写入量。内存为进程峰值 RSS，含解释器、依赖和输入缓冲。单位为 MiB，均按 1024 换算。</p>
+<p>全读还原为 Python 对象。查询为重新打开文件，统计本机最后 60 秒 CPU 有效样本的数量和总和。两项均使用热缓存。耗时单位为 ms，导入耗时只计额外依赖。</p>
+</section>
+<footer>数据只代表当前开发机、测试布局和合成负载。Go 与 Go+ 硬件性能待验。可使用 Tab 聚焦表格并用方向键横向查看全部指标。</footer>
+</main>
+<script type="application/json" id="results">{"default":{"cbor":{"activeKiB":1796,"allocatedBytes":1839104,"baselineKiB":35332,"bytes":1834340,"commits":120,"cpuMs":14.1592,"importMs":0.6379,"maxMs":5.4303,"p95Ms":1.8506,"peakKiB":36060,"scanCpuMs":11.7652,"scanMs":11.7646,"wallMs":218.5947,"windowMs":11.5639,"writeIoBytes":2322432,"writePeakKiB":36060},"cbor.zst":{"activeKiB":432,"allocatedBytes":442368,"baselineKiB":35232,"bytes":440240,"commits":120,"cpuMs":18.7292,"importMs":0.6415,"maxMs":5.8502,"p95Ms":1.8681,"peakKiB":36148,"scanCpuMs":25.0761,"scanMs":25.0746,"wallMs":219.2161,"windowMs":24.1028,"writeIoBytes":929792,"writePeakKiB":36076},"csv":{"activeKiB":2496,"allocatedBytes":2555904,"baselineKiB":34408,"bytes":2548751,"commits":120,"cpuMs":38.1396,"importMs":0.0034,"maxMs":5.4728,"p95Ms":2.7589,"peakKiB":35068,"scanCpuMs":17.7812,"scanMs":17.8165,"wallMs":238.8495,"windowMs":11.6708,"writeIoBytes":3039232,"writePeakKiB":35004},"csv.wide":{"activeKiB":956,"allocatedBytes":978944,"baselineKiB":34464,"bytes":973844,"commits":120,"cpuMs":24.9191,"importMs":0.0035,"maxMs":5.9939,"p95Ms":2.5819,"peakKiB":35168,"scanCpuMs":19.712,"scanMs":19.7171,"wallMs":224.365,"windowMs":6.2736,"writeIoBytes":1462272,"writePeakKiB":35064},"csv.wide.zst":{"activeKiB":288,"allocatedBytes":294912,"baselineKiB":34428,"bytes":294514,"commits":120,"cpuMs":27.9077,"importMs":0.0032,"maxMs":5.3664,"p95Ms":2.7103,"peakKiB":35236,"scanCpuMs":20.1689,"scanMs":20.1681,"wallMs":228.1042,"windowMs":7.245,"writeIoBytes":782336,"writePeakKiB":35132},"csv.zst":{"activeKiB":464,"allocatedBytes":475136,"baselineKiB":34400,"bytes":468311,"commits":120,"cpuMs":43.3617,"importMs":0.0034,"maxMs":5.8743,"p95Ms":2.767,"peakKiB":35284,"scanCpuMs":19.5193,"scanMs":19.518,"wallMs":248.7138,"windowMs":13.3749,"writeIoBytes":958464,"writePeakKiB":35148},"duckdb":{"allocatedBytes":1060864,"baselineKiB":100880,"bytes":1060864,"cpuMs":71.4658,"extraSyncCpuMs":0.1607,"extraSyncMs":2.258,"importMs":208.2614,"peakKiB":151232,"scanCpuMs":32.7791,"scanMs":24.8277,"wallMs":72.7413,"windowMs":12.1973,"writeIoBytes":2150400,"writePeakKiB":151232},"export.csv.zip":{"allocatedBytes":618496,"baselineKiB":34468,"bytes":616984,"cpuMs":156.3965,"extraSyncCpuMs":0.093,"extraSyncMs":5.456,"importMs":0.0034,"peakKiB":35316,"scanCpuMs":24.5877,"scanMs":24.5894,"wallMs":156.3934,"windowMs":17.3796,"writeIoBytes":618496,"writePeakKiB":35192},"export.jsonl.gz":{"allocatedBytes":552960,"baselineKiB":34396,"bytes":550141,"cpuMs":47.7731,"extraSyncCpuMs":0.1143,"extraSyncMs":5.1377,"importMs":0.0035,"peakKiB":35200,"scanCpuMs":10.4498,"scanMs":10.4493,"wallMs":47.7715,"windowMs":10.4534,"writeIoBytes":552960,"writePeakKiB":35068},"export.sqlite":{"allocatedBytes":2555904,"baselineKiB":34500,"bytes":2555904,"cpuMs":45.4851,"extraSyncCpuMs":0.0519,"extraSyncMs":0.0729,"importMs":0.0033,"peakKiB":36520,"scanCpuMs":7.3015,"scanMs":7.3073,"wallMs":75.8395,"windowMs":0.1997,"writeIoBytes":2637824,"writePeakKiB":35944},"feather":{"allocatedBytes":253952,"baselineKiB":78416,"bytes":253786,"cpuMs":33.1853,"extraSyncCpuMs":0.1852,"extraSyncMs":5.8424,"importMs":123.1123,"peakKiB":102048,"scanCpuMs":11.1175,"scanMs":11.1519,"wallMs":33.1882,"windowMs":1.7687,"writeIoBytes":253952,"writePeakKiB":98876},"json":{"allocatedBytes":2301952,"baselineKiB":34476,"bytes":2297463,"cpuMs":21.7364,"extraSyncCpuMs":0.5854,"extraSyncMs":6.3093,"importMs":0.0033,"peakKiB":50388,"scanCpuMs":8.2574,"scanMs":8.2567,"wallMs":21.7357,"windowMs":5.1865,"writeIoBytes":2297856,"writePeakKiB":34964},"jsonl":{"activeKiB":2248,"allocatedBytes":2301952,"baselineKiB":34412,"bytes":2297462,"commits":120,"cpuMs":7.8639,"importMs":0.0034,"maxMs":5.1676,"p95Ms":1.8557,"peakKiB":35108,"scanCpuMs":4.9581,"scanMs":4.9578,"wallMs":217.6374,"windowMs":4.8584,"writeIoBytes":2785280,"writePeakKiB":35004},"jsonl.gz":{"activeKiB":596,"allocatedBytes":610304,"baselineKiB":34416,"bytes":605257,"commits":120,"cpuMs":20.7531,"importMs":0.0033,"maxMs":5.5654,"p95Ms":2.5958,"peakKiB":35208,"scanCpuMs":12.5417,"scanMs":12.5408,"wallMs":226.1372,"windowMs":12.3211,"writeIoBytes":1093632,"writePeakKiB":35136},"jsonl.zst":{"activeKiB":412,"allocatedBytes":421888,"baselineKiB":34404,"bytes":414373,"commits":120,"cpuMs":11.4071,"importMs":0.0034,"maxMs":5.0444,"p95Ms":1.8674,"peakKiB":35220,"scanCpuMs":6.2522,"scanMs":6.2518,"wallMs":217.9211,"windowMs":6.1591,"writeIoBytes":905216,"writePeakKiB":35092},"monitor":{"activeKiB":320,"allocatedBytes":327680,"baselineKiB":34404,"bytes":315814,"commits":120,"cpuMs":33.0164,"importMs":0.0035,"maxMs":7.7686,"p95Ms":4.5733,"peakKiB":35140,"scanCpuMs":18.0022,"scanMs":18.0078,"wallMs":463.8181,"windowMs":14.424,"writeIoBytes":1298432,"writePeakKiB":35140},"msgpack":{"activeKiB":1796,"allocatedBytes":1839104,"baselineKiB":35068,"bytes":1833549,"commits":120,"cpuMs":9.6362,"importMs":1.2951,"maxMs":5.3221,"p95Ms":1.8639,"peakKiB":37352,"scanCpuMs":9.4,"scanMs":9.4009,"wallMs":218.4544,"windowMs":8.582,"writeIoBytes":2322432,"writePeakKiB":35700},"msgpack.zst":{"activeKiB":436,"allocatedBytes":446464,"baselineKiB":35028,"bytes":442869,"commits":120,"cpuMs":13.6085,"importMs":1.3156,"maxMs":5.5656,"p95Ms":1.8442,"peakKiB":37600,"scanCpuMs":11.4198,"scanMs":11.4189,"wallMs":219.7594,"windowMs":9.7606,"writeIoBytes":933888,"writePeakKiB":35824},"parquet":{"allocatedBytes":315392,"baselineKiB":82968,"bytes":314151,"cpuMs":37.2585,"extraSyncCpuMs":0.2395,"extraSyncMs":5.8165,"importMs":131.5562,"peakKiB":110812,"scanCpuMs":12.318,"scanMs":12.3096,"wallMs":37.2571,"windowMs":1.0359,"writeIoBytes":315392,"writePeakKiB":103916},"sqlite.wal":{"activeKiB":5924,"allocatedBytes":2555904,"baselineKiB":34432,"bytes":2555904,"commits":120,"cpuMs":20.6822,"importMs":0.0033,"maxMs":7.1672,"p95Ms":1.9422,"peakKiB":36388,"scanCpuMs":7.3801,"scanMs":7.3796,"wallMs":237.4977,"windowMs":0.2619,"writeIoBytes":9383936,"writePeakKiB":35804},"sqlite.wide":{"activeKiB":4812,"allocatedBytes":827392,"baselineKiB":34412,"bytes":827392,"commits":120,"cpuMs":21.8025,"importMs":0.0036,"maxMs":7.0712,"p95Ms":1.9613,"peakKiB":36396,"scanCpuMs":11.1087,"scanMs":11.115,"wallMs":239.0094,"windowMs":0.1776,"writeIoBytes":6418432,"writePeakKiB":35808}},"mixed":{"cbor":{"activeKiB":12196,"allocatedBytes":12488704,"baselineKiB":35332,"bytes":12480818,"commits":120,"cpuMs":76.4221,"importMs":0.6179,"maxMs":6.7057,"p95Ms":3.7289,"peakKiB":36348,"scanCpuMs":77.1813,"scanMs":77.1785,"wallMs":300.2708,"windowMs":77.3307,"writeIoBytes":12972032,"writePeakKiB":36348},"cbor.zst":{"activeKiB":2240,"allocatedBytes":2293760,"baselineKiB":35324,"bytes":2286068,"commits":120,"cpuMs":91.6312,"importMs":0.6238,"maxMs":7.2659,"p95Ms":3.7,"peakKiB":36804,"scanCpuMs":173.8319,"scanMs":173.8557,"wallMs":313.5329,"windowMs":172.7009,"writeIoBytes":2777088,"writePeakKiB":36716},"csv":{"activeKiB":17300,"allocatedBytes":17715200,"baselineKiB":34420,"bytes":17709711,"commits":120,"cpuMs":214.6147,"importMs":0.0036,"maxMs":9.2203,"p95Ms":5.6889,"peakKiB":36904,"scanCpuMs":112.2116,"scanMs":112.2133,"wallMs":439.6654,"windowMs":74.3517,"writeIoBytes":18198528,"writePeakKiB":36888},"csv.wide":{"activeKiB":9616,"allocatedBytes":9846784,"baselineKiB":34400,"bytes":9839086,"commits":120,"cpuMs":153.3458,"importMs":0.0033,"maxMs":9.1294,"p95Ms":5.6483,"peakKiB":36552,"scanCpuMs":120.2579,"scanMs":120.2551,"wallMs":421.5772,"windowMs":47.2486,"writeIoBytes":10330112,"writePeakKiB":36448},"csv.wide.zst":{"activeKiB":1732,"allocatedBytes":1773568,"baselineKiB":34412,"bytes":1765869,"commits":120,"cpuMs":171.3462,"importMs":0.0033,"maxMs":9.4749,"p95Ms":5.6595,"peakKiB":37488,"scanCpuMs":123.2194,"scanMs":123.2167,"wallMs":434.2335,"windowMs":50.8681,"writeIoBytes":2256896,"writePeakKiB":37488},"csv.zst":{"activeKiB":2592,"allocatedBytes":2654208,"baselineKiB":34456,"bytes":2646705,"commits":120,"cpuMs":243.9675,"importMs":0.0034,"maxMs":9.9851,"p95Ms":6.6554,"peakKiB":37708,"scanCpuMs":119.4415,"scanMs":119.4387,"wallMs":470.8627,"windowMs":80.7991,"writeIoBytes":3137536,"writePeakKiB":37708},"duckdb":{"allocatedBytes":8138752,"baselineKiB":100976,"bytes":8138752,"cpuMs":254.8696,"extraSyncCpuMs":0.1697,"extraSyncMs":2.1297,"importMs":208.1196,"peakKiB":188852,"scanCpuMs":94.5585,"scanMs":85.4575,"wallMs":263.0071,"windowMs":12.1959,"writeIoBytes":17903616,"writePeakKiB":188852},"export.csv.zip":{"allocatedBytes":3694592,"baselineKiB":34412,"bytes":3690861,"cpuMs":950.8382,"extraSyncCpuMs":0.1324,"extraSyncMs":5.4512,"importMs":0.0034,"peakKiB":35284,"scanCpuMs":151.1554,"scanMs":151.1537,"wallMs":951.1346,"windowMs":85.3418,"writeIoBytes":3694592,"writePeakKiB":35148},"export.jsonl.gz":{"allocatedBytes":3428352,"baselineKiB":34428,"bytes":3425711,"cpuMs":277.2482,"extraSyncCpuMs":0.1378,"extraSyncMs":5.9154,"importMs":0.0033,"peakKiB":35228,"scanCpuMs":69.5536,"scanMs":69.5595,"wallMs":277.2703,"windowMs":68.8636,"writeIoBytes":3428352,"writePeakKiB":35124},"export.sqlite":{"allocatedBytes":17113088,"baselineKiB":34404,"bytes":17108992,"cpuMs":247.7865,"extraSyncCpuMs":0.0578,"extraSyncMs":0.0717,"importMs":0.0031,"peakKiB":36404,"scanCpuMs":44.4285,"scanMs":44.4268,"wallMs":278.9537,"windowMs":0.6202,"writeIoBytes":17199104,"writePeakKiB":35804},"feather":{"allocatedBytes":1732608,"baselineKiB":78372,"bytes":1731594,"cpuMs":193.6654,"extraSyncCpuMs":0.3098,"extraSyncMs":5.746,"importMs":124.7602,"peakKiB":106316,"scanCpuMs":64.2618,"scanMs":64.2954,"wallMs":193.6697,"windowMs":8.8916,"writeIoBytes":1732608,"writePeakKiB":105692},"json":{"allocatedBytes":15802368,"baselineKiB":34408,"bytes":15799705,"cpuMs":137.016,"extraSyncCpuMs":1.986,"extraSyncMs":8.3329,"importMs":0.0034,"peakKiB":148072,"scanCpuMs":67.5025,"scanMs":67.5002,"wallMs":137.0129,"windowMs":53.2325,"writeIoBytes":15802368,"writePeakKiB":34940},"jsonl":{"activeKiB":15436,"allocatedBytes":15806464,"baselineKiB":34416,"bytes":15799704,"commits":120,"cpuMs":24.5044,"importMs":0.0032,"maxMs":5.7063,"p95Ms":2.6812,"peakKiB":35448,"scanCpuMs":34.4378,"scanMs":34.6583,"wallMs":274.1766,"windowMs":34.7084,"writeIoBytes":16289792,"writePeakKiB":35344},"jsonl.gz":{"activeKiB":3400,"allocatedBytes":3481600,"baselineKiB":34352,"bytes":3475574,"commits":120,"cpuMs":86.4022,"importMs":0.0033,"maxMs":6.7567,"p95Ms":3.6882,"peakKiB":35552,"scanCpuMs":70.9966,"scanMs":71.0023,"wallMs":304.9928,"windowMs":71.779,"writeIoBytes":3964928,"writePeakKiB":35424},"jsonl.zst":{"activeKiB":2284,"allocatedBytes":2338816,"baselineKiB":34416,"bytes":2332297,"commits":120,"cpuMs":46.7826,"importMs":0.0031,"maxMs":6.3607,"p95Ms":2.7016,"peakKiB":36260,"scanCpuMs":40.1911,"scanMs":40.196,"wallMs":277.1754,"windowMs":40.3646,"writeIoBytes":2822144,"writePeakKiB":36260},"monitor":{"activeKiB":1792,"allocatedBytes":1835008,"baselineKiB":34444,"bytes":1824491,"commits":120,"cpuMs":78.2171,"importMs":0.0033,"maxMs":8.6163,"p95Ms":4.8702,"peakKiB":35708,"scanCpuMs":114.8206,"scanMs":114.8239,"wallMs":520.3773,"windowMs":97.6265,"writeIoBytes":2805760,"writePeakKiB":35708},"msgpack":{"activeKiB":12184,"allocatedBytes":12476416,"baselineKiB":35028,"bytes":12470745,"commits":120,"cpuMs":43.2503,"importMs":1.2663,"maxMs":6.1448,"p95Ms":2.7363,"peakKiB":40716,"scanCpuMs":59.3335,"scanMs":59.3316,"wallMs":275.0919,"windowMs":57.7288,"writeIoBytes":12959744,"writePeakKiB":36188},"msgpack.zst":{"activeKiB":2248,"allocatedBytes":2301952,"baselineKiB":35020,"bytes":2296114,"commits":120,"cpuMs":59.5815,"importMs":1.275,"maxMs":6.3129,"p95Ms":2.9412,"peakKiB":40884,"scanCpuMs":66.2098,"scanMs":66.208,"wallMs":281.4338,"windowMs":64.8355,"writeIoBytes":2785280,"writePeakKiB":36484},"parquet":{"allocatedBytes":1994752,"baselineKiB":83120,"bytes":1993270,"cpuMs":209.1912,"extraSyncCpuMs":0.5751,"extraSyncMs":5.8809,"importMs":131.6075,"peakKiB":121772,"scanCpuMs":69.7898,"scanMs":69.7799,"wallMs":209.214,"windowMs":3.1939,"writeIoBytes":1994752,"writePeakKiB":113920},"sqlite.wal":{"activeKiB":20532,"allocatedBytes":17113088,"baselineKiB":34404,"bytes":17108992,"commits":120,"cpuMs":75.2659,"importMs":0.0033,"maxMs":7.7741,"p95Ms":6.1374,"peakKiB":36756,"scanCpuMs":44.5864,"scanMs":44.5843,"wallMs":329.2706,"windowMs":0.7055,"writeIoBytes":44752896,"writePeakKiB":36136},"sqlite.wide":{"activeKiB":12012,"allocatedBytes":8491008,"baselineKiB":34404,"bytes":8486912,"commits":120,"cpuMs":80.5934,"importMs":0.0032,"maxMs":7.5386,"p95Ms":4.2717,"peakKiB":36704,"scanCpuMs":63.157,"scanMs":63.1544,"wallMs":321.1028,"windowMs":0.2428,"writeIoBytes":27439104,"writePeakKiB":36060}}}</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#results').textContent);
+const formats={
+ 'monitor':['现行记录','列字典＋Zstd 1＋索引'],
+ 'jsonl':['JSONL','完整键名'],
+ 'jsonl.gz':['JSONL · gzip','1 级，逐批压缩'],
+ 'jsonl.zst':['JSONL · Zstd','1 级，完整键名'],
+ 'csv':['CSV','JSON 载荷＋10 列'],
+ 'csv.zst':['CSV · Zstd','JSON 载荷＋10 列'],
+ 'csv.wide':['CSV 宽表','48 指标拆列'],
+ 'csv.wide.zst':['CSV 宽表 · Zstd','48 指标拆列'],
+ 'sqlite.wal':['SQLite · WAL','JSON 载荷＋索引'],
+ 'sqlite.wide':['SQLite 宽表','WAL＋48 列＋索引'],
+ 'msgpack':['MessagePack','二进制流'],
+ 'msgpack.zst':['MessagePack · Zstd','逐批压缩'],
+ 'cbor':['CBOR','二进制流'],
+ 'cbor.zst':['CBOR · Zstd','逐批压缩'],
+ 'export.jsonl.gz':['JSONL · gzip','当前默认导出'],
+ 'export.csv.zip':['CSV · ZIP','五张 CSV 表'],
+ 'export.sqlite':['SQLite','五张表＋索引'],
+ 'parquet':['Parquet','Zstd 1，48 指标列'],
+ 'feather':['Feather V2','Zstd 1，48 指标列'],
+ 'duckdb':['DuckDB','48 指标列'],
+ 'json':['JSON','单个数组']
+};
+const names={bytes:'文件 MiB',allocatedBytes:'分配 MiB',wallMs:'写耗时 ms',cpuMs:'写 CPU ms',
+ scanMs:'全读 ms',windowMs:'查询 ms',writePeakKiB:'写入内存 MiB',peakKiB:'总内存峰值 MiB',
+ p95Ms:'批次 P95 ms',activeKiB:'写中占盘 MiB',writeIoBytes:'进程写入 MiB',
+ importMs:'额外导入 ms',extraSyncMs:'追加同步 ms'};
+const notes={
+ direct:'每 5 秒提交一批，共 120 批。计时排除采样等待和输入生成。现行记录同步数据和索引两份文件，流格式同步一个文件。SQLite 使用 WAL 和 FULL，最终文件已完成检查点。各方案的恢复能力不同。',
+ export:'从同一份已提交历史执行现有导出，计入读取、还原和容量检查。CSV 为生成五张表遍历五遍。SQLite 临时导出关闭日志。转换耗时不含下载和另测的追加同步。',
+ offline:'从同一份历史开始转换。绿色为正式导出，其他格式只测离线分析。列式方案将 48 个指标拆列，嵌套信息保留 JSON。测试对照未实现设备配额和恢复，额外导入时间单列。'
+};
+const $=id=>document.getElementById(id);
+const cell=(tag,txt,cls='')=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el;};
+let scenario='mixed',mode='export';
+function number(key,value){
+ const scale=key.endsWith('KiB')?1024:(key.endsWith('Bytes')||key==='bytes')?1048576:1;
+ return (value/scale).toFixed(key==='windowMs'||scale===1048576?3:2);
+}
+function render(){
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode||b.dataset.case===scenario));
+ $('case').textContent=scenario==='mixed'?'本机 200 毫秒 · 远端 1 秒 · 9,000 条资源样本 · 33,000 条进程数据':'本机 1 秒 · 远端 5 秒 · 1,800 条资源样本 · 关闭进程采集';
+ $('note').textContent=notes[mode];
+ const cols=Object.keys(names).filter(k=>mode==='direct'?k!=='extraSyncMs':!['activeKiB','p95Ms'].includes(k));
+ names.wallMs=mode==='direct'?'写耗时 ms':'导出耗时 ms';
+ names.cpuMs=mode==='direct'?'写CPU ms':'导出CPU ms';
+ const sel=$('order'), key=cols.includes(sel.value)?sel.value:'bytes';
+ sel.replaceChildren(...cols.map(k=>new Option(names[k],k)));
+ sel.value=key;
+ const rows=Object.entries(data[scenario]).filter(([n,r])=>mode==='direct'?r.commits:mode==='export'?n.startsWith('export.'):!r.commits);
+ rows.sort((a,b)=>a[1][key]-b[1][key]);
+ const max=rows.at(-1)[1][key]||1;
+ const first=rows[0][1][key];
+ const best=rows.filter(([,r])=>number(key,r[key])===number(key,first)).map(([n])=>formats[n][0]);
+ $('leader').replaceChildren(cell('b',best.length>2?best.length+' 组并列':best.join('、')),' · '+names[key].split(' ')[0]+' 最低 '+number(key,first)+' '+names[key].split(' ').at(-1));
+ const primary=['bytes','wallMs','cpuMs','scanMs','windowMs','writePeakKiB','writeIoBytes'];
+ const ordered=[...new Set([key,...primary,...(document.getElementById('all').checked?cols:[])])];
+ $('heading').replaceChildren(cell('th','格式和布局'),cell('th','相对值','track'),...ordered.map(k=>cell('th',names[k],k===key?'selected':'')));
+ const body=document.querySelector('tbody');
+ body.replaceChildren();
+ for(const [n,row] of rows){
+  const tr=cell('tr','',n==='monitor'||n.startsWith('export.')?'actual':'');
+  const label=cell('td',formats[n][0]);
+  label.append(cell('small',formats[n][1]));
+  const track=cell('td','','track'),bar=cell('div','','bar'),fill=cell('i','');
+  fill.style.width=100*row[key]/max+'%';bar.append(fill);track.append(bar);
+  tr.append(label,track,...ordered.map(k=>cell('td',number(k,row[k]),k===key?'selected':'')));
+  body.append(tr);
+ }
+ document.querySelector('.sheet').scrollLeft=0;
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode||mode;scenario=b.dataset.case||scenario;render();});
+$('order').onchange=render;
+$('all').onchange=render;
+render();
+</script>
+</body>
+</html>

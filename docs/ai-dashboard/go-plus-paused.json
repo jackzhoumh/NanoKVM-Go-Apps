@@ -1,0 +1,59 @@
+{
+  "scope": "paused",
+  "reason": "userPaused",
+  "release": false,
+  "autoResume": false,
+  "manifest": "a21f74b85c3309cae926aa1b5cfd42f18955f0ac16164a608f047d23459bcc26",
+  "journalSha256": "2e94ab8405721bcea68158af812b565f78dad1f40aeb6f2e44e362b622b9fecf",
+  "loggedWindows": [
+    "baseline",
+    "baseline",
+    "baseline",
+    "disabled",
+    "disabled",
+    "disabled",
+    "idle",
+    "idle",
+    "idle"
+  ],
+  "windowSeconds": 5401.151,
+  "completedMatrix": false,
+  "soakStarted": false,
+  "postStop": {
+    "servicesOk": true,
+    "sdk": true,
+    "mountedNamespaces": 0,
+    "workers": 0,
+    "hosts": 0,
+    "installed": false,
+    "data": true,
+    "encoderActive": false,
+    "hdmi": true,
+    "adminLogout": 200,
+    "previousSessionHttp": 401,
+    "sshClosed": true,
+    "cleanup": {
+      "cleanupStatus": "passed",
+      "remainingResources": {},
+      "retentionStatus": "passed",
+      "retentionVerified": true,
+      "softwareRemoved": true,
+      "stableProcesses": 0,
+      "status": "unverified",
+      "stopWarnings": {},
+      "unverified": [
+        "systemChanges"
+      ]
+    },
+    "policy": {
+      "counterOnly": [
+        "ip6tables",
+        "iptables"
+      ],
+      "differences": [],
+      "status": "passed",
+      "unverified": []
+    },
+    "retainedConfiguration": true
+  }
+}

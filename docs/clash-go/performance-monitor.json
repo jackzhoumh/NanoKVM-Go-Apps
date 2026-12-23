@@ -1,0 +1,160 @@
+{
+  "idle": {
+    "samples": [
+      {
+        "cpuPercent": 1.0,
+        "rssKiB": 85452,
+        "pssKiB": 74919,
+        "seconds": 1.0031
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85452,
+        "pssKiB": 74919,
+        "seconds": 1.0031
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85452,
+        "pssKiB": 74919,
+        "seconds": 1.0029
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85452,
+        "pssKiB": 74919,
+        "seconds": 1.0029
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85452,
+        "pssKiB": 74914,
+        "seconds": 1.0026
+      }
+    ],
+    "packetMs": []
+  },
+  "local": {
+    "samples": [
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85628,
+        "pssKiB": 74712,
+        "seconds": 1.0023
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85628,
+        "pssKiB": 74712,
+        "seconds": 1.0029
+      },
+      {
+        "cpuPercent": 1.0,
+        "rssKiB": 85628,
+        "pssKiB": 74712,
+        "seconds": 1.0018
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85628,
+        "pssKiB": 74711,
+        "seconds": 1.003
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85628,
+        "pssKiB": 74711,
+        "seconds": 1.002
+      }
+    ],
+    "packetMs": [
+      0.89,
+      0.896,
+      0.758,
+      0.785,
+      0.75
+    ]
+  },
+  "one": {
+    "samples": [
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85640,
+        "pssKiB": 74723,
+        "seconds": 1.0052
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85688,
+        "pssKiB": 74771,
+        "seconds": 1.0035
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85688,
+        "pssKiB": 74772,
+        "seconds": 1.0033
+      },
+      {
+        "cpuPercent": 1.0,
+        "rssKiB": 85688,
+        "pssKiB": 74769,
+        "seconds": 1.0041
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85688,
+        "pssKiB": 74769,
+        "seconds": 1.0021
+      }
+    ],
+    "packetMs": [
+      0.866,
+      0.828,
+      0.823,
+      0.78,
+      0.814
+    ]
+  },
+  "three": {
+    "samples": [
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85752,
+        "pssKiB": 74833,
+        "seconds": 1.0038
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85752,
+        "pssKiB": 74835,
+        "seconds": 1.003
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85752,
+        "pssKiB": 74835,
+        "seconds": 1.0032
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85756,
+        "pssKiB": 74837,
+        "seconds": 1.0038
+      },
+      {
+        "cpuPercent": 0.0,
+        "rssKiB": 85756,
+        "pssKiB": 74837,
+        "seconds": 1.0021
+      }
+    ],
+    "packetMs": [
+      0.779,
+      0.726,
+      0.858,
+      0.757,
+      0.734
+    ]
+  }
+}
