@@ -1,0 +1,125 @@
+{
+  "ai-dashboard/assets/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  },
+  "ai-dashboard/assets/licenses/genai-prices": {
+    "sha256": "ab47bf0bbd619cd73e16fd7873c7e0798e7aa62bcc9ae2fc79cbcb9799e609f6"
+  },
+  "ai-dashboard/assets/licenses/go": {
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  "ai-dashboard/assets/licenses/lo": {
+    "sha256": "adb3ac2e3e382989de6befdd489f4714785af8aca47c01193a9892e8b26b3860"
+  },
+  "ai-dashboard/assets/licenses/moego": {
+    "sha256": "86f028deb5895d8994571a0393face710851c29bb938e9b23fe7a9828efd99a8"
+  },
+  "ai-dashboard/assets/licenses/regexp2": {
+    "sha256": "9be5d04bb4d706914d5bf943710da4afeb42048f7c529902fb57c82762a991a9"
+  },
+  "ai-dashboard/assets/licenses/relaykit": {
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+  },
+  "ai-dashboard/assets/licenses/relaykit-notice": {
+    "sha256": "528067fcdf4f9d7e3fdb489d02cbdd36a0efa63fc2eb1686340612c26beb9f33"
+  },
+  "ai-dashboard/assets/licenses/text": {
+    "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+  },
+  "ai-dashboard/assets/licenses/uuid": {
+    "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+  },
+  "ai-dashboard/assets/web/LICENSE": {
+    "sha256": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+  },
+  "clash-go/assets/fonts/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  },
+  "clash-go/assets/fonts/UNICODE": {
+    "sha256": "b5d241f5b1540dda46ac75f47c54747e00580b858431982e56e56a0beb593fe7"
+  },
+  "clash-go/assets/licenses/diff": {
+    "sha256": "eda81a415869e67809f6a9f3fd6056062cb83a462118e07eec5e92b2e0c40ce9"
+  },
+  "clash-go/assets/licenses/sortablejs": {
+    "sha256": "e94dfc31e800d169257569db270457c9f028440c9ccae41e7eb78b2db18f1298"
+  },
+  "clash-go/assets/licenses/table-core": {
+    "sha256": "9db3f8ddd7031ab264b99bec49c221155d0c8649b53dd4aa007f2041d36cdf5f"
+  },
+  "clash-go/assets/licenses/uplot": {
+    "sha256": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+  },
+  "clash-go/assets/web/LICENSE": {
+    "sha256": "cd0735ba06f26a0008bbca399890c7ca87fe129aacc302c2e33fb03e60a4e8c3"
+  },
+  "clash-go/assets/web/vendor/sortable.js": {
+    "ranges": [
+      [
+        0,
+        71
+      ]
+    ],
+    "sha256": "bf4241bc73fef7f11c59a283a69fe8051cdd31c6d8ff5a2b9ba219e7831fcf76"
+  },
+  "clash-go/assets/web/vendor/table.js": {
+    "ranges": [
+      [
+        0,
+        219
+      ]
+    ],
+    "sha256": "a0d1d4531c0c4ae7cdaec01f217c724aa969cacaff7f7d8971c334ac97500379"
+  },
+  "dice-go/assets/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  },
+  "dice-go/assets/licenses/cannon-es": {
+    "sha256": "4714d0272f50cb21fe46fe29333c7c600d3c85b5ebd2a80f4db07e8cfccbf5b2"
+  },
+  "dice-go/assets/licenses/d3": {
+    "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+  },
+  "dice-go/assets/licenses/icepool": {
+    "sha256": "3635745a89f70bd65bedafe865a7fde69e21659ba1f9707f9e8e46d175c36d50"
+  },
+  "dice-go/assets/licenses/open-dice-dnd": {
+    "sha256": "5650cf815832fe0694cccae8d180fb9368cc8c5b4842bc73d5094ec5d16338fc"
+  },
+  "dice-go/assets/licenses/open-dice-notices": {
+    "sha256": "c07cf1e52ea6555ae699a4686a4096ec271fe603c7b2e9b63185651ce7ca1671"
+  },
+  "dice-go/assets/licenses/three": {
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "dice-go/assets/web/d3.min.js": {
+    "ranges": [
+      [
+        0,
+        60
+      ]
+    ],
+    "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"
+  },
+  "monitor-go/assets/NOTICES": {
+    "sha256": "0334077d84764a6253c2fcf6a2f033119ac36bac6e2d5d677c1cd651899dacb8"
+  },
+  "monitor-go/assets/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  },
+  "monitor-go/assets/web/LICENSE": {
+    "sha256": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd"
+  },
+  "pet-go/assets/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  },
+  "pet-go/assets/licenses/epet": {
+    "sha256": "d79ca0b06c9586067b261ad7a9ff37d3416372e196c8dbf2d4be0bfe365e45f0"
+  },
+  "pet-go/assets/licenses/three": {
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "voice-record/assets/OFL": {
+    "sha256": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd"
+  }
+}

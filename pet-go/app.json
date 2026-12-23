@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.pet_go",
+  "name": "Pet",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "tools",
+  "desc": "双端共养、互动照料与宠物家园",
+  "post_script": "scripts/install.sh"
+}

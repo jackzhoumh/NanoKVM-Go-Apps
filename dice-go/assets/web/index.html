@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dice · 共享骰桌</title>
+  <link rel="stylesheet" href="/settings-ui.css">
+  <link rel="stylesheet" href="/storage.css">
+  <link rel="stylesheet" href="/web-port.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{"imports":{"three":"/three.module.min.js","cannon-es":"/cannon-es.js"}}</script>
+  <script src="/d3.min.js" defer></script>
+  <script src="/settings-ui.js" defer></script>
+  <script src="/storage.js" data-app="dice" data-history="true" defer></script>
+  <script src="/web-port.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true">
+        <path d="M20 2 38 12V32L20 42 2 32V12ZM20 2 6 28H34ZM2 12 6 28 20 42 34 28 38 12M2 12H38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <strong>Dice</strong><span class="caption">共享骰桌</span>
+      <span id="link">正在连接</span>
+      <button id="prefs" type="button" hidden>设置</button>
+    </div>
+  </header>
+  <p class="wrap" id="serviceNotice" role="status" hidden></p>
+  <div class="wrap" id="alertHost"></div>
+  <section id="login">
+    <div class="stamp">⚄</div>
+    <h1>连接设备骰桌</h1>
+    <p id="loginText">正在检查原厂登录状态…</p>
+    <p id="loginWait" hidden>若已退出触屏且未开启后台运行，请在 60 秒内完成登录。刷新不会延长等待。</p>
+    <a id="oem" class="primary" href="/" rel="noopener noreferrer" target="_blank">打开原厂登录页 ↗</a>
+    <button id="retry" type="button">重新验证</button>
+  </section>
+  <main class="wrap" hidden>
+    <div class="columns">
+      <section class="felt">
+        <div class="toolbar">
+          <span id="formula"></span>
+          <div class="switch" aria-label="展示方式">
+            <button type="button" data-mode="web2d">2D</button><button type="button" data-mode="web3d">3D</button>
+          </div>
+        </div>
+        <details id="tableOptions">
+          <summary>同桌追加投掷</summary>
+          <p>只投标准骰，不使用右侧规则。百分骰占两个实体。</p>
+          <div class="tableActions">
+            <select id="settlement" aria-label="同桌结算方式">
+              <option value="icepool">公平 · 设备出数</option>
+              <option value="physicalLanding">自然 · 最终落地</option>
+            </select>
+            <select id="size" aria-label="同桌骰型">
+              <option>d4</option><option selected>d6</option><option>d8</option>
+              <option>d10</option><option>d12</option><option>d20</option>
+              <option>d100</option>
+            </select>
+            <input aria-label="追加颗数" id="batchCount" type="number"
+                   min="1" max="20" value="1">
+            <button id="appendBatch" type="button">开始投掷</button>
+            <button id="commitTable" type="button" disabled>结算</button>
+            <button id="cancelTable" type="button" disabled>取消</button>
+          </div>
+          <p id="tableHelp"></p>
+        </details>
+        <p id="tableProgress" role="status" hidden></p>
+        <div id="stage">
+          <div id="flat"></div><div id="solid" hidden></div>
+        </div>
+        <div class="score"><span id="scored">等待投掷</span>
+          <output id="total" aria-live="polite">—</output>
+          <span id="breakdown"></span>
+        </div>
+        <div id="notice" role="status"></div>
+        <button class="throw" id="roll" type="button">掷骰子 <kbd>空格</kbd></button>
+      </section>
+      <section class="paper controls">
+        <div class="title"><h2>投掷规则</h2><button id="preset" type="button">我的预设</button></div>
+        <form id="shortcut">
+          <input id="expression" placeholder="4d6kh3+1d4-2" maxlength="128" aria-label="掷骰公式" autocomplete="off">
+          <button type="submit">解析</button>
+        </form>
+        <div id="groups"></div>
+        <button id="add" type="button">＋ 添加骰组</button>
+        <div class="line"><label for="modifier">总修正值</label>
+          <div class="step"><button type="button" data-delta="-1" data-for="modifier">−</button>
+          <input id="modifier" type="number" min="-10000" max="10000">
+          <button type="button" data-delta="1" data-for="modifier">＋</button></div>
+        </div>
+        <div id="editMsg" role="status"></div>
+        <div class="save"><button id="reset" type="button">还原</button><button class="primary" id="save" type="button">同步到骰桌</button></div>
+      </section>
+    </div>
+    <section class="paper lower">
+      <nav><button type="button" data-page="details">本次明细</button><button type="button" data-page="analysis">概率分析</button><button type="button" data-page="history">投掷历史</button></nav>
+      <div id="details"></div>
+      <div id="analysis" hidden>
+        <div class="row"><label>目标值 ≥ <input id="target" type="number" value="7"></label>
+          <button class="primary" id="calculate" type="button">计算当前规则</button></div>
+        <p id="summary">分析编辑区的规则，不会触发投掷。</p>
+        <div id="chart"></div><p id="exact"></p>
+      </div>
+      <div id="history" hidden>
+        <div class="row"><button id="first" type="button">最新记录</button><button id="clear" type="button" class="danger">清空历史</button></div>
+        <div id="entries"></div><button id="more" type="button">更早的记录</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="presets"><div class="title"><h2>我的预设</h2><button type="button" data-close>关闭</button></div>
+    <form id="create"><input id="name" maxlength="32" placeholder="预设名称" required aria-label="预设名称">
+      <button class="primary" type="submit">保存当前规则</button></form>
+    <div id="list"></div><p id="presetMsg"></p>
+  </dialog>
+  <div id="alert" role="alert" hidden></div>
+</body>
+</html>

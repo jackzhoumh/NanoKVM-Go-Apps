@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pet · 宠物家园</title>
+  <link rel="stylesheet" href="/settings-ui.css">
+  <link rel="stylesheet" href="/storage.css">
+  <link rel="stylesheet" href="/web-port.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/settings-ui.js" defer></script>
+  <script src="/storage.js" data-app="pet" data-pet="1" defer></script>
+  <script src="/web-port.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="paw" viewBox="0 0 48 48">
+        <g fill="currentColor" transform="rotate(-12 24 24)">
+          <ellipse cx="8" cy="20" rx="5" ry="7"/>
+          <ellipse cx="18" cy="10" rx="5" ry="7"/>
+          <ellipse cx="31" cy="10" rx="5" ry="7"/>
+          <ellipse cx="40" cy="21" rx="5" ry="7"/>
+          <path d="M24 18C17 18 8 31 8 36Q9 45 18 42Q24 39 30 42Q40 45 40 36C40 31 31 18 24 18"/>
+        </g>
+      </symbol>
+      <symbol id="face" viewBox="0 0 160 160">
+        <g fill="#423331">
+          <ellipse cx="55" cy="73" rx="5" ry="7"/><ellipse cx="95" cy="73" rx="5" ry="7"/>
+          <path d="M69 80Q75 76 81 80Q75 90 69 80"/>
+        </g>
+        <g fill="white"><circle cx="56" cy="70" r="2"/><circle cx="96" cy="70" r="2"/></g>
+        <g fill="none" stroke="#423331" stroke-width="2.5" stroke-linecap="round">
+          <path d="M75 83q-4 7-10 3m10-3q4 7 10 3"/>
+        </g>
+        <g fill="#f99781" opacity=".7"><ellipse cx="44" cy="82" rx="7" ry="3.5"/><ellipse cx="106" cy="82" rx="7" ry="3.5"/></g>
+      </symbol>
+      <symbol id="fox" viewBox="0 0 160 160">
+        <ellipse cx="85" cy="145" rx="63" ry="9" fill="#375458" opacity=".19"/>
+        <path fill="#db5b2f" d="M82 129Q105 134 113 101Q126 76 154 83Q134 91 147 110Q156 151 89 143Z"/>
+        <path fill="#fff1d1" d="M123 90Q138 78 154 83Q135 92 147 110L136 106L132 113Z"/>
+        <path fill="#e36a33" d="M48 96Q22 139 48 143H104Q126 134 100 96Z"/>
+        <path fill="#fff3dc" d="M54 102Q75 168 96 102Z"/>
+        <path fill="#fa8338" d="M43 106L50 137Q54 145 62 137L66 110M107 106L100 137Q96 145 88 137L84 110"/>
+        <g fill="#663f39"><ellipse cx="56" cy="139" rx="13" ry="7"/><ellipse cx="95" cy="139" rx="13" ry="7"/></g>
+        <path fill="#f9843e" d="M24 57Q15 6 22 6Q40 7 58 32Q75 27 92 32Q112 8 129 6Q136 6 126 57L138 79L128 80L134 88Q109 111 75 109Q39 111 15 88L22 80L12 79Z"/>
+        <path fill="#784238" d="M30 48L25 17Q42 23 49 37M120 48L125 17Q108 23 101 37"/>
+        <path fill="#fff4db" d="M19 75Q49 53 75 85Q101 53 131 75L125 81L134 88Q109 112 75 109Q39 112 15 88L25 81Z"/>
+        <path fill="#ffe2b0" d="M44 58q0-10 13-8l3 5M106 58q0-10-13-8l-3 5"/>
+        <use href="#face" width="160" height="160"/>
+        <path fill="currentColor" d="M44 102Q75 113 107 102L103 112L75 126L46 111Z"/>
+        <circle fill="#ffce66" cx="75" cy="115" r="5"/>
+      </symbol>
+      <symbol id="cat" viewBox="0 0 160 160">
+        <ellipse cx="86" cy="146" rx="60" ry="8" fill="#34535c" opacity=".19"/>
+        <path d="M92 135Q152 151 141 99" fill="none" stroke="#67799b" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="75" cy="114" rx="38" ry="31" fill="#7187a7"/>
+        <ellipse cx="75" cy="121" rx="23" ry="23" fill="#e9f6f9"/>
+        <g fill="#f6fbfe"><ellipse cx="52" cy="140" rx="13" ry="7"/><ellipse cx="98" cy="140" rx="13" ry="7"/></g>
+        <path fill="#8399bd" d="M25 54L28 18Q32 11 54 38Q75 34 96 38Q118 11 122 18L125 54Q151 108 75 110Q-1 108 25 54"/>
+        <path fill="#f3b7ba" d="M34 48L34 29L47 42M116 48L116 29L103 42"/>
+        <path fill="#546584" d="M58 38l8 15 2-16m3-1 4 22 5-22m3 1 2 16 8-15"/>
+        <ellipse cx="75" cy="89" rx="29" ry="18" fill="#f7fdfe"/>
+        <use href="#face" width="160" height="160"/>
+        <path d="M35 82L9 78M35 89L10 95M115 82L141 78M115 89L140 95" stroke="#49556e" stroke-width="3"/>
+        <path d="M50 107L99 107L74 125Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="rabbit" viewBox="0 0 160 160">
+        <ellipse cx="76" cy="146" rx="52" ry="8" fill="#34535c" opacity=".2"/>
+        <g fill="#fffaf3" stroke="#e2cec3" stroke-width="2">
+          <ellipse cx="119" cy="127" rx="13" ry="12"/>
+          <ellipse cx="75" cy="117" rx="37" ry="30"/>
+          <ellipse cx="51" cy="140" rx="17" ry="7"/><ellipse cx="99" cy="140" rx="17" ry="7"/>
+          <ellipse cx="50" cy="36" rx="15" ry="34" transform="rotate(-15 50 36)"/>
+          <ellipse cx="100" cy="36" rx="15" ry="34" transform="rotate(15 100 36)"/>
+        </g>
+        <g fill="#f9b7af">
+          <ellipse cx="50" cy="37" rx="7" ry="25" transform="rotate(-15 50 37)"/>
+          <ellipse cx="100" cy="37" rx="7" ry="25" transform="rotate(15 100 37)"/>
+        </g>
+        <ellipse cx="75" cy="78" rx="52" ry="35" fill="#fffaf3"/>
+        <use href="#face" width="160" height="160"/>
+        <path fill="currentColor" d="M75 111q-28-15-17 10L75 115L92 121Q103 96 75 111"/>
+      </symbol>
+      <symbol id="shade" viewBox="0 0 160 160">
+        <ellipse cx="80" cy="145" rx="57" ry="9" fill="#365b52" opacity=".19"/>
+      </symbol>
+      <symbol id="collar" viewBox="0 0 160 160">
+        <path fill="currentColor" d="M43 103Q75 111 107 103L104 113L75 126L46 112Z"/>
+        <circle fill="#ffcf66" cx="75" cy="115" r="5"/>
+      </symbol>
+      <symbol id="paws" viewBox="0 0 160 160">
+        <g fill="#fff3dc"><ellipse cx="53" cy="139" rx="13" ry="7"/>
+          <ellipse cx="97" cy="139" rx="13" ry="7"/></g>
+      </symbol>
+      <symbol id="dog" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path d="M98 126Q136 137 137 110" stroke="#bd7549" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <ellipse cx="75" cy="114" rx="38" ry="31" fill="#d7914f"/>
+        <use href="#paws"/>
+        <path fill="#f6c179" d="M24 75Q24 22 75 23Q126 22 126 75Q125 111 75 110Q24 111 24 75"/>
+        <path fill="#9b593e" d="M45 32Q16 18 9 69Q6 105 29 85L45 32M105 32Q137 20 143 69Q146 105 122 85Z"/>
+        <path fill="#fff6dd" d="M69 23L81 23L85 68Q108 84 88 99Q75 104 62 99Q42 84 65 68Z"/>
+        <ellipse cx="75" cy="93" rx="6" ry="7" fill="#f78979"/>
+        <use href="#face"/><use href="#collar"/>
+      </symbol>
+      <symbol id="bear" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <g fill="#976044">
+          <ellipse cx="75" cy="111" rx="45" ry="35"/>
+          <circle cx="34" cy="38" r="21"/><circle cx="116" cy="38" r="21"/>
+        </g>
+        <g fill="#e9a571"><circle cx="34" cy="38" r="12"/><circle cx="116" cy="38" r="12"/></g>
+        <ellipse cx="75" cy="69" rx="56" ry="44" fill="#b5774e"/>
+        <g fill="#fcdfa7"><ellipse cx="75" cy="85" rx="21" ry="17"/>
+          <ellipse cx="44" cy="137" rx="16" ry="10"/><ellipse cx="106" cy="137" rx="16" ry="10"/></g>
+        <use href="#face"/><use href="#collar"/>
+      </symbol>
+      <symbol id="parrot" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path fill="#0d8976" d="M83 124L144 153L123 128L153 132L107 102Z"/>
+        <ellipse cx="75" cy="104" rx="45" ry="39" fill="#f7c957"/>
+        <path fill="#42b995" d="M21 80Q19 27 71 28Q47 18 50 7L82 25Q82 12 96 9L95 32Q130 38 129 80Q129 110 75 110Q21 110 21 80"/>
+        <g fill="#fff3dc"><circle cx="54" cy="72" r="23"/><circle cx="96" cy="72" r="23"/></g>
+        <use href="#face"/>
+        <path fill="#ed7439" d="M63 82Q75 62 87 82L75 99Z"/>
+        <path fill="#0c9885" d="M37 92Q54 136 12 131L27 114L13 115ZM115 92Q97 136 139 131L124 114L138 115Z"/>
+        <path fill="currentColor" d="M52 107L75 113L97 107L75 125Z"/>
+        <path stroke="#d58938" stroke-width="6" stroke-linecap="round" d="M50 143h14m22 0h14"/>
+      </symbol>
+      <symbol id="fish" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <g transform="translate(-8 5)">
+          <path fill="#e3613a" d="M49 49Q68 0 99 38L90 57M105 72Q140 44 161 49Q140 79 162 111Q136 115 105 90"/>
+          <ellipse cx="70" cy="79" rx="57" ry="44" fill="#f59b39"/>
+          <path fill="#fff3de" d="M14 83Q71 102 124 83Q116 122 69 123Q22 120 14 83"/>
+          <path fill="#ffcc67" d="M30 54Q51 28 75 40Q65 59 30 54"/>
+          <use href="#face" x="-8"/>
+          <path fill="currentColor" d="M88 94Q131 91 101 118Z"/>
+          <g fill="#f6ffff"><circle cx="20" cy="24" r="7"/><circle cx="10" cy="38" r="4"/></g>
+        </g>
+      </symbol>
+      <symbol id="dolphin" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path fill="#408dbd" d="M58 52Q56 21 98 15Q83 23 97 49M122 109Q153 92 151 61Q132 62 126 78Q108 60 98 72Z"/>
+        <path fill="#68b9da" d="M29 76Q29 28 78 35Q109 35 116 79Q119 100 134 89Q125 142 72 137Q33 132 28 106L8 101Q-1 86 29 76"/>
+        <path fill="#dcf4f6" d="M9 96Q88 83 116 121Q70 158 27 105Z"/>
+        <use href="#face"/>
+        <path fill="currentColor" d="M73 107Q118 108 96 137Z"/>
+      </symbol>
+      <symbol id="turtle" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <ellipse cx="96" cy="101" rx="53" ry="34" fill="#48815c"/>
+        <path fill="#2e6c54" d="M105 71L128 82L121 103L101 102L91 82Z"/>
+        <g fill="#86be6c">
+          <ellipse cx="113" cy="132" rx="19" ry="14"/><ellipse cx="48" cy="132" rx="16" ry="14"/>
+          <ellipse cx="61" cy="79" rx="47" ry="41"/>
+        </g>
+        <path fill="#e6ee9c" d="M19 95Q58 80 106 93Q95 125 58 121Q34 119 19 95"/>
+        <use href="#face" x="-14" y="4"/>
+        <path fill="currentColor" d="M31 114L67 118L89 114L61 135Z"/>
+      </symbol>
+      <symbol id="gecko" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path d="M75 121Q151 149 145 91Q139 71 128 87" fill="none" stroke="#84ab54" stroke-width="14" stroke-linecap="round"/>
+        <g fill="#bbd862">
+          <ellipse cx="75" cy="109" rx="27" ry="32"/><ellipse cx="75" cy="78" rx="57" ry="31"/>
+          <circle cx="40" cy="58" r="24"/><circle cx="110" cy="58" r="24"/>
+          <path d="M58 112L15 129L24 139L35 132L39 145L48 140ZM93 112L136 129L127 139L116 132L112 145L103 140Z"/>
+        </g>
+        <g fill="#fff7da"><circle cx="39" cy="56" r="16"/><circle cx="111" cy="56" r="16"/></g>
+        <g fill="#294d44"><ellipse cx="43" cy="56" rx="5" ry="10"/><ellipse cx="107" cy="56" rx="5" ry="10"/></g>
+        <path d="M58 84q17 14 34 0" stroke="#346844" stroke-width="3" fill="none"/>
+        <use href="#collar"/>
+      </symbol>
+      <symbol id="dragon" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path fill="#8e6bbb" d="M52 106Q1 55 2 118L22 110L27 127L43 119L58 135ZM99 106Q150 55 150 118L130 110L125 127L109 119L93 135Z"/>
+        <ellipse cx="75" cy="115" rx="37" ry="30" fill="#8467aa"/>
+        <path fill="#ffcb6c" d="M47 53L26 9L66 40H84L124 9L103 53Z"/>
+        <path fill="#ac8bdb" d="M30 53L14 39L33 37L46 24L58 35Q75 29 92 35L104 24L117 37L136 39L120 53Q158 111 75 110Q-8 111 30 53"/>
+        <ellipse cx="75" cy="91" rx="36" ry="17" fill="#ecd7f6"/>
+        <use href="#face"/><use href="#collar"/><use href="#paws"/>
+      </symbol>
+      <symbol id="unicorn" viewBox="0 0 160 160">
+        <use href="#shade"/>
+        <path fill="#b085cd" d="M79 58Q141 5 145 78L154 96L134 93Q153 116 147 135L90 123Z"/>
+        <path fill="#fff6f6" d="M31 59L32 19L57 37H94L117 19L119 53Q128 76 108 99L115 139H94L81 127L70 139H44L48 100Q18 85 31 59"/>
+        <path fill="#f9a9b2" d="M46 51Q66 16 103 35L126 63L103 56L92 43Q82 65 46 51"/>
+        <path fill="#ffcf72" d="M66 46L75 3L84 46Z"/>
+        <ellipse cx="75" cy="87" rx="31" ry="20" fill="#fce1da"/>
+        <use href="#face"/><use href="#collar"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 26 38">
+        <path d="M13 16v20m0-6Q3 29 2 23Q11 23 13 30m0 3Q24 31 25 26Q15 25 13 33" stroke="#469466" fill="#469466" stroke-width="2"/>
+        <path fill="#fffbe9" d="M9 8C2-2 24-2 17 8C28 2 29 20 18 15C26 24 9 29 12 17C7 28-2 16 7 14C-3 14 0 1 9 8"/>
+        <circle fill="#fdb344" cx="13" cy="12" r="4"/>
+      </symbol>
+      <symbol id="meadow" viewBox="0 0 760 270" preserveAspectRatio="xMidYMid slice">
+        <rect width="760" height="270" fill="#b7e9ed"/>
+        <circle cx="629" cy="61" r="40" fill="#ffdc83"/>
+        <g fill="#f6fdfb">
+          <path d="M48 64q-8-24 20-22q10-37 44-15q12 8 10 20q26-5 22 17Z"/>
+          <path d="M540 77q-5-15 15-15q2-25 29-17q13 6 11 14q23-3 24 18Z"/>
+          <path d="M193 94q-1-12 17-13q22-31 39 1q21-3 19 12Z"/>
+        </g>
+        <path fill="#94d5bb" d="M0 116Q97 54 230 133T471 124T760 89V250H0Z"/>
+        <path fill="#69bd9f" d="M0 152Q63 93 157 139T362 147T577 146T760 117V225H0Z"/>
+        <g fill="#3d917b">
+          <path d="M18 160l28-46h-14l29-54 29 54H77l34 46Z"/>
+          <path d="M650 158l22-45h-12l28-51 30 51h-14l32 45Z"/>
+        </g>
+        <path fill="#fffae4" d="M202 153v-35l34-26 34 26v35Z"/>
+        <path fill="#c96745" d="M192 122l43-36 46 36h-13l-33-23-31 23Z"/>
+        <path fill="#9a6346" d="M227 154v-21a9 9 0 0 1 18 0v21Z"/>
+        <path fill="#9fd57e" d="M0 151Q97 139 236 150T496 150T760 153V270H0Z"/>
+        <path fill="#bee793" d="M0 197Q129 170 306 188T556 183T760 176V270H0Z"/>
+        <path fill="#d6ec9f" d="M135 270Q178 224 344 210T636 270Z"/>
+        <path fill="#6eb783" d="M0 190Q47 164 65 222Q101 191 116 240Q189 220 211 270H0ZM760 207Q716 175 681 229Q648 211 626 253Q584 233 558 270H760Z"/>
+        <g fill="#639e6d">
+          <path d="M173 242l-9-15 12 7 4-13 3 16 10-9-6 14Zm343-58-4-9 7 6 4-10v11l6-3-4 5Z"/>
+          <path d="M300 183l-7-8 11 2 3-11 2 15 8-4-6 6Zm177 63-5-13 9 6 2-14 4 15 11-9-7 15Z"/>
+        </g>
+        <use href="#flower" x="62" y="206" width="26" height="38"/>
+        <use href="#flower" x="87" y="227" width="19" height="29"/>
+        <use href="#flower" x="238" y="206" width="23" height="34"/>
+        <use href="#flower" x="505" y="202" width="19" height="29"/>
+        <use href="#flower" x="681" y="218" width="26" height="38"/>
+        <use href="#flower" x="706" y="201" width="19" height="29"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="top">
+    <div class="frame">
+      <h1><svg class="logo" aria-hidden="true"><use href="#paw"/></svg>Pet</h1>
+      <span class="tag">宠物家园</span>
+      <div id="status" role="status">正在连接</div>
+      <button id="options" type="button" hidden>设置</button>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="gate" class="card gate">
+      <svg class="portrait" aria-hidden="true"><use href="#fox"/></svg>
+      <h2>欢迎回家</h2>
+      <p id="hint">正在核对原厂登录状态…</p>
+      <a href="/" id="login" hidden target="_blank" rel="noopener">打开原厂登录页</a>
+      <button id="retry" type="button">重新连接</button>
+    </section>
+    <div id="inside" hidden>
+      <div id="alertHost"></div>
+      <nav id="tabs" aria-label="家园功能"></nav>
+      <div id="alert" role="alert" hidden></div>
+      <div class="layout">
+        <section class="card habitat">
+          <div class="line">
+            <div><p id="species"></p><h2 id="name"></h2></div>
+            <div class="pair">
+              <button id="dimension" type="button" aria-pressed="false">3D</button>
+              <div id="coins"></div>
+            </div>
+          </div>
+          <div id="scene">
+            <svg class="land" aria-hidden="true"><use href="#meadow"/></svg>
+            <div id="bubble" aria-live="polite"></div>
+            <div id="actors"></div>
+          </div>
+          <div id="family" class="rail"></div>
+          <div id="meters"></div>
+          <div id="notice" role="status"></div>
+        </section>
+        <section class="card tools">
+          <div class="line"><h2 id="heading"></h2><button id="back" hidden>返回</button></div>
+          <div id="content"></div>
+        </section>
+      </div>
+      <footer id="lifetime"></footer>
+    </div>
+  </main>
+</body>
+</html>

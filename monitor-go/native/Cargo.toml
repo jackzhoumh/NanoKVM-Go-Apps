@@ -1,0 +1,18 @@
+[package]
+name = "monitor-ios"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+idevice = { version = "=0.1.68", default-features = false, features = ["ring", "mdns", "remote_pairing", "tcp", "tunnel_tcp_stack", "rsd", "device_info", "sysmontap", "core_device_proxy"] }
+tokio = { version = "1", features = ["rt", "time", "net", "macros", "io-std", "io-util"] }
+mdns-sd = "0.17"
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

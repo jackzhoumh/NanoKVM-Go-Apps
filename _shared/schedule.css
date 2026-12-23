@@ -1,0 +1,156 @@
+/* Isolated schedule calendar styles enforcing >=44px controls and >=6px gaps. */
+
+#calendar {
+  box-sizing: border-box;
+  margin: 14px 0;
+  padding: 0;
+  border: 1px solid var(--ui-line, #cbd8e6);
+  border-radius: 14px;
+  background: #ffffff;
+  font-size: 14px;
+  overflow: hidden;
+}
+
+#calendar > summary {
+  padding: 12px 16px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+#calendar > :not(summary) {
+  margin-inline: 16px;
+}
+
+#calendar p {
+  margin: 10px 16px;
+  line-height: 1.6;
+}
+
+#calendar form,
+#calendar [data-list] > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 10px;
+  margin: 12px 16px;
+}
+
+#calendar label,
+#calendar [data-list] span {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+}
+
+#calendar input,
+#calendar select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 5px;
+}
+
+#calendar button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin: 0;
+}
+
+#calendar [data-list] > div {
+  border-top: 1px solid #688fa644;
+  padding-top: 12px;
+  align-items: center;
+}
+
+#calendar [role=alert] {
+  color: #b42334;
+}
+
+#calendar [hidden] {
+  display: none !important;
+}
+
+#calendar [data-results] {
+  margin: 14px 16px 16px;
+  border: 1px solid var(--ui-line, #d6e1e8);
+  border-radius: 10px;
+  padding: 0;
+  background: var(--ui-paper, #f5f8fb);
+}
+
+#calendar [data-results] > summary {
+  padding: 10px 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#calendar [data-results] > :not(summary) {
+  margin-inline: 14px;
+}
+
+#calendar [data-ack] {
+  margin-bottom: 10px;
+}
+
+#calendar [data-log] {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0 14px 12px;
+}
+
+#calendar [data-log] div {
+  padding: 10px 0;
+  border-top: 1px solid #688fa635;
+}
+
+#calendar [data-log] span {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.timer-status {
+  display: flex;
+  gap: 8px 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: #fff3cd;
+  border-radius: 12px;
+  color: #614500;
+  font-size: 14px;
+}
+
+.timer-status[hidden],
+.timer-status [hidden] {
+  display: none !important;
+}
+
+.timer-status button {
+  min-width: 44px;
+  min-height: 44px;
+  color: #614500;
+  background: #ffffff;
+  border: 1px solid #d4ad63;
+}
+
+@media (max-width: 580px) {
+  #calendar [data-list] span {
+    flex-basis: 100%;
+  }
+
+  #calendar [data-list] button {
+    flex: 1 1 44%;
+  }
+}

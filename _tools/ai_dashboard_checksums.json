@@ -1,0 +1,18 @@
+{
+  "assets/OFL": "b8c6852e33d0459826354c49d46627838fbc2cbca9ba75b8e5999fc76745e6dd",
+  "assets/bin/relay-armv7": "ae2ad3f684917eed465f04f8ccc6d5690af7bbcb3871378d829cc2f2000cfcf6",
+  "assets/glyphs.hex": "261bc6056e8520d6b88ca0e3693bc06f3c6b9a8b6b20b127facf3a6cd97a5226",
+  "assets/licenses/genai-prices": "ab47bf0bbd619cd73e16fd7873c7e0798e7aa62bcc9ae2fc79cbcb9799e609f6",
+  "assets/licenses/go": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+  "assets/licenses/lo": "adb3ac2e3e382989de6befdd489f4714785af8aca47c01193a9892e8b26b3860",
+  "assets/licenses/moego": "86f028deb5895d8994571a0393face710851c29bb938e9b23fe7a9828efd99a8",
+  "assets/licenses/regexp2": "9be5d04bb4d706914d5bf943710da4afeb42048f7c529902fb57c82762a991a9",
+  "assets/licenses/relaykit": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+  "assets/licenses/relaykit-notice": "528067fcdf4f9d7e3fdb489d02cbdd36a0efa63fc2eb1686340612c26beb9f33",
+  "assets/licenses/text": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+  "assets/licenses/uuid": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d",
+  "assets/limits.json": "533eafb627fb044decbff303d802edbd6dcea7336e63906b2989ded1ce12bad2",
+  "assets/web/LICENSE": "8f989229699b4fe2f1a0432d0e9edc338a8a911e250e2d1b01ecd770a5f5b1bd",
+  "assets/web/uplot.css": "df630c6a8d6f8eeaff264b50f73ce5b114f646ffd9a0bb74f049b0a00135fa04",
+  "assets/web/uplot.js": "19c8d4c6ad88929a79f4ae49d6f7161566dfd0ba3d15cc495e974f787eb78f1f"
+}

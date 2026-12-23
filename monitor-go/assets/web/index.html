@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitor · 资源监控</title>
+<link rel="stylesheet" href="/settings-ui.css">
+<link rel="stylesheet" href="/uplot.css">
+<link rel="stylesheet" href="/storage.css">
+<link rel="stylesheet" href="/schedule.css">
+<link rel="stylesheet" href="/web-port.css">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/settings-ui.js"></script>
+<script defer src="/uplot.js"></script>
+<script defer src="/storage.js" data-app="monitor" data-monitor="true"></script>
+<script defer src="/schedule.js"></script>
+<script defer src="/web-port.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <h1><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 20H8L14 4L21 28L27 12L31 20H39"/></svg>Monitor</h1>
+  <span id="connection" role="status">连接中</span><span class="spacer"></span>
+  <div class="bar-actions">
+    <button id="run" type="button">启动监控</button>
+    <button class="capture" id="rec" type="button" role="switch" aria-checked="false">存储监控数据 · 关</button>
+    <button id="settingsBtn" type="button" hidden>设置</button>
+  </div>
+</div></header>
+<div id="notice" role="alert" hidden></div>
+<div class="wrap" id="alertHost"></div>
+<main class="wrap" hidden>
+<aside>
+  <div class="row"><h2>设备</h2><small id="count"></small><button id="add" type="button">＋ 添加</button></div>
+  <div id="devices"></div>
+</aside>
+<section id="workspace">
+  <div class="row title"><div><small id="source"></small><h2 id="name"></h2></div>
+  <button id="pair" type="button">配对</button><button id="edit" type="button">设备设置</button></div>
+  <nav><button type="button" data-tab="overview" aria-selected="true">资源监控</button><button type="button" data-tab="hardware">硬件与系统</button>
+    <button type="button" data-tab="process">全部进程</button><button type="button" data-tab="history">记录与导出</button></nav>
+  <div id="replay" hidden><span></span><select id="replayDevice" aria-label="回放设备"></select><button id="return" type="button">返回实时</button></div>
+  <section id="overview">
+    <p id="sampleStatus" role="status"></p>
+    <div class="row strip"><b id="updated"></b><label>窗口<select id="window"><option value="60">60 点</option><option value="180">180 点</option><option value="600" selected>600 点</option></select></label><label>对比 <select id="compare"></select></label></div>
+    <div id="graphs"></div>
+    <details open><summary>全部采样指标</summary><div class="pairs" id="metrics"></div></details>
+  </section>
+  <section id="hardware" hidden>
+    <div class="row strip"><b id="hardwareTime"></b><button id="refresh" type="button">重新采集</button></div>
+    <input type="search" id="filter" placeholder="搜索硬件、系统和接口" aria-label="搜索硬件">
+    <div id="inventory"></div>
+  </section>
+  <section id="process" hidden>
+    <div class="row strip"><b id="procStatus"></b><input type="search" id="match" placeholder="名称或 PID" aria-label="搜索进程"></div>
+    <div class="table"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+  <section id="history" hidden>
+    <details id="calendar" class="sched"></details>
+    <p id="scheduleNotice" role="status"></p>
+    <h3>监控记录</h3><div id="sessions"></div>
+    <form id="range">
+      <label>设备<select name="id" id="subset"></select></label>
+      <label>开始时间<input type="datetime-local" step="1" name="startMs"></label>
+      <label>结束时间<input type="datetime-local" step="1" name="endMs"></label>
+      <label>导出格式<select name="format"><option value="jsonl">JSONL · gzip</option><option value="csv">CSV · ZIP</option><option value="sqlite">SQLite</option></select></label>
+      <div class="buttons"><button type="button" id="delete" class="danger">删除记录</button><button type="button" id="play">回放</button><button class="primary" type="submit">导出</button></div>
+    </form>
+    <p>导出文件含设备标识原值，请妥善保管。回放展示所选时段的最后 600 个样本，导出覆盖完整时段。</p>
+  </section>
+</section>
+</main>
+<dialog id="device"><form id="editor">
+  <h2>设备设置</h2>
+  <label>显示名称<input name="name" required maxlength="60" autocomplete="off"></label>
+  <div class="twice">
+    <label>系统<select name="platform"><option value="local">本机</option><option value="linux">Linux</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="android">Android</option><option value="ios">iOS</option></select></label>
+    <label>采集方式<select name="mode"></select></label>
+  </div>
+  <div class="twice" id="endpoint"><label>内网 IPv4<input name="host" autocomplete="off"></label>
+    <label id="portLabel"><span>端口</span><input name="port" type="number" min="1" max="65535"></label></div>
+  <fieldset id="ssh"><label>登录名<input name="user" autocomplete="off"></label>
+    <label>已核验的主机公钥<input name="hostKey" placeholder="ssh-ed25519 或 ssh-rsa 公钥" autocomplete="off"></label>
+    <small id="fp"></small>
+    <label>SSH 密码<input type="password" name="password" autocomplete="new-password" placeholder="首次留空将生成专用密钥"></label>
+    <button type="button" id="public">查看专用公钥</button>
+    <label><input type="checkbox" name="generateKey"> 生成新密钥，替换原认证方式</label></fieldset>
+  <fieldset id="prom"><label>指标路径<input name="path" value="/metrics"></label>
+    <label><input type="checkbox" name="tls" checked> HTTPS</label>
+    <label>访问令牌<input type="password" name="bearer" autocomplete="new-password" placeholder="仅 HTTPS，留空保留已有值"></label>
+    <label>自定义指标映射（JSON）<textarea name="mapping" placeholder='{"gpuPct":"gpu_usage_percent"}'></textarea></label></fieldset>
+  <p id="hint"></p>
+  <div class="twice"><label>资源周期（毫秒）<input name="intervalMs" type="number" step="1" max="3600000" required></label>
+  <label>进程周期（秒）<input name="processSeconds" type="number" min="5" max="3600" required></label></div>
+  <label><input type="checkbox" name="processes"> 采集全部可见进程</label>
+  <div class="buttons"><button type="button" class="danger" id="forget">移除设备</button><button data-close type="button">取消</button><button class="primary" type="submit">保存</button></div>
+</form></dialog>
+<dialog id="pairing"><h2>连接设备</h2>
+  <form id="android"><label>配对端口<input required name="pairPort" type="number" min="1" max="65535"></label>
+  <label>无线调试配对码<input name="code" required inputmode="numeric" pattern="[0-9]{6}" autocomplete="off"></label>
+  <button class="primary" type="submit">ADB 配对</button></form>
+  <button id="ios" type="button">开启 iOS 无线配对</button>
+  <p id="pairProgress"></p>
+  <h3>浏览器采集</h3><p>在被控设备打开 <strong id="url"></strong>，输入一次性配对码。系统冻结页面时，浏览器数据会中断。</p>
+  <div class="buttons"><button id="invite" type="button">生成配对码</button><button id="revoke" type="button">撤销配对</button></div><output id="code"></output>
+  <div class="buttons"><button data-close type="button">完成</button></div>
+</dialog>
+<dialog id="record"><form id="duration"><h2>开启存储监控数据</h2>
+<label>倒计时录制（秒）<input type="number" name="duration" min="0" max="31536000" value="0" required></label>
+<p>填 0 记住开启状态，以后每次监控都会存储。正数按倒计时录制，准备和连接计入时长，到期关闭本次存储。开启将同时启动监控。记录所有在线设备、原始设备标识和已开启的进程信息。</p>
+<div class="buttons"><button data-close type="button">取消</button><button class="primary" type="submit">开始记录</button></div>
+</form></dialog>
+<dialog id="key"><h2>专用公钥</h2><p>将以下公钥添加到授权账户后即可连接。</p><textarea readonly></textarea><div class="buttons"><button data-close type="button">完成</button></div></dialog>
+</body></html>

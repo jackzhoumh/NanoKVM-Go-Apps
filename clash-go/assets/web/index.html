@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Clash · NanoKVM Go</title>
+    <link rel="stylesheet" href="/vendor/uplot.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/storage.css">
+    <link rel="stylesheet" href="/web-port.css">
+    <link rel="stylesheet" href="/settings-ui.css">
+    <script src="/settings-ui.js"></script>
+    <script src="/storage.js" data-app="clash"></script>
+    <script src="/web-port.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="mark" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="12" fill="currentColor"/>
+        <path d="M9 10h4c7 0 6 10 14 10h5M9 20h23M9 30h4c7 0 6-10 14-10"
+          stroke="white" fill="none" stroke-linecap="round" stroke-width="3"/>
+      </symbol>
+    </svg>
+    <main id="gate">
+      <section class="pair">
+        <div class="instrument">
+          <span class="brand"><svg><use href="#mark"/></svg>Clash</span>
+          <svg viewBox="0 0 360 270" aria-hidden="true">
+            <g stroke="#65b8c5" stroke-width="2" fill="none">
+              <path d="M0 66h54q18 0 18 18v30q0 20 20 20h30M0 134h122M0 202h54q18 0 18-18v-30q0-20 20-20h30M226 134h134"/>
+              <path d="M32 50v32M32 118v32M32 186v32M310 118v32" stroke-dasharray="3 3"/>
+              <circle cx="50" cy="66" r="4" fill="#8bf1df"/>
+              <circle cx="50" cy="134" r="4" fill="#8bf1df"/>
+              <circle cx="50" cy="202" r="4" fill="#8bf1df"/>
+            </g>
+            <rect x="105" y="67" width="155" height="154" rx="26" fill="#0b2035"/>
+            <rect x="100" y="58" width="155" height="154" rx="26" fill="#edf6fb"/>
+            <rect x="111" y="69" width="133" height="115" rx="16" fill="#1b3850"/>
+            <rect x="122" y="108" width="111" height="40" rx="8" fill="#24536a"/>
+            <path d="M126 90h35M126 165h53" stroke="#6596ad" stroke-linecap="round" stroke-width="4"/>
+            <path d="M137 128h81" stroke="#82ebd6" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 12"/>
+            <circle cx="230" cy="197" r="4" fill="#00827c"/>
+          </svg>
+          <p>NanoKVM Go <span> / </span> Go+</p>
+        </div>
+        <form id="pair" autocomplete="off">
+          <h1>连接设备</h1>
+          <p>在触屏打开「设置 → 网页访问」，核对证书指纹后生成一次性配对码。</p>
+          <label for="code">8 位配对码</label>
+          <input id="code" type="text" inputmode="numeric" pattern="[0-9]{8}"
+            maxlength="8" autocomplete="off" required placeholder="········">
+          <button class="primary">配对并进入</button>
+          <small>配对码在 120 秒内有效，仅使用一次。</small>
+        </form>
+      </section>
+    </main>
+    <div id="shell" hidden>
+      <aside>
+        <div class="aside-top">
+          <span class="brand"><svg><use href="#mark"/></svg>Clash</span>
+          <div class="foot"><small>NanoKVM Go · 1.0.0</small>
+            <button id="logout" type="button">退出网页</button></div>
+        </div>
+        <nav aria-label="功能"></nav>
+      </aside>
+      <main class="workspace">
+        <header><h1 id="title"></h1><span id="revision"></span>
+          <div class="head-actions">
+            <button id="refresh" type="button">刷新</button>
+            <button id="settingsBtn" class="ui-settings-trigger" type="button">设置</button>
+          </div>
+        </header>
+        <div id="alertHost"></div>
+        <section id="view"></section>
+      </main>
+    </div>
+    <dialog aria-labelledby="review-title"><div id="review"></div></dialog>
+    <output role="status" hidden></output>
+  </body>
+</html>

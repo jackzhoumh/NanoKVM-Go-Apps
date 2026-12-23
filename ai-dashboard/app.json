@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.ai_dashboard",
+  "name": "AI Dashboard",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "tools",
+  "desc": "AI 账号、额度、用量分析与内网模型网关",
+  "post_script": "scripts/install.sh"
+}

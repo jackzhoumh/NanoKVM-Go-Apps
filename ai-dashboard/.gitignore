@@ -1,0 +1,24 @@
+# 只跟踪运行原件及锁定源，不保存配置、数据或密钥。
+# 公共规则由工程根目录继承，不在这里放行任何发布包。
+/build/
+/dist/
+/staging/
+/output/
+/runtime/
+/cache/
+/data/
+/admin/
+/config.local.json
+/log.txt
+/tests/output/
+/tests/artifacts/
+/debug/
+/captures/
+/preview/
+
+/history/
+/native/bin/
+# 本机 Go 构建和测试输出，设备宿主单独按摘要核验。
+/native/ai-dashboard
+/native/ai-dashboard.test
+/native/host

@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.dice_go",
+  "name": "Dice",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "tools",
+  "desc": "共享骰桌、加权掷骰与精确概率分析",
+  "post_script": "scripts/install.sh"
+}

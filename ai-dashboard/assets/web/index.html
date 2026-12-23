@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>AI Dashboard · NanoKVM</title>
+    <link rel="stylesheet" href="/settings-ui.css" />
+    <link rel="stylesheet" href="/storage.css" />
+    <link rel="stylesheet" href="/web-port.css" />
+    <link rel="stylesheet" href="/uplot.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/settings-ui.js" defer></script>
+    <script src="/storage.js" data-app="ai" defer></script>
+    <script src="/web-port.js" defer></script>
+    <script src="/uplot.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame top">
+        <strong class="brand"
+          ><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#0a615c" />
+            <path
+              d="M8 24h5V12h10v12h5M8 18h20"
+              fill="none"
+              stroke="#aeefe0"
+              stroke-width="2.6"
+            />
+            <circle cx="18" cy="18" r="3" fill="#fff" /></svg
+          >AI Dashboard</strong
+        >
+        <nav aria-label="主菜单"></nav>
+        <div class="top-right">
+          <span id="presence">正在连接设备</span>
+          <button id="settingsBtn" type="button" hidden>设置</button>
+        </div>
+      </div>
+    </header>
+    <div class="frame" role="status" id="notice" hidden></div>
+    <div class="frame" id="alertHost"></div>
+    <main class="frame" id="view" aria-live="polite"></main>
+    <dialog id="editor">
+      <form autocomplete="off">
+        <h2></h2>
+        <div id="fields"></div>
+        <p id="warning" role="alert"></p>
+        <footer>
+          <button type="button" id="cancel">取消</button
+          ><button class="primary" id="save" type="submit">保存</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="verify">
+      <form autocomplete="off">
+        <h2>复核变更</h2>
+        <pre></pre>
+        <label
+          >验证器动态码<input
+            inputmode="numeric"
+            type="password"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            required
+        /></label>
+        <footer>
+          <button type="button" id="abort">取消</button
+          ><button class="primary" type="submit">确认本次操作</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="issued">
+      <h2>请保存本次调用凭据</h2>
+      <p>关闭后将无法再次查看。</p>
+      <code></code>
+      <footer><button type="button">已保存</button></footer>
+    </dialog>
+  </body>
+</html>

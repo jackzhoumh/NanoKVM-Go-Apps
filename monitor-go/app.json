@@ -1,0 +1,10 @@
+{
+  "app_id": "io.github.jackzhoumh.monitor_go",
+  "name": "Monitor",
+  "creator": "Zhou Minghao",
+  "create_time": "unspecified",
+  "version": "1.0.0",
+  "category": "tools",
+  "desc": "本机和被控设备资源监控、硬件详情与历史分析",
+  "post_script": "scripts/install.sh"
+}

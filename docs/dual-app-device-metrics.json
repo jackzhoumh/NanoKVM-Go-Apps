@@ -1,0 +1,1412 @@
+{
+  "scope": "NanoKVM Go+，实际设备，隔离进程和网络，DIRECT 回环与合成音频，不含触屏、网关和原厂视频",
+  "cpuUnit": "100% = 1 core",
+  "cpuScope": "仅统计应用进程，合成客户端和采样器同机运行但不计入",
+  "throughputScope": "接收端汇总，包含开录、封尾和解码检查，未形成完整窗口时不列速率",
+  "packageSha256": {
+    "clash-go-1.0.0.zip": "428d5a4fd3f50217e3e3f83ac8ae939a925f92f1dc22fdd62574adb8a84c69cf",
+    "voice-record-1.0.0.zip": "6b4c8878125eb8746fc57c75e41d65187c9b19e5dc9e0245825df393f1a93341"
+  },
+  "core": "Mihomo v1.19.35 armv7",
+  "platform": "Debian 13.6 armhf",
+  "runtime": {
+    "python": "3.13.5",
+    "pyav": "17.1.0",
+    "aiortc": "1.15.0",
+    "tornado": "6.4.2",
+    "audioopLts": "0.2.1"
+  },
+  "nominalSamplingIntervalSeconds": 0.5,
+  "excludedLongRun": {
+    "case": 13,
+    "scenario": "千节点空闲、三声道 FLAC",
+    "outcome": "输入中断",
+    "nodeCount": 1000,
+    "ruleCount": 5000,
+    "targetMbps": 0,
+    "connections": 0,
+    "panels": 0,
+    "warmupSeconds": 120,
+    "requestedWindowSeconds": 600,
+    "measurements": {
+      "samples": 1201,
+      "durationSeconds": 599.998,
+      "maxIntervalSeconds": 0.581,
+      "lowestAvailableMiB": 48.61,
+      "clash": {
+        "processes": 2,
+        "cpuPercent": 2.675,
+        "medianPssMiB": 75.85,
+        "peakPssMiB": 76.37,
+        "peakRssMiB": 86.52,
+        "initialPssMiB": 73.59,
+        "finalPssMiB": 73.15,
+        "peakFd": 16,
+        "netFd": 0
+      },
+      "voice": {
+        "processes": 2,
+        "cpuPercent": 31.128,
+        "medianPssMiB": 53.38,
+        "peakPssMiB": 53.43,
+        "peakRssMiB": 76.04,
+        "initialPssMiB": 53.4,
+        "finalPssMiB": 41.68,
+        "peakFd": 19,
+        "netFd": 0
+      },
+      "both": {
+        "processes": 4,
+        "cpuPercent": 33.804,
+        "medianPssMiB": 128.5,
+        "peakPssMiB": 129.28,
+        "peakRssMiB": 162.04,
+        "initialPssMiB": 126.99,
+        "finalPssMiB": 114.83,
+        "peakFd": 33,
+        "netFd": 0
+      },
+      "processCpuPercent": {
+        "clashManager": 1.258,
+        "mihomo": 1.4173,
+        "voiceManager": 30.8871,
+        "mcpHelper": 0.2413
+      },
+      "points": [
+        {
+          "elapsedSeconds": 0,
+          "combinedPssMiB": 126.99,
+          "availableMiB": 95.1,
+          "swapFreeMiB": 116.5,
+          "shmemMiB": 35.66
+        },
+        {
+          "elapsedSeconds": 120,
+          "combinedPssMiB": 129.05,
+          "availableMiB": 89.36,
+          "swapFreeMiB": 113.25,
+          "shmemMiB": 38.89
+        },
+        {
+          "elapsedSeconds": 240,
+          "combinedPssMiB": 129.26,
+          "availableMiB": 87.07,
+          "swapFreeMiB": 112.25,
+          "shmemMiB": 42.11
+        },
+        {
+          "elapsedSeconds": 360,
+          "combinedPssMiB": 128.68,
+          "availableMiB": 87.05,
+          "swapFreeMiB": 110.25,
+          "shmemMiB": 45.32
+        },
+        {
+          "elapsedSeconds": 480,
+          "combinedPssMiB": 128.14,
+          "availableMiB": 81.82,
+          "swapFreeMiB": 110.0,
+          "shmemMiB": 48.54
+        },
+        {
+          "elapsedSeconds": 600,
+          "combinedPssMiB": 114.83,
+          "availableMiB": 80.51,
+          "swapFreeMiB": 107.25,
+          "shmemMiB": 51.75
+        }
+      ]
+    },
+    "senderLost": true,
+    "beforeRecording": {
+      "preflight": true,
+      "trialMs": 28.32,
+      "probePeakRssKiB": 48696,
+      "availableMiB": 108.57,
+      "requiredMiB": 36.9,
+      "requestedChannels": 3,
+      "formats": [
+        "flac"
+      ],
+      "rateHz": 48000,
+      "resampling": false
+    },
+    "mediaSessions": 1,
+    "errorCode": null,
+    "recording": {
+      "state": "saved",
+      "durationSeconds": 720.56,
+      "ticks": 36028,
+      "frameMs": 20,
+      "fileCount": 1,
+      "audioBytes": 21021464,
+      "commandToFirstWriteMs": 1608.7,
+      "firstWriteMs": 25.95,
+      "longestWriteMs": 31.74,
+      "maxTicksPerSubmit": 9,
+      "missingSpeakerTicks": 5,
+      "missingMicSourceTicks": 33600,
+      "interiorSpeakerTicks": 0,
+      "interiorMicSourceTicks": 0,
+      "files": [
+        {
+          "format": "flac",
+          "channels": 3,
+          "sampleRateHz": 48000,
+          "samplesPerChannel": 34586880,
+          "decodeValidated": true
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "case": 1,
+      "scenario": "Mixed 空闲、录音待机",
+      "outcome": "待机",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 0,
+      "connections": 0,
+      "panels": 0,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 20.005,
+        "maxIntervalSeconds": 0.52,
+        "lowestAvailableMiB": 117.64,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 0.307,
+          "medianPssMiB": 54.27,
+          "peakPssMiB": 54.28,
+          "peakRssMiB": 65.43,
+          "initialPssMiB": 54.24,
+          "finalPssMiB": 54.27,
+          "peakFd": 14,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 0.819,
+          "medianPssMiB": 41.43,
+          "peakPssMiB": 41.44,
+          "peakRssMiB": 65.78,
+          "initialPssMiB": 41.42,
+          "finalPssMiB": 41.42,
+          "peakFd": 12,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 1.125,
+          "medianPssMiB": 95.7,
+          "peakPssMiB": 95.72,
+          "peakRssMiB": 131.21,
+          "initialPssMiB": 95.66,
+          "finalPssMiB": 95.69,
+          "peakFd": 26,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 0.2653,
+          "mihomo": 0.0413,
+          "voiceManager": 0.6037,
+          "mcpHelper": 0.2152
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 95.66,
+            "availableMiB": 118.51,
+            "swapFreeMiB": 150.25,
+            "shmemMiB": 56.89
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 95.69,
+            "availableMiB": 117.64,
+            "swapFreeMiB": 150.25,
+            "shmemMiB": 56.89
+          }
+        ]
+      }
+    },
+    {
+      "case": 2,
+      "scenario": "50 Mbps、三声道 WAV",
+      "outcome": "段内连续",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 50,
+      "connections": 1,
+      "panels": 0,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 20.023,
+        "maxIntervalSeconds": 0.53,
+        "lowestAvailableMiB": 110.05,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 1.698,
+          "medianPssMiB": 55.38,
+          "peakPssMiB": 55.39,
+          "peakRssMiB": 66.54,
+          "initialPssMiB": 55.37,
+          "finalPssMiB": 55.38,
+          "peakFd": 20,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 38.28,
+          "medianPssMiB": 43.75,
+          "peakPssMiB": 43.77,
+          "peakRssMiB": 69.45,
+          "initialPssMiB": 43.69,
+          "finalPssMiB": 43.76,
+          "peakFd": 18,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 39.977,
+          "medianPssMiB": 99.14,
+          "peakPssMiB": 99.16,
+          "peakRssMiB": 136.0,
+          "initialPssMiB": 99.06,
+          "finalPssMiB": 99.14,
+          "peakFd": 38,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 0.2667,
+          "mihomo": 1.4308,
+          "voiceManager": 38.0624,
+          "mcpHelper": 0.2176
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 99.06,
+            "availableMiB": 115.82,
+            "swapFreeMiB": 150.0,
+            "shmemMiB": 57.72
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 99.14,
+            "availableMiB": 110.17,
+            "swapFreeMiB": 150.0,
+            "shmemMiB": 63.27
+          }
+        ]
+      },
+      "receivedMbps": 50.05,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 4.14,
+        "probePeakRssKiB": 49172,
+        "availableMiB": 119.52,
+        "requiredMiB": 37.02,
+        "requestedChannels": 3,
+        "formats": [
+          "wav"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.54,
+        "ticks": 1177,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 6779622,
+        "commandToFirstWriteMs": 1560.8,
+        "firstWriteMs": 9.32,
+        "longestWriteMs": 13.07,
+        "maxTicksPerSubmit": 8,
+        "missingSpeakerTicks": 2,
+        "missingMicSourceTicks": 3,
+        "interiorSpeakerTicks": 0,
+        "interiorMicSourceTicks": 0,
+        "files": [
+          {
+            "format": "wav",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1129920,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 3,
+      "scenario": "100 Mbps、三声道 WAV",
+      "outcome": "段内缺帧",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 19.967,
+        "maxIntervalSeconds": 0.529,
+        "lowestAvailableMiB": 106.39,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 5.191,
+          "medianPssMiB": 55.79,
+          "peakPssMiB": 55.84,
+          "peakRssMiB": 67.23,
+          "initialPssMiB": 55.74,
+          "finalPssMiB": 55.84,
+          "peakFd": 63,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 39.135,
+          "medianPssMiB": 43.7,
+          "peakPssMiB": 43.72,
+          "peakRssMiB": 69.82,
+          "initialPssMiB": 43.68,
+          "finalPssMiB": 43.71,
+          "peakFd": 18,
+          "netFd": 1
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 44.327,
+          "medianPssMiB": 99.49,
+          "peakPssMiB": 99.56,
+          "peakRssMiB": 137.05,
+          "initialPssMiB": 99.42,
+          "finalPssMiB": 99.55,
+          "peakFd": 81,
+          "netFd": 1
+        },
+        "processCpuPercent": {
+          "clashManager": 1.409,
+          "mihomo": 3.7822,
+          "voiceManager": 38.9175,
+          "mcpHelper": 0.2179
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 99.42,
+            "availableMiB": 112.6,
+            "swapFreeMiB": 149.5,
+            "shmemMiB": 57.75
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 99.55,
+            "availableMiB": 106.39,
+            "swapFreeMiB": 149.5,
+            "shmemMiB": 63.25
+          }
+        ]
+      },
+      "receivedMbps": 100.03,
+      "panelMessages": 25,
+      "panelKiBPerSec": 3.108,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 4.17,
+        "probePeakRssKiB": 52588,
+        "availableMiB": 113.5,
+        "requiredMiB": 37.85,
+        "requestedChannels": 3,
+        "formats": [
+          "wav"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.58,
+        "ticks": 1179,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 6791142,
+        "commandToFirstWriteMs": 2173.2,
+        "firstWriteMs": 7.43,
+        "longestWriteMs": 14.31,
+        "maxTicksPerSubmit": 9,
+        "missingSpeakerTicks": 37,
+        "missingMicSourceTicks": 7,
+        "interiorSpeakerTicks": 32,
+        "interiorMicSourceTicks": 0,
+        "files": [
+          {
+            "format": "wav",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1131840,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 4,
+      "scenario": "100 Mbps、八声道 WAV",
+      "outcome": "段内缺帧",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 20.022,
+        "maxIntervalSeconds": 0.549,
+        "lowestAvailableMiB": 80.29,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 5.372,
+          "medianPssMiB": 55.84,
+          "peakPssMiB": 55.87,
+          "peakRssMiB": 66.68,
+          "initialPssMiB": 55.83,
+          "finalPssMiB": 54.38,
+          "peakFd": 65,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 48.84,
+          "medianPssMiB": 44.39,
+          "peakPssMiB": 44.54,
+          "peakRssMiB": 69.43,
+          "initialPssMiB": 44.13,
+          "finalPssMiB": 41.23,
+          "peakFd": 18,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 54.212,
+          "medianPssMiB": 100.23,
+          "peakPssMiB": 100.41,
+          "peakRssMiB": 136.11,
+          "initialPssMiB": 99.96,
+          "finalPssMiB": 95.62,
+          "peakFd": 82,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 1.4189,
+          "mihomo": 3.9531,
+          "voiceManager": 48.6181,
+          "mcpHelper": 0.2216
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 99.96,
+            "availableMiB": 114.29,
+            "swapFreeMiB": 146.75,
+            "shmemMiB": 59.18
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 95.62,
+            "availableMiB": 100.03,
+            "swapFreeMiB": 141.0,
+            "shmemMiB": 69.3
+          }
+        ]
+      },
+      "receivedMbps": 99.97,
+      "panelMessages": 26,
+      "panelKiBPerSec": 3.175,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 9.9,
+        "probePeakRssKiB": 52960,
+        "availableMiB": 112.92,
+        "requiredMiB": 38.38,
+        "requestedChannels": 8,
+        "formats": [
+          "wav"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.48,
+        "ticks": 1174,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 18032742,
+        "commandToFirstWriteMs": 1782.5,
+        "firstWriteMs": 12.92,
+        "longestWriteMs": 38.0,
+        "maxTicksPerSubmit": 9,
+        "missingSpeakerTicks": 264,
+        "missingMicSourceTicks": 1280,
+        "interiorSpeakerTicks": 212,
+        "interiorMicSourceTicks": 1210,
+        "files": [
+          {
+            "format": "wav",
+            "channels": 8,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1127040,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 5,
+      "scenario": "千节点、100 Mbps、三声道 WAV",
+      "outcome": "段内连续",
+      "nodeCount": 1000,
+      "ruleCount": 5000,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 20.007,
+        "maxIntervalSeconds": 0.536,
+        "lowestAvailableMiB": 98.82,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 7.123,
+          "medianPssMiB": 70.65,
+          "peakPssMiB": 70.69,
+          "peakRssMiB": 80.91,
+          "initialPssMiB": 70.52,
+          "finalPssMiB": 70.69,
+          "peakFd": 65,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 38.767,
+          "medianPssMiB": 45.68,
+          "peakPssMiB": 45.69,
+          "peakRssMiB": 68.03,
+          "initialPssMiB": 45.62,
+          "finalPssMiB": 45.68,
+          "peakFd": 18,
+          "netFd": 1
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 45.89,
+          "medianPssMiB": 116.33,
+          "peakPssMiB": 116.38,
+          "peakRssMiB": 148.94,
+          "initialPssMiB": 116.14,
+          "finalPssMiB": 116.38,
+          "peakFd": 82,
+          "netFd": 1
+        },
+        "processCpuPercent": {
+          "clashManager": 2.4628,
+          "mihomo": 4.6602,
+          "voiceManager": 38.553,
+          "mcpHelper": 0.2142
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 116.14,
+            "availableMiB": 104.77,
+            "swapFreeMiB": 127.0,
+            "shmemMiB": 39.87
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 116.38,
+            "availableMiB": 98.82,
+            "swapFreeMiB": 127.0,
+            "shmemMiB": 45.37
+          }
+        ]
+      },
+      "receivedMbps": 100.03,
+      "panelMessages": 24,
+      "panelKiBPerSec": 3.015,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 9.12,
+        "probePeakRssKiB": 48372,
+        "availableMiB": 107.41,
+        "requiredMiB": 36.82,
+        "requestedChannels": 3,
+        "formats": [
+          "wav"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.6,
+        "ticks": 1180,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 6796902,
+        "commandToFirstWriteMs": 1803.4,
+        "firstWriteMs": 17.14,
+        "longestWriteMs": 23.78,
+        "maxTicksPerSubmit": 9,
+        "missingSpeakerTicks": 3,
+        "missingMicSourceTicks": 6,
+        "interiorSpeakerTicks": 0,
+        "interiorMicSourceTicks": 0,
+        "files": [
+          {
+            "format": "wav",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1132800,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "scenario": "100 Mbps、三声道 FLAC",
+      "outcome": "段内缺帧",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 19.997,
+        "maxIntervalSeconds": 0.549,
+        "lowestAvailableMiB": 74.61,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 5.327,
+          "medianPssMiB": 54.01,
+          "peakPssMiB": 54.02,
+          "peakRssMiB": 61.12,
+          "initialPssMiB": 54.0,
+          "finalPssMiB": 54.01,
+          "peakFd": 65,
+          "netFd": -2
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 40.381,
+          "medianPssMiB": 48.95,
+          "peakPssMiB": 48.96,
+          "peakRssMiB": 67.03,
+          "initialPssMiB": 48.91,
+          "finalPssMiB": 48.95,
+          "peakFd": 18,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 45.708,
+          "medianPssMiB": 102.96,
+          "peakPssMiB": 102.98,
+          "peakRssMiB": 128.16,
+          "initialPssMiB": 102.91,
+          "finalPssMiB": 102.96,
+          "peakFd": 82,
+          "netFd": -2
+        },
+        "processCpuPercent": {
+          "clashManager": 1.5159,
+          "mihomo": 3.8109,
+          "voiceManager": 40.163,
+          "mcpHelper": 0.2184
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 102.91,
+            "availableMiB": 108.24,
+            "swapFreeMiB": 141.0,
+            "shmemMiB": 52.5
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 102.96,
+            "availableMiB": 108.33,
+            "swapFreeMiB": 137.25,
+            "shmemMiB": 49.25
+          }
+        ]
+      },
+      "receivedMbps": 100.03,
+      "panelMessages": 26,
+      "panelKiBPerSec": 3.208,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 29.91,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 115.78,
+        "requiredMiB": 38.11,
+        "requestedChannels": 3,
+        "formats": [
+          "flac"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.6,
+        "ticks": 1180,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 939783,
+        "commandToFirstWriteMs": 2580.1,
+        "firstWriteMs": 41.04,
+        "longestWriteMs": 41.04,
+        "maxTicksPerSubmit": 10,
+        "missingSpeakerTicks": 165,
+        "missingMicSourceTicks": 105,
+        "interiorSpeakerTicks": 165,
+        "interiorMicSourceTicks": 104,
+        "files": [
+          {
+            "format": "flac",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1132800,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 7,
+      "scenario": "50 Mbps、三声道 M4A",
+      "outcome": "段内连续",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 50,
+      "connections": 1,
+      "panels": 0,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 19.975,
+        "maxIntervalSeconds": 0.547,
+        "lowestAvailableMiB": 114.79,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 1.821,
+          "medianPssMiB": 54.02,
+          "peakPssMiB": 54.02,
+          "peakRssMiB": 61.13,
+          "initialPssMiB": 54.02,
+          "finalPssMiB": 54.02,
+          "peakFd": 20,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 61.194,
+          "medianPssMiB": 43.56,
+          "peakPssMiB": 43.62,
+          "peakRssMiB": 61.82,
+          "initialPssMiB": 43.56,
+          "finalPssMiB": 43.61,
+          "peakFd": 18,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 63.015,
+          "medianPssMiB": 97.59,
+          "peakPssMiB": 97.64,
+          "peakRssMiB": 122.95,
+          "initialPssMiB": 97.59,
+          "finalPssMiB": 97.64,
+          "peakFd": 38,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 0.279,
+          "mihomo": 1.5424,
+          "voiceManager": 60.9663,
+          "mcpHelper": 0.2274
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 97.59,
+            "availableMiB": 117.7,
+            "swapFreeMiB": 137.25,
+            "shmemMiB": 48.44
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 97.64,
+            "availableMiB": 116.9,
+            "swapFreeMiB": 137.25,
+            "shmemMiB": 48.9
+          }
+        ]
+      },
+      "receivedMbps": 50.06,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 143.36,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 118.3,
+        "requiredMiB": 38.11,
+        "requestedChannels": 3,
+        "formats": [
+          "m4a"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.34,
+        "ticks": 1167,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 569548,
+        "commandToFirstWriteMs": 1822.0,
+        "firstWriteMs": 13.17,
+        "longestWriteMs": 100.89,
+        "maxTicksPerSubmit": 8,
+        "missingSpeakerTicks": 1,
+        "missingMicSourceTicks": 2,
+        "interiorSpeakerTicks": 0,
+        "interiorMicSourceTicks": 0,
+        "files": [
+          {
+            "format": "m4a",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1122304,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 8,
+      "scenario": "100 Mbps、三声道 M4A",
+      "outcome": "段内缺帧",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "measurements": {
+        "samples": 41,
+        "durationSeconds": 20.047,
+        "maxIntervalSeconds": 0.571,
+        "lowestAvailableMiB": 113.4,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 5.288,
+          "medianPssMiB": 54.03,
+          "peakPssMiB": 54.04,
+          "peakRssMiB": 61.15,
+          "initialPssMiB": 54.02,
+          "finalPssMiB": 54.04,
+          "peakFd": 64,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 64.918,
+          "medianPssMiB": 43.39,
+          "peakPssMiB": 43.41,
+          "peakRssMiB": 61.94,
+          "initialPssMiB": 43.38,
+          "finalPssMiB": 43.39,
+          "peakFd": 18,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 70.206,
+          "medianPssMiB": 97.42,
+          "peakPssMiB": 97.45,
+          "peakRssMiB": 123.09,
+          "initialPssMiB": 97.4,
+          "finalPssMiB": 97.43,
+          "peakFd": 81,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 1.4679,
+          "mihomo": 3.8206,
+          "voiceManager": 64.6967,
+          "mcpHelper": 0.2209
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 97.4,
+            "availableMiB": 115.15,
+            "swapFreeMiB": 137.25,
+            "shmemMiB": 48.43
+          },
+          {
+            "elapsedSeconds": 20,
+            "combinedPssMiB": 97.43,
+            "availableMiB": 113.4,
+            "swapFreeMiB": 137.25,
+            "shmemMiB": 48.9
+          }
+        ]
+      },
+      "receivedMbps": 100.12,
+      "panelMessages": 25,
+      "panelKiBPerSec": 3.114,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 114.44,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 117.22,
+        "requiredMiB": 38.11,
+        "requestedChannels": 3,
+        "formats": [
+          "m4a"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 23.6,
+        "ticks": 1180,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 576723,
+        "commandToFirstWriteMs": 1741.5,
+        "firstWriteMs": 18.04,
+        "longestWriteMs": 354.49,
+        "maxTicksPerSubmit": 18,
+        "missingSpeakerTicks": 158,
+        "missingMicSourceTicks": 16,
+        "interiorSpeakerTicks": 158,
+        "interiorMicSourceTicks": 11,
+        "files": [
+          {
+            "format": "m4a",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 1134592,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 9,
+      "scenario": "100 Mbps、八声道 M4A",
+      "outcome": "录制中过载",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 280.27,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 116.82,
+        "requiredMiB": 38.55,
+        "requestedChannels": 8,
+        "formats": [
+          "m4a"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": "overload",
+      "recording": {
+        "state": "interrupted",
+        "durationSeconds": 1.92,
+        "ticks": 96,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 129507,
+        "commandToFirstWriteMs": 1951.7,
+        "firstWriteMs": 26.5,
+        "longestWriteMs": 1116.97,
+        "maxTicksPerSubmit": 44,
+        "missingSpeakerTicks": 0,
+        "missingMicSourceTicks": 35,
+        "interiorSpeakerTicks": 0,
+        "interiorMicSourceTicks": 35,
+        "files": [
+          {
+            "format": "m4a",
+            "channels": 8,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 93184,
+            "decodeValidated": true
+          }
+        ]
+      }
+    },
+    {
+      "case": 10,
+      "scenario": "100 Mbps、八声道 M4A + MP3",
+      "outcome": "预检拒绝（时延、内存）",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "beforeRecording": {
+        "preflight": false,
+        "trialMs": 594.31,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 116.54,
+        "requiredMiB": 130.23,
+        "requestedChannels": 8,
+        "formats": [
+          "m4a",
+          "mp3",
+          "mp3",
+          "mp3",
+          "mp3"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 0,
+      "errorCode": "overload"
+    },
+    {
+      "case": 11,
+      "scenario": "千节点、100 Mbps、八声道 M4A + MP3",
+      "outcome": "预检拒绝（时延、内存）",
+      "nodeCount": 1000,
+      "ruleCount": 5000,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "beforeRecording": {
+        "preflight": false,
+        "trialMs": 643.59,
+        "probePeakRssKiB": 51428,
+        "availableMiB": 103.18,
+        "requiredMiB": 125.9,
+        "requestedChannels": 8,
+        "formats": [
+          "m4a",
+          "mp3",
+          "mp3",
+          "mp3",
+          "mp3"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 0,
+      "errorCode": "overload"
+    },
+    {
+      "case": 12,
+      "scenario": "100 Mbps、八声道 WAV + AIFF",
+      "outcome": "预检拒绝（内存）",
+      "nodeCount": 0,
+      "ruleCount": 1,
+      "targetMbps": 100,
+      "connections": 8,
+      "panels": 1,
+      "warmupSeconds": 3,
+      "requestedWindowSeconds": 20,
+      "beforeRecording": {
+        "preflight": false,
+        "trialMs": 15.82,
+        "probePeakRssKiB": 53648,
+        "availableMiB": 116.95,
+        "requiredMiB": 130.23,
+        "requestedChannels": 8,
+        "formats": [
+          "wav",
+          "aiff"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 0,
+      "errorCode": "overload"
+    },
+    {
+      "case": 13,
+      "scenario": "千节点空闲、三声道 FLAC",
+      "outcome": "段内缺帧",
+      "nodeCount": 1000,
+      "ruleCount": 5000,
+      "targetMbps": 0,
+      "connections": 0,
+      "panels": 0,
+      "warmupSeconds": 120,
+      "requestedWindowSeconds": 600,
+      "measurements": {
+        "samples": 1201,
+        "durationSeconds": 600.003,
+        "maxIntervalSeconds": 0.572,
+        "lowestAvailableMiB": 64.94,
+        "clash": {
+          "processes": 2,
+          "cpuPercent": 2.779,
+          "medianPssMiB": 76.04,
+          "peakPssMiB": 77.12,
+          "peakRssMiB": 87.89,
+          "initialPssMiB": 75.83,
+          "finalPssMiB": 64.18,
+          "peakFd": 16,
+          "netFd": 0
+        },
+        "voice": {
+          "processes": 2,
+          "cpuPercent": 41.049,
+          "medianPssMiB": 49.94,
+          "peakPssMiB": 50.86,
+          "peakRssMiB": 74.94,
+          "initialPssMiB": 50.82,
+          "finalPssMiB": 43.55,
+          "peakFd": 20,
+          "netFd": 0
+        },
+        "both": {
+          "processes": 4,
+          "cpuPercent": 43.828,
+          "medianPssMiB": 126.75,
+          "peakPssMiB": 127.95,
+          "peakRssMiB": 162.82,
+          "initialPssMiB": 126.65,
+          "finalPssMiB": 107.73,
+          "peakFd": 34,
+          "netFd": 0
+        },
+        "processCpuPercent": {
+          "clashManager": 1.2883,
+          "mihomo": 1.4905,
+          "voiceManager": 40.8075,
+          "mcpHelper": 0.2412
+        },
+        "points": [
+          {
+            "elapsedSeconds": 0,
+            "combinedPssMiB": 126.65,
+            "availableMiB": 89.89,
+            "swapFreeMiB": 140.75,
+            "shmemMiB": 62.77
+          },
+          {
+            "elapsedSeconds": 120,
+            "combinedPssMiB": 126.87,
+            "availableMiB": 83.36,
+            "swapFreeMiB": 141.5,
+            "shmemMiB": 67.79
+          },
+          {
+            "elapsedSeconds": 240,
+            "combinedPssMiB": 127.94,
+            "availableMiB": 76.38,
+            "swapFreeMiB": 142.0,
+            "shmemMiB": 72.81
+          },
+          {
+            "elapsedSeconds": 360,
+            "combinedPssMiB": 126.62,
+            "availableMiB": 74.52,
+            "swapFreeMiB": 140.5,
+            "shmemMiB": 77.05
+          },
+          {
+            "elapsedSeconds": 480,
+            "combinedPssMiB": 120.69,
+            "availableMiB": 69.73,
+            "swapFreeMiB": 135.5,
+            "shmemMiB": 76.71
+          },
+          {
+            "elapsedSeconds": 600,
+            "combinedPssMiB": 107.73,
+            "availableMiB": 67.07,
+            "swapFreeMiB": 126.5,
+            "shmemMiB": 69.87
+          }
+        ]
+      },
+      "senderLost": false,
+      "microphoneClient": {
+        "sent": 36040,
+        "states": 2777,
+        "live": 2777,
+        "lost": 0
+      },
+      "firstGapIntervals": [
+        [
+          "speaker",
+          4539,
+          4540
+        ],
+        [
+          "speaker",
+          4602,
+          4603
+        ],
+        [
+          "speaker",
+          4625,
+          4626
+        ],
+        [
+          "speaker",
+          4628,
+          4645
+        ],
+        [
+          "mic1",
+          4640,
+          4641
+        ],
+        [
+          "mic1",
+          4642,
+          4643
+        ],
+        [
+          "speaker",
+          4663,
+          4664
+        ],
+        [
+          "speaker",
+          14778,
+          14796
+        ],
+        [
+          "speaker",
+          14797,
+          14798
+        ],
+        [
+          "speaker",
+          14802,
+          14803
+        ],
+        [
+          "speaker",
+          23392,
+          23393
+        ],
+        [
+          "speaker",
+          32847,
+          32852
+        ],
+        [
+          "speaker",
+          32853,
+          32854
+        ],
+        [
+          "speaker",
+          32855,
+          32856
+        ],
+        [
+          "speaker",
+          32857,
+          32858
+        ]
+      ],
+      "beforeRecording": {
+        "preflight": true,
+        "trialMs": 21.32,
+        "probePeakRssKiB": 48884,
+        "availableMiB": 109.17,
+        "requiredMiB": 36.95,
+        "requestedChannels": 3,
+        "formats": [
+          "flac"
+        ],
+        "rateHz": 48000,
+        "resampling": false
+      },
+      "mediaSessions": 1,
+      "errorCode": null,
+      "recording": {
+        "state": "saved",
+        "durationSeconds": 720.6,
+        "ticks": 36030,
+        "frameMs": 20,
+        "fileCount": 1,
+        "audioBytes": 31639588,
+        "commandToFirstWriteMs": 1603.8,
+        "firstWriteMs": 46.25,
+        "longestWriteMs": 53.15,
+        "maxTicksPerSubmit": 8,
+        "missingSpeakerTicks": 79,
+        "missingMicSourceTicks": 5,
+        "interiorSpeakerTicks": 76,
+        "interiorMicSourceTicks": 2,
+        "files": [
+          {
+            "format": "flac",
+            "channels": 3,
+            "sampleRateHz": 48000,
+            "samplesPerChannel": 34588800,
+            "decodeValidated": true
+          }
+        ]
+      }
+    }
+  ]
+}

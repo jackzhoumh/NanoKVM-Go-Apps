@@ -1,0 +1,277 @@
+{
+  "kind": "synthetic-loopback",
+  "qualification": "partial",
+  "runs": [
+    {
+      "applications": {
+        "clash-go": {
+          "minFreeKiB": 188868,
+          "peakPssKiB": 23411,
+          "resourceSamples": 55,
+          "result": [
+            {
+              "limit": 1,
+              "peerPeak": 1,
+              "requests": 24,
+              "roundMs": [
+                608.19,
+                618.03,
+                618.89
+              ]
+            },
+            {
+              "limit": 2,
+              "peerPeak": 2,
+              "requests": 24,
+              "roundMs": [
+                361.31,
+                358.19,
+                356.49
+              ]
+            }
+          ],
+          "seconds": 12.274
+        },
+        "monitor-go": {
+          "minFreeKiB": 196412,
+          "peakPssKiB": 28044,
+          "resourceSamples": 57,
+          "result": {
+            "compression": "gz",
+            "devices": 11,
+            "exports": {
+              "csv": "unsupported",
+              "jsonl": "unsupported",
+              "sqlite": "unsupported"
+            },
+            "missed": 0,
+            "monitorOnly": true,
+            "paired": true,
+            "recordMs": 6029,
+            "samples": 101
+          },
+          "seconds": 12.638
+        }
+      },
+      "archives": {
+        "clash-go-1.0.0.zip": "b73bb75eb529301bbe0a804fda93ccc781de3564a14d1ab9f2766c59f4e09403",
+        "monitor-go-1.0.0.zip": "795aae631344c6337b1ad963c28787a95c660e5f3fa60134b6e8dcd45b49d83a"
+      },
+      "changed": [],
+      "environment": "isolated",
+      "exit": 0,
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "c57cf8e0f431ea535a61a1cc5de1102d8efe8a7ef9f5bfea62db2b8a90e49cbd",
+      "tier": "Go+"
+    },
+    {
+      "applications": {
+        "clash-go": {
+          "minFreeKiB": 188184,
+          "peakPssKiB": 23399,
+          "resourceSamples": 57,
+          "result": [
+            {
+              "limit": 1,
+              "peerPeak": 1,
+              "requests": 24,
+              "roundMs": [
+                589.81,
+                605.14,
+                599.28
+              ]
+            },
+            {
+              "limit": 2,
+              "peerPeak": 2,
+              "requests": 24,
+              "roundMs": [
+                353.79,
+                335.55,
+                320.52
+              ]
+            }
+          ],
+          "seconds": 12.695
+        },
+        "monitor-go": {
+          "minFreeKiB": 195632,
+          "peakPssKiB": 29143,
+          "resourceSamples": 58,
+          "result": {
+            "compression": "gz",
+            "devices": 11,
+            "exports": {
+              "csv": "ok",
+              "jsonl": "ok",
+              "sqlite": "ok"
+            },
+            "missed": 0,
+            "monitorOnly": true,
+            "paired": true,
+            "recordMs": 6022,
+            "samples": 101
+          },
+          "seconds": 13.186
+        }
+      },
+      "archives": {
+        "clash-go-1.0.0.zip": "b73bb75eb529301bbe0a804fda93ccc781de3564a14d1ab9f2766c59f4e09403",
+        "monitor-go-1.0.0.zip": "c975c0559ecf4cefe8ef04c93dcc5ec18fb454b89add720517c1a233d0ae70df"
+      },
+      "changed": [],
+      "environment": "isolated",
+      "exit": 0,
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "c1129eaaacad16bba0eec7dee7b56a1dcdc9e8a5bbe9fdbc1e30a5e786dae5fe",
+      "tier": "Go+"
+    },
+    {
+      "applications": {
+        "clash-go": {
+          "error": "RuntimeError",
+          "lines": [
+            725,
+            61,
+            24,
+            52
+          ]
+        },
+        "monitor-go": {
+          "minFreeKiB": 196460,
+          "peakPssKiB": 29150,
+          "resourceSamples": 63,
+          "result": {
+            "compression": "gz",
+            "devices": 11,
+            "exports": {
+              "csv": "ok",
+              "jsonl": "ok",
+              "sqlite": "ok"
+            },
+            "missed": 0,
+            "monitorOnly": true,
+            "paired": true,
+            "recordMs": 6017,
+            "samples": 101
+          },
+          "seconds": 14.329
+        }
+      },
+      "archives": {
+        "clash-go-1.0.0.zip": "8e65f523976c821776fc3f76e17bdefa3162cd830c8b392e3b9cfac287aa8619",
+        "monitor-go-1.0.0.zip": "c975c0559ecf4cefe8ef04c93dcc5ec18fb454b89add720517c1a233d0ae70df"
+      },
+      "changed": [],
+      "environment": "isolated",
+      "exit": 0,
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "26f9b08e49c1b31e68bd9c870eeba59223caf8a760242d932b69cfd825de1087",
+      "tier": "Go+"
+    },
+    {
+      "applications": {
+        "clash-go": {
+          "minFreeKiB": 187976,
+          "peakPssKiB": 24765,
+          "resourceSamples": 60,
+          "result": [
+            {
+              "captions": true,
+              "limit": 1,
+              "peerPeak": 1,
+              "requests": 24,
+              "roundMs": [
+                579.88,
+                626.43,
+                615.57
+              ]
+            },
+            {
+              "captions": true,
+              "limit": 2,
+              "peerPeak": 2,
+              "requests": 24,
+              "roundMs": [
+                314.55,
+                350.56,
+                366.58
+              ]
+            }
+          ],
+          "seconds": 13.351
+        },
+        "monitor-go": {
+          "minFreeKiB": 195896,
+          "peakPssKiB": 29071,
+          "resourceSamples": 60,
+          "result": {
+            "compression": "gz",
+            "devices": 11,
+            "exports": {
+              "csv": "ok",
+              "jsonl": "ok",
+              "sqlite": "ok"
+            },
+            "missed": 0,
+            "monitorOnly": true,
+            "paired": true,
+            "recordMs": 6050,
+            "samples": 90
+          },
+          "seconds": 13.459
+        }
+      },
+      "archives": {
+        "clash-go-1.0.0.zip": "8e65f523976c821776fc3f76e17bdefa3162cd830c8b392e3b9cfac287aa8619",
+        "monitor-go-1.0.0.zip": "c975c0559ecf4cefe8ef04c93dcc5ec18fb454b89add720517c1a233d0ae70df"
+      },
+      "changed": [],
+      "environment": "isolated",
+      "exit": 0,
+      "isolation": {
+        "limitMiB": 56,
+        "loopback": true,
+        "private": [
+          "mnt",
+          "net",
+          "ipc",
+          "pid",
+          "uts"
+        ]
+      },
+      "manifest": "26f9b08e49c1b31e68bd9c870eeba59223caf8a760242d932b69cfd825de1087",
+      "tier": "Go+"
+    }
+  ]
+}
